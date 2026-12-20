@@ -6,117 +6,135 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Projekt-Dashboard · Hirsekorn Energy Consulting</title>
 <style>
-:root{--g:#1F3D2B;--g2:#2E5A3E;--gold:#C8962E;--cream:#F6F2E8;--ink:#1d211e;--muted:#5d645e;--line:#e3ddcf;--red:#b4452f;--ok:#2f7d4f}
+:root{--g:#0B4A33;--g2:#2E8F63;--gold:#2E8F63;--sage:#8FD3B0;--ink:#0A0D0C;--cream:#F5F5F1;--muted:#55605B;--line:#E3E5E8;--red:#B4452F;--ok:#2E8F63}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.5;-webkit-text-size-adjust:100%}
-a{color:var(--g2)}
-header{background:var(--g);color:#fff;padding:28px 0 0}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--g)}
+h1,h2,h3,.big,.kpi .v,.blk .p,.area .pc{font-family:Sora,Inter,system-ui,sans-serif}
+header{background:#fff;color:var(--ink);padding:24px 0 0;border-bottom:1px solid var(--line)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.brand{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 28px;justify-content:space-between}
-.brand h1{margin:0;font-size:28px;letter-spacing:-.01em}
-.brand h1 span{color:var(--gold)}
-.brand p{margin:4px 0 0;color:#cfdccf;font-size:14px}
-.stamp{font-size:13px;color:#cfdccf;text-align:right}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{flex:none}
+.logo .word{font-family:Sora,Inter,sans-serif;font-size:26px;font-weight:700;letter-spacing:.045em;line-height:1;color:var(--ink)}
+.logo .word span{color:var(--g);letter-spacing:0}
+.logo .tag2{display:flex;justify-content:space-between;font-family:Sora,Inter,sans-serif;font-size:10px;font-weight:500;line-height:1;color:#3F4A45;margin-top:6px;padding-right:8px}
+.brand p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.stamp{font-size:13px;color:var(--muted);text-align:right}
+.stamp b{color:var(--red)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.06);transition:background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
-a.btn:hover,a.btn:active,a.btn:focus-visible{background:var(--gold);border-color:var(--gold);outline:none}
-.btn.dis{color:rgba(255,255,255,.45);border-style:dashed;cursor:default}
-nav{position:sticky;top:0;z-index:10;background:var(--g);border-top:1px solid rgba(255,255,255,.12);margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid #CDD3CF;color:var(--ink);background:#fff;transition:background .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+a.btn:hover,a.btn:active,a.btn:focus-visible{background:var(--g);border-color:var(--g);color:#fff;outline:none}
+a.btn.main{background:var(--ink);border-color:var(--ink);color:#fff}
+a.btn.main:hover,a.btn.main:active{background:var(--g);border-color:var(--g)}
+.btn.dis{color:#8A938F;border-style:dashed;cursor:default}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);margin-top:18px;border-top:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto}
-nav a{color:#dfe8df;text-decoration:none;font-size:14px;font-weight:600;padding:12px 12px;white-space:nowrap;border-bottom:3px solid transparent}
-nav a:hover{border-bottom-color:var(--gold);color:#fff}
+nav a{color:#3F4A45;text-decoration:none;font-size:14px;font-weight:600;padding:12px 12px;white-space:nowrap;border-bottom:3px solid transparent}
+nav a:hover{border-bottom-color:var(--g2);color:var(--ink)}
 main{padding-top:8px;padding-bottom:60px}
-section{margin-top:36px;scroll-margin-top:60px}
-h2{font-size:22px;color:var(--g);margin:0 0 4px}
+section{margin-top:40px;scroll-margin-top:60px}
+h2{font-size:22px;color:var(--ink);margin:0 0 4px;letter-spacing:-.01em}
 .sub{color:var(--muted);margin:0 0 16px;font-size:14px}
 .grid{display:grid;gap:14px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
-.card h3{margin:0 0 6px;font-size:16px;color:var(--g)}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16px;color:var(--ink)}
 .card p{margin:0 0 8px;font-size:14px}
-.kpi .v{font-size:28px;font-weight:700;color:var(--g);line-height:1.1}
+.kpi .v{font-size:26px;font-weight:700;color:var(--g);line-height:1.1}
 .kpi .l{font-size:13px;color:var(--muted);margin-top:4px}
 .kpi.alert .v{color:var(--red)}
-.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#eef3ee;color:var(--g2)}
-.tag.red{background:#f8e3de;color:var(--red)}
-.tag.amber{background:#fbefd6;color:#8a5d00}
-.tag.grey{background:#eceae4;color:#5d645e}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#E4F3EB;color:var(--g)}
+.tag.red{background:#F8E3DE;color:var(--red)}
+.tag.amber{background:#FBEFD6;color:#7A5200}
+.tag.grey{background:#EEF0EE;color:#55605B}
 .news{display:flex;flex-direction:column;gap:10px}
-.ni{display:grid;grid-template-columns:110px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.ni .d{font-weight:700;color:var(--g);font-size:14px}
+.ni{display:grid;grid-template-columns:110px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ni .d{font-weight:700;color:var(--ink);font-size:14px}
 .ni .d small{display:block;font-weight:500;color:var(--muted);font-size:12px}
 .ni h4{margin:4px 0 4px;font-size:15px}
-.ni p{margin:0;font-size:14px;color:#333}
+.ni p{margin:0;font-size:14px;color:#2A302D}
 .ni .src{font-size:12px;color:var(--muted);margin-top:6px}
-.ni .w{font-size:13px;margin-top:6px;color:var(--g2)}
+.ni .w{font-size:13px;margin-top:6px;color:var(--g)}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
-th{background:var(--g);color:#fff;text-align:left;padding:10px 12px;font-weight:600;font-size:13px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+th{background:var(--ink);color:#fff;text-align:left;padding:10px 12px;font-weight:600;font-size:13px}
 td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
-td.n{font-weight:700;color:var(--gold);width:36px}
+td.n{font-weight:700;color:var(--g2);width:36px}
 td.r,th.r{text-align:right;white-space:nowrap}
-tr.sum td{font-weight:700;background:#eef3ee;color:var(--g)}
+tr.sum td{font-weight:700;background:#E4F3EB;color:var(--g)}
 .mini td{padding:6px 0;border-top:1px solid var(--line)}
 ul.clean{margin:0;padding-left:18px;font-size:14px}
 ul.clean li{margin:3px 0}
 .doc{display:flex;gap:14px;align-items:flex-start}
-.doc .ic{flex:none;width:44px;height:54px;border-radius:6px;background:var(--g);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.doc .ic{flex:none;width:44px;height:54px;border-radius:8px;background:var(--g);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.links a{font-size:13px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:7px;background:#eef3ee}
-.links span.off{font-size:13px;font-weight:600;padding:6px 10px;border-radius:7px;background:#eceae4;color:#9a9d97;cursor:default}
+.links a{font-size:13px;font-weight:600;text-decoration:none;padding:6px 11px;border-radius:999px;background:#F0F4F1;color:var(--g)}
+.links span.off{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:#F2F2F0;color:#8A938F;cursor:default}
 .note{font-size:13px;color:var(--muted)}
-.bar{height:8px;background:#eceae4;border-radius:99px;overflow:hidden;margin:8px 0 4px}
-.bar i{display:block;height:100%;background:var(--gold)}
+.bar{height:8px;background:#EDEFEC;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--g2)}
 .area{display:flex;flex-direction:column}
 .area .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .area .hd h3{margin:0}
-.area .pc{font-size:20px;font-weight:800;color:var(--g);white-space:nowrap}
+.area .pc{font-size:20px;font-weight:700;color:var(--g);white-space:nowrap}
 .area .links{margin-top:auto;padding-top:10px}
 .flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
-.flow .arrow{align-self:center;font-size:26px;color:var(--gold);font-weight:700}
+.flow .arrow{align-self:center;font-size:26px;color:var(--g2);font-weight:700}
 .stage h3{margin-top:8px}
 .stage .note{margin-top:10px}
-.base{margin-top:14px;background:var(--g);color:#fff;border-radius:12px;padding:14px 18px;font-size:14px}
-.base b{color:var(--gold)}
-.status{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;margin-top:24px;box-shadow:0 2px 10px rgba(31,61,43,.06)}
+.base{margin-top:14px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;font-size:14px}
+.base b{color:var(--sage)}
+.status{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px;margin-top:24px;box-shadow:0 2px 14px rgba(10,13,12,.05)}
 .status-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px}
-.status-top .lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.status-top .big{font-size:52px;font-weight:800;color:var(--g);line-height:1}
-.status-top .phase{font-size:16px;font-weight:600;color:var(--g)}
+.status-top .lbl{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.status-top .big{font-size:52px;font-weight:700;color:var(--ink);line-height:1}
+.status-top .phase{font-size:16px;font-weight:600;color:var(--ink)}
 .status-top .phase span{display:block;font-size:13px;font-weight:500;color:var(--muted)}
-.track{position:relative;height:22px;background:#eceae4;border-radius:99px;margin:18px 0 8px;overflow:hidden}
-.track .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--g2),var(--gold));border-radius:99px}
+.track{position:relative;height:22px;background:#EDEFEC;border-radius:99px;margin:18px 0 8px;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--g),var(--g2));border-radius:99px}
 .track .mark{position:absolute;top:0;bottom:0;width:2px;background:#fff}
 .phases{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:12px;color:var(--muted);gap:6px}
-.phases div{border-top:3px solid #d9d4c7;padding-top:6px}
-.phases div.on{border-top-color:var(--gold);color:var(--g);font-weight:700}
+.phases div{border-top:3px solid #DDE1DE;padding-top:6px}
+.phases div.on{border-top-color:var(--g);color:var(--ink);font-weight:700}
 .phases b{display:block;font-size:13px}
 .blocks{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:20px}
-.blk{background:var(--cream);border-radius:12px;padding:14px}
-.blk .n{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.05em}
-.blk h3{margin:2px 0 6px;font-size:15px;color:var(--g)}
-.blk .p{font-size:26px;font-weight:800;color:var(--g);line-height:1}
+.blk{background:var(--cream);border-radius:14px;padding:14px}
+.blk .n{font-size:11px;font-weight:700;color:var(--g2);letter-spacing:.06em}
+.blk h3{margin:2px 0 6px;font-size:15px;color:var(--ink)}
+.blk .p{font-size:26px;font-weight:700;color:var(--g);line-height:1}
 .blk .bar{background:#fff;height:7px}
 .blk p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
-footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
+.boards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:6px}
+.boards a{display:block;text-decoration:none;color:var(--ink);background:var(--cream);border-radius:12px;padding:12px 14px;border:1px solid transparent;transition:border-color .15s}
+.boards a:hover{border-color:var(--g2)}
+.boards a b{display:block;font-size:12px;color:var(--g2);letter-spacing:.05em}
+.boards a span{font-size:14px;font-weight:600}
+.swatches{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.swatches div{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.swatches i{width:26px;height:26px;border-radius:7px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px;border-top:1px solid var(--line)}
 @media(max-width:1100px){.blocks{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
-@media(max-width:600px){.wrap{padding:0 14px}.ni{grid-template-columns:1fr}.brand h1{font-size:23px}.stamp{text-align:left}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{justify-content:center;text-align:center;padding:10px 8px;font-size:13px}.status{padding:18px 16px}.status-top .big{font-size:44px}.blocks{grid-template-columns:1fr 1fr;gap:10px}.blk{padding:12px}.phases{font-size:11px}.g2,.g3{grid-template-columns:1fr}td.r,th.r{white-space:normal}}
+@media(max-width:600px){.wrap{padding:0 14px}.ni{grid-template-columns:1fr}.logo .word{font-size:22px}.stamp{text-align:left}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{justify-content:center;text-align:center;padding:10px 8px;font-size:13px}.status{padding:18px 16px}.status-top .big{font-size:44px}.blocks{grid-template-columns:1fr 1fr;gap:10px}.blk{padding:12px}.phases{font-size:11px}.g2,.g3{grid-template-columns:1fr}td.r,th.r{white-space:normal}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/ui.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
 <header>
  <div class="wrap">
   <div class="brand">
    <div>
-    <h1>Hirsekorn <span>Energy</span> Consulting</h1>
-    <p>Projekt-Dashboard für Waldemar und Alexander · Arbeitstitel, Design folgt</p>
+    <a class="logo" href="/" aria-label="hirsekorn energy consulting, Projekt-Dashboard"><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 35 L32 12 L58 35" fill="none" stroke="#0B4A33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#0A0D0C" stroke-width="3.5" stroke-linecap="round"><line x1="17" y1="40" x2="33" y2="40"/><line x1="17" y1="47" x2="40" y2="47"/><line x1="17" y1="54" x2="47" y2="54"/></g></svg><div><div class="word">hirsekorn<span>.</span></div><div class="tag2"><span>e</span><span>n</span><span>e</span><span>r</span><span>g</span><span>y</span><span style="width:5px"></span><span>c</span><span>o</span><span>n</span><span>s</span><span>u</span><span>l</span><span>t</span><span>i</span><span>n</span><span>g</span></div></div></a>
+    <p>Projekt-Dashboard für Waldemar und Alexander</p>
    </div>
-   <div class="stamp">Stand: 20.12.2026, 20:00 Uhr<br>Nächste große Frist: <b style="color:#fff">31.12.2026</b></div>
+   <div class="stamp">Stand: 20.12.2026, 20:15 Uhr<br>Nächste große Frist: <b>31.12.2026</b></div>
   </div>
   <div class="btns">
    <a class="btn" href="/berichte/marktrecherche.html">Marktrecherche</a>
@@ -126,10 +144,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
    <a class="btn grey" href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener" title="Kunden-Tool: Prototyp, Inhalt legen wir noch fest">Tool (Prototyp)</a>
    <a class="btn" href="https://app.notion.com/p/43cd1f4bfbc281db81bdd9ccc4cde653" target="_blank" rel="noopener">Notion-Masterplan</a>
    <a class="btn" href="/berichte/audit.html">Audit</a>
+   <a class="btn" href="#web">Design &amp; Mockups</a>
   </div>
  </div>
  <nav><div class="wrap">
-  <a href="#status">Status</a><a href="#news">News</a><a href="#todo">Top-To-dos</a><a href="#stand">Projektstand</a><a href="#plan">Businessplan</a><a href="#agenten">Agenten</a><a href="#kunde">Kundenorientierung</a><a href="#markt">Marktrecherche</a><a href="#social">Social Media</a><a href="#tools">Tools</a><a href="#docs">Dokumente</a>
+  <a href="#status">Status</a><a href="#news">News</a><a href="#todo">Top-To-dos</a><a href="#stand">Projektstand</a><a href="#plan">Businessplan</a><a href="#web">Webpräsenz &amp; Design</a><a href="#agenten">Agenten</a><a href="#kunde">Kundenorientierung</a><a href="#markt">Marktrecherche</a><a href="#social">Social Media</a><a href="#tools">Tools</a><a href="#docs">Dokumente</a>
  </div></nav>
 </header>
 
@@ -137,10 +156,10 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
 
 <section id="status" class="status">
  <div class="status-top">
-  <div><div class="lbl">Gesamtstatus</div><div class="big">22 %</div></div>
+  <div><div class="lbl">Gesamtstatus</div><div class="big">24 %</div></div>
   <div class="phase">Phase 1 von 3: Aufbau und Businessplan<span>Ziel: 33 % = Aufbau fertig, Businessplan steht</span></div>
  </div>
- <div class="track"><div class="fill" style="width:22%"></div><div class="mark" style="left:33.3%"></div><div class="mark" style="left:66.6%"></div></div>
+ <div class="track"><div class="fill" style="width:24%"></div><div class="mark" style="left:33.3%"></div><div class="mark" style="left:66.6%"></div></div>
  <div class="phases">
   <div class="on"><b>0–33 %</b>Aufbau / Businessplan</div>
   <div><b>33–66 %</b>Planung</div>
@@ -149,9 +168,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
  <div class="blocks">
   <div class="blk"><div class="n">BAUSTEIN 1</div><h3>Businessplan</h3><div class="p">90 %</div><div class="bar"><i style="width:90%"></i></div><p>Marktrecherche, Kundenorientierung und Businessplan Version 1 fertig; offen: dena-Listung, Region</p></div>
   <div class="blk"><div class="n">BAUSTEIN 2</div><h3>Social Media</h3><div class="p">15 %</div><div class="bar"><i style="width:15%"></i></div><p>Konzept „Energy Chamäleon“ steht, Kanal noch nicht live</p></div>
-  <div class="blk"><div class="n">BAUSTEIN 3</div><h3>Webpräsenz</h3><div class="p">10 %</div><div class="bar"><i style="width:10%"></i></div><p>Dashboard online, Drohnenflug-Entwurf und Logo-Vorschläge da; Name, Design und Homepage offen</p></div>
+  <div class="blk"><div class="n">BAUSTEIN 3</div><h3>Webpräsenz</h3><div class="p">20 %</div><div class="bar"><i style="width:20%"></i></div><p>Logo 11 gewählt, Mockups und Seitenaufbau stehen, Website wird gebaut</p></div>
   <div class="blk"><div class="n">BAUSTEIN 4</div><h3>Agentic Coding</h3><div class="p">5 %</div><div class="bar"><i style="width:5%"></i></div><p>Agentic Marketing und Sales: Aufteilung steht, noch nichts gebaut</p></div>
-  <div class="blk"><div class="n">BAUSTEIN 5</div><h3>Tool für den Kunden</h3><div class="p">10 %</div><div class="bar"><i style="width:10%"></i></div><p>Klickbarer Prototyp steht, Inhalt und Struktur werden festgelegt</p></div>
+  <div class="blk"><div class="n">BAUSTEIN 5</div><h3>Tool für den Kunden</h3><div class="p">15 %</div><div class="bar"><i style="width:15%"></i></div><p>Prototyp und 5 Mockups im neuen Design stehen, Tool wird gebaut</p></div>
   <div class="blk"><div class="n">BAUSTEIN 6</div><h3>Reale Testphase</h3><div class="p">0 %</div><div class="bar"><i style="width:0%"></i></div><p>Eröffnung mit echten Kunden. Ziel: 3 Referenzhäuser bis 31.01.2027</p></div>
  </div>
  <p class="note" style="margin:14px 0 0">Gesamtstatus = Durchschnitt der 6 Bausteine. Die Werte sind eine grobe Einschätzung und werden bei jedem Update angepasst.</p>
@@ -190,7 +209,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
   <tr><td class="n">2</td><td><b>Erste Kunden für den EBW-Zuschuss:</b> Falls gelistet, Anträge für Bekannte und Familie noch bis 31.12.2026 stellen (50 %, max. 650 €).</td><td>Waldemar</td><td>31.12.2026</td><td><span class="tag red">offen</span></td></tr>
   <tr><td class="n">3</td><td><b>Region, Kapazität, haupt- oder nebenberuflich</b> festlegen. Der Businessplan empfiehlt: nebenberuflich starten, 10 Kunden im Jahr 2027.</td><td>Beide</td><td>Ende Dez</td><td><span class="tag amber">offen</span></td></tr>
   <tr><td class="n">4</td><td><b>3 Referenzhäuser</b> bis 31.01.2027 gewinnen (Klimabonus-Frist als Anlass), mit Fotos und Zahlen für Instagram.</td><td>Beide</td><td>31.01.2027</td><td><span class="tag amber">offen</span></td></tr>
-  <tr><td class="n">5</td><td><b>Name und Marke prüfen</b> (DPMA-Markenrecherche, Domain, Instagram-Handle), Logo aus den <a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Logo-Vorschlägen</a> wählen, danach Design der Webpräsenz.</td><td>Alexander</td><td>Jan 2027</td><td><span class="tag amber">offen</span></td></tr>
+  <tr><td class="n">5</td><td><b>Name und Marke prüfen</b> (DPMA-Markenrecherche, Domain, Instagram-Handle). Logo 11 ist gewählt (<a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG#artboard-Logo11" target="_blank" rel="noopener">ansehen</a>).</td><td>Alexander</td><td>Jan 2027</td><td><span class="tag amber">offen</span></td></tr>
   <tr><td class="n">6</td><td><b>Recht und Absicherung:</b> GbR-Vertrag, Gewerbeanmeldung, Berufshaftpflicht, Impressum und Datenschutz für Web, Instagram und die Agenten (Kundendaten, KI-Kennzeichnung).</td><td>Beide</td><td>vor Start</td><td><span class="tag amber">offen</span></td></tr>
   <tr><td class="n">7</td><td><b>Agentic Marketing aufsetzen:</b> Content-Agent und Förder-Radar für die ersten Reels, ROI-Check als Lead-Funnel.</td><td>Alexander + Claude</td><td>Jan 2027</td><td><span class="tag grey">geplant</span></td></tr>
   <tr><td class="n">8</td><td><b>iSFP-Software 2.7.x</b> klären (welches Programm, Lizenz, Kosten). Optionen und Preise stehen im Businessplan, Kapitel 6.</td><td>Waldemar</td><td>Jan 2027</td><td><span class="tag grey">offen</span></td></tr>
@@ -207,13 +226,13 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
   <div class="card area"><div class="hd"><h3>2 · Businessplan</h3><span class="pc">100 %</span></div><div class="bar"><i style="width:100%"></i></div><p class="note">Version 1 fertig (20.12.2026). Zahlen nach den ersten Aufträgen schärfen</p><div class="links"><a href="/berichte/businessplan.html">Businessplan</a><a class="dl" href="/pdf/Hirsekorn_Businessplan_2026-12.pdf" download>Original-PDF</a></div></div>
   <div class="card area"><div class="hd"><h3>3 · Kundenorientierung & ROI</h3><span class="pc">90 %</span></div><div class="bar"><i style="width:90%"></i></div><p class="note">Version 1 fertig</p><div class="links"><a href="/berichte/kundenorientierung.html">Kundenorientierung</a><a class="dl" href="/pdf/Hirsekorn_Kundenorientierung_Foerderung_ROI_2026-12.pdf" download>Original-PDF</a><a href="https://claude.ai/artifact/T7zoqxq4ZVnPvFnrrduXKs" target="_blank" rel="noopener">ROI-Dokument</a></div></div>
   <div class="card area"><div class="hd"><h3>4 · Recht & Datenschutz</h3><span class="pc">5 %</span></div><div class="bar"><i style="width:5%"></i></div><p class="note">Offen. Empfehlungen zu GbR, Steuer und Versicherung im Businessplan, Kapitel 9</p><div class="links"><span class="off">Rechts-Check (offen)</span></div></div>
-  <div class="card area"><div class="hd"><h3>5 · Marke & Webpräsenz</h3><span class="pc">15 %</span></div><div class="bar"><i style="width:15%"></i></div><p class="note">Name als Arbeitstitel, Drohnenflug-Entwurf und Logo-Vorschläge da; Auswahl und Design offen</p><div class="links"><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Logo-Vorschläge</a><a href="https://claude.ai/artifact/XD4Ub81Jt4RHK79MdFSHPq" target="_blank" rel="noopener">Drohnenflug</a><a href="https://claude.ai/artifact/48kotR5N86u7CkYcgCHLzB" target="_blank" rel="noopener">Storyboard</a><span class="off">Homepage (offen)</span></div></div>
+  <div class="card area"><div class="hd"><h3>5 · Marke & Webpräsenz</h3><span class="pc">30 %</span></div><div class="bar"><i style="width:30%"></i></div><p class="note">Logo 11 „Racing-Grün“ gewählt, Mockups und Seitenaufbau stehen, Website in Arbeit</p><div class="links"><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG#artboard-Logo11" target="_blank" rel="noopener">Logo 11</a><a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf" target="_blank" rel="noopener">Mockups</a><a href="#web">Seitenaufbau</a><a href="https://claude.ai/artifact/XD4Ub81Jt4RHK79MdFSHPq" target="_blank" rel="noopener">Drohnenflug</a><a href="https://claude.ai/artifact/48kotR5N86u7CkYcgCHLzB" target="_blank" rel="noopener">Storyboard</a><span class="off">Website (in Arbeit)</span></div></div>
   <div class="card area"><div class="hd"><h3>6 · Social Media & Video</h3><span class="pc">25 %</span></div><div class="bar"><i style="width:25%"></i></div><p class="note">Konzept „Energy Chamäleon“ steht</p><div class="links"><a href="https://claude.ai/artifact/C3xDcjr1B5Qh8jUPHXHmgR" target="_blank" rel="noopener">Energy Chamäleon</a><span class="off">Instagram (offen)</span></div></div>
   <div class="card area"><div class="hd"><h3>7a · Agentic Marketing</h3><span class="pc">10 %</span></div><div class="bar"><i style="width:10%"></i></div><p class="note">Kunden finden. Instagram-Konzept steht, Agenten noch nicht gebaut</p><div class="links"><a href="#agenten">Agenten-Übersicht</a><span class="off">Agenten (offen)</span></div></div>
   <div class="card area"><div class="hd"><h3>7b · Agentic Sales</h3><span class="pc">5 %</span></div><div class="bar"><i style="width:5%"></i></div><p class="note">Mit Interessenten arbeiten bis zur Beauftragung. Ablauf steht im Kundenorientierungs-Dokument</p><div class="links"><a href="#agenten">Agenten-Übersicht</a><span class="off">Agenten (offen)</span></div></div>
-  <div class="card area"><div class="hd"><h3>8 · Kunden-Tool nach Beauftragung</h3><span class="pc">10 %</span></div><div class="bar"><i style="width:10%"></i></div><p class="note">Klickbarer Prototyp steht; Datenerfassung, Status, ROI-Rechner</p><div class="links"><a href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener">Tool-Prototyp</a><a href="https://claude.ai/artifact/T7zoqxq4ZVnPvFnrrduXKs" target="_blank" rel="noopener">ROI-Rechenmodell</a></div></div>
+  <div class="card area"><div class="hd"><h3>8 · Kunden-Tool nach Beauftragung</h3><span class="pc">15 %</span></div><div class="bar"><i style="width:15%"></i></div><p class="note">Prototyp und 5 Mockups (Übersicht, Mein Haus, Unterlagen, ROI-Rechner, Fristen)</p><div class="links"><a href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener">Tool-Prototyp</a><a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Tool1-Uebersicht" target="_blank" rel="noopener">Tool-Mockups</a><a href="https://claude.ai/artifact/T7zoqxq4ZVnPvFnrrduXKs" target="_blank" rel="noopener">ROI-Rechenmodell</a></div></div>
   <div class="card area"><div class="hd"><h3>9 · Vertrieb & Partner</h3><span class="pc">5 %</span></div><div class="bar"><i style="width:5%"></i></div><p class="note">Handwerker, Makler, Banken als Zubringer. Offen</p><div class="links"><span class="off">Partnerliste (offen)</span></div></div>
-  <div class="card area"><div class="hd"><h3>10 · Dashboard & Auswertung</h3><span class="pc">35 %</span></div><div class="bar"><i style="width:35%"></i></div><p class="note">Diese Seite mit Gesamtstatus und Original-PDFs; Web- und Social-Auswertung folgen</p><div class="links"><a href="/berichte/audit.html">Audit</a><span class="off">Auswertung (offen)</span></div></div>
+  <div class="card area"><div class="hd"><h3>10 · Dashboard & Auswertung</h3><span class="pc">40 %</span></div><div class="bar"><i style="width:40%"></i></div><p class="note">Diese Seite im neuen Design, mit Gesamtstatus und Original-PDFs; Web- und Social-Auswertung folgen</p><div class="links"><a href="/berichte/audit.html">Audit</a><span class="off">Auswertung (offen)</span></div></div>
  </div>
  <p class="note" style="margin-top:12px">Alle Aufgaben je Bereich: <a href="https://app.notion.com/p/43cd1f4bfbc281db81bdd9ccc4cde653" target="_blank" rel="noopener">Notion-Masterplan</a></p>
 </section>
@@ -244,6 +263,38 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
    <li><b>Ziel 2027:</b> 10 bezahlte Kunden, 3 davon mit Baubegleitung.</li>
   </ul>
   <div class="links"><a href="/berichte/businessplan.html">Ganzen Businessplan lesen</a><a class="dl" href="/pdf/Hirsekorn_Businessplan_2026-12.pdf" download>Original-PDF mit Grafiken</a></div></div>
+ </div>
+</section>
+
+<section id="web">
+ <h2>Webpräsenz, Design und Kunden-Tool</h2>
+ <p class="sub">Logo 11 „Racing-Grün · offenes Dach“ ist gewählt. Die Mockups zeigen Website und Kundenportal in diesem Design. Website und Tool werden gerade gebaut; die Links kommen hier dazu, sobald sie stehen.</p>
+ <div class="grid g3">
+  <div class="card"><h3>Website</h3><p>Start mit Drohnenflug durchs Haus, danach Schnellrechner, Kontakt, Tool-Vorschau, Kunden-News und Über uns.</p>
+   <div class="links"><span class="off">Website (in Arbeit)</span><a href="https://claude.ai/artifact/XD4Ub81Jt4RHK79MdFSHPq" target="_blank" rel="noopener">Drohnenflug-Prototyp</a><a href="https://claude.ai/artifact/48kotR5N86u7CkYcgCHLzB" target="_blank" rel="noopener">Storyboard</a></div></div>
+  <div class="card"><h3>Kunden-Tool</h3><p>Kundenportal nach der Beauftragung zum Wischen: Übersicht mit ROI-Kompass, Mein Haus, Unterlagen, ROI-Rechner, Förderung und Fristen.</p>
+   <div class="links"><span class="off">Tool (in Arbeit)</span><a href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener">Tool-Prototyp</a></div></div>
+  <div class="card"><h3>Logo und Farben</h3><p>Signet: offenes Dach mit drei Balken. Schrift Sora, Text Inter. Viel Weiß, Akzente in Grün und Schwarz.</p>
+   <div class="swatches"><div><i style="background:#0B4A33"></i>Racing-Grün</div><div><i style="background:#0A0D0C"></i>Tiefschwarz</div><div><i style="background:#2E8F63"></i>Signalgrün</div><div><i style="background:#8FD3B0"></i>Salbei</div><div><i style="background:#F5F5F1"></i>Papier</div></div>
+   <div class="links"><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG#artboard-Logo11" target="_blank" rel="noopener">Logo 11</a><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Alle Logo-Vorschläge</a></div></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Seitenaufbau der Website (Mockups)</h3>
+  <div class="boards">
+   <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Main" target="_blank" rel="noopener"><b>1</b><span>Start mit Drohnenflug</span></a>
+   <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Web2-Schnellrechner" target="_blank" rel="noopener"><b>2</b><span>Schnellrechner (z. B. 200 m², Baujahr 1994)</span></a>
+   <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Web3-Kontakt-Tool" target="_blank" rel="noopener"><b>3</b><span>Kontakt und Tool-Vorschau</span></a>
+   <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Web4-News" target="_blank" rel="noopener"><b>4</b><span>Kunden-News</span></a>
+   <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Web5-UeberUns" target="_blank" rel="noopener"><b>5</b><span>Über uns und Footer</span></a>
+  </div>
+  <h3 style="margin-top:16px">Kundenportal (Mockups, Handy)</h3>
+  <div class="boards">
+   <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Tool1-Uebersicht" target="_blank" rel="noopener"><b>1</b><span>Übersicht und ROI-Kompass</span></a>
+   <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Tool2-MeinHaus" target="_blank" rel="noopener"><b>2</b><span>Mein Haus</span></a>
+   <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Tool3-Unterlagen" target="_blank" rel="noopener"><b>3</b><span>Unterlagen</span></a>
+   <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Tool4-ROI-Rechner" target="_blank" rel="noopener"><b>4</b><span>ROI-Rechner</span></a>
+   <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf#artboard-Tool5-Fristen" target="_blank" rel="noopener"><b>5</b><span>Förderung und Fristen</span></a>
+  </div>
+  <div class="links"><a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf" target="_blank" rel="noopener">Alle Mockups öffnen</a></div>
  </div>
 </section>
 
@@ -353,7 +404,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
    <li><a href="/berichte/businessplan.html">Businessplan 2027</a> (Version 1)</li>
    <li>Claude-Projekt „ENERGY“ für Recherche, Dokumente und Agenten</li>
    <li><a href="https://claude.ai/artifact/XD4Ub81Jt4RHK79MdFSHPq" target="_blank" rel="noopener">Homepage-Entwurf Drohnenflug</a> und <a href="https://claude.ai/artifact/48kotR5N86u7CkYcgCHLzB" target="_blank" rel="noopener">Storyboard</a> (Artefakte)</li>
-   <li><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Logo-Vorschläge</a> (Artefakt)</li>
+   <li><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Logo-Vorschläge</a> (gewählt: Logo 11) und <a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf" target="_blank" rel="noopener">Mockups</a> für Website und Tool</li>
    <li><a href="https://claude.ai/artifact/C3xDcjr1B5Qh8jUPHXHmgR" target="_blank" rel="noopener">Energy Chamäleon</a> (Instagram-Konzept)</li>
    <li><a href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener">Kunden-Tool Prototyp</a> (Artefakt)</li>
    <li>Vercel und GitHub: dieses Dashboard, später die Homepage</li>
@@ -383,11 +434,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
   <div class="card doc"><div class="ic">PDF</div><div><h3>Businessplan 2027</h3><p class="note">Version 1 · 20.12.2026 · 14 Seiten mit Grafiken · 12 Kapitel: Szenarien 10, 30 und 50 Kunden, Einnahmen, Ausgaben, Team, Kapazität, Tools und Lizenzen, Recht, Risiken, Fahrplan 2027</p><div class="links"><a href="/berichte/businessplan.html">Lesen</a><a class="dl" href="/pdf/Hirsekorn_Businessplan_2026-12.pdf" download>Original-PDF (0,5 MB)</a><a href="/berichte/businessplan.html?print=1">Als PDF speichern</a></div></div></div>
   <div class="card doc"><div class="ic">PDF</div><div><h3>Kundenorientierung: Budget, Förderung, ROI</h3><p class="note">Version 1 · 20.12.2026 · 13 Seiten mit Grafiken · 9 Kapitel: Förderlandschaft, Klimabonus-Frist, Entscheidungslogik, Maßnahmen-Katalog, Szenarien, ROI-Rechenmodell</p><div class="links"><a href="/berichte/kundenorientierung.html">Lesen</a><a class="dl" href="/pdf/Hirsekorn_Kundenorientierung_Foerderung_ROI_2026-12.pdf" download>Original-PDF (0,4 MB)</a><a href="/berichte/kundenorientierung.html?print=1">Als PDF speichern</a></div></div></div>
   <div class="card doc"><div class="ic">PDF</div><div><h3>Audit: Lage und Optionen</h3><p class="note">Version 1 · 20.12.2026 · 8 Kapitel: Kurzfazit, Ausgangslage, Bewertung, Optionen, Risiken, Tun, Lassen, offene Fragen</p><div class="links"><a href="/berichte/audit.html">Lesen</a><a href="/berichte/audit.html?print=1">Als PDF speichern</a></div></div></div>
-  <div class="card doc"><div class="ic">DOC</div><div><h3>Weitere Konzepte</h3><p class="note">Logo-Vorschläge, Energy Chamäleon (Instagram), Drohnenflug und Storyboard (Homepage), Kunden-Tool-Prototyp, ROI-Dokument</p><div class="links"><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Logo-Vorschläge</a><a href="https://claude.ai/artifact/C3xDcjr1B5Qh8jUPHXHmgR" target="_blank" rel="noopener">Chamäleon</a><a href="https://claude.ai/artifact/XD4Ub81Jt4RHK79MdFSHPq" target="_blank" rel="noopener">Drohnenflug</a><a href="https://claude.ai/artifact/48kotR5N86u7CkYcgCHLzB" target="_blank" rel="noopener">Storyboard</a><a href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener">Tool-Prototyp</a><a href="https://claude.ai/artifact/T7zoqxq4ZVnPvFnrrduXKs" target="_blank" rel="noopener">ROI-Dokument</a></div><p class="note" style="margin-top:8px">Die Artefakt-Links öffnen sich nur für den Besitzer oder wenn sie in Claude geteilt sind.</p></div></div>
+  <div class="card doc"><div class="ic">DOC</div><div><h3>Weitere Konzepte</h3><p class="note">Logo-Vorschläge, Mockups Website und Tool, Energy Chamäleon (Instagram), Drohnenflug und Storyboard (Homepage), Kunden-Tool-Prototyp, ROI-Dokument</p><div class="links"><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Logo-Vorschläge</a><a href="https://claude.ai/artifact/U4RG1obQ32ftF8niDZqrnf" target="_blank" rel="noopener">Mockups</a><a href="https://claude.ai/artifact/C3xDcjr1B5Qh8jUPHXHmgR" target="_blank" rel="noopener">Chamäleon</a><a href="https://claude.ai/artifact/XD4Ub81Jt4RHK79MdFSHPq" target="_blank" rel="noopener">Drohnenflug</a><a href="https://claude.ai/artifact/48kotR5N86u7CkYcgCHLzB" target="_blank" rel="noopener">Storyboard</a><a href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener">Tool-Prototyp</a><a href="https://claude.ai/artifact/T7zoqxq4ZVnPvFnrrduXKs" target="_blank" rel="noopener">ROI-Dokument</a></div><p class="note" style="margin-top:8px">Die Artefakt-Links öffnen sich nur für den Besitzer oder wenn sie in Claude geteilt sind.</p></div></div>
  </div>
 </section>
 
 </main>
-<footer>Hirsekorn Energy Consulting · internes Projekt-Dashboard · bitte nicht öffentlich verlinken</footer>
+<footer>hirsekorn energy consulting · internes Projekt-Dashboard · bitte nicht öffentlich verlinken</footer>
 </body>
 </html>

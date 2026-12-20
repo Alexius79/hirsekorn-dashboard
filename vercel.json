@@ -1,11 +1,27 @@
 {
   "rewrites": [
-    { "source": "/berichte/audit.html", "destination": "https://hirsekorn-dashboard-23ykm7a1y-alexius79s-projects.vercel.app/berichte/audit.html" },
-    { "source": "/berichte/marktrecherche.html", "destination": "https://hirsekorn-dashboard-23ykm7a1y-alexius79s-projects.vercel.app/berichte/marktrecherche.html" },
-    { "source": "/berichte/kundenorientierung.html", "destination": "https://hirsekorn-dashboard-23ykm7a1y-alexius79s-projects.vercel.app/berichte/kundenorientierung.html" },
-    { "source": "/berichte/report.css", "destination": "https://hirsekorn-dashboard-23ykm7a1y-alexius79s-projects.vercel.app/berichte/report.css" }
+    {
+      "source": "/berichte/audit.html",
+      "destination": "https://hirsekorn-dashboard-23ykm7a1y-alexius79s-projects.vercel.app/berichte/audit.html"
+    },
+    {
+      "source": "/berichte/marktrecherche.html",
+      "destination": "https://hirsekorn-dashboard-23ykm7a1y-alexius79s-projects.vercel.app/berichte/marktrecherche.html"
+    },
+    {
+      "source": "/berichte/kundenorientierung.html",
+      "destination": "https://hirsekorn-dashboard-23ykm7a1y-alexius79s-projects.vercel.app/berichte/kundenorientierung.html"
+    }
   ],
   "headers": [
-    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] }
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
   ]
 }
