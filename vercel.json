@@ -23,5 +23,17 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/website",
+      "destination": "https://hirsekorn-website.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/website/:path*",
+      "destination": "https://hirsekorn-website.vercel.app/",
+      "permanent": false
+    }
   ]
 }
