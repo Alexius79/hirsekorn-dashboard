@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="de" class="locked">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hirsekorn. energy consulting</title>
+<meta name="claude:search" content="Website-Entwurf einer Energieberatung mit Drohnenflug durchs Haus als Startbild, Beispielrechnung für ein 200-m²-Haus von 1994 mit Grafiken, Schnellrechner für Förderung und Ersparnis, Kontaktbereich, wischbarer Tool-Vorschau, Kunden-News und Über uns. Weiß mit Racing-Grün und Schwarz, ähnlich einer modernen Handwerks- oder Beratungs-Landingpage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--g:#0B4A33;--g2:#2E8F63;--sage:#8FD3B0;--ink:#0A0D0C;--soft:#3F4A45;--mute:#5C6A63;--paper:#F5F5F1;--line:#E3E6E2;--heat:#E8913F}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,4vw,44px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:var(--g)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.eyebrow{font-size:13px;font-weight:600;color:var(--g2);margin-bottom:10px}
+.lead{font-size:18px;color:var(--soft);max-width:640px}
+section.band{padding:clamp(56px,8vw,96px) 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn.p{background:var(--g);color:#fff}.btn.p:hover{background:#093d2a}
+.btn.s{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.w{background:#fff;color:var(--g)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+/* Kopfzeile */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;background:#ffffffe8;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{font:700 19px/1 Sora,sans-serif;letter-spacing:.045em}.logo b i{font-style:normal;color:var(--g);letter-spacing:0}
+.logo small{display:flex;justify-content:space-between;font:500 7.4px/1 Sora,sans-serif;color:var(--soft);margin-top:4px;padding-right:7px}
+.menu{display:flex;align-items:center;gap:24px;font-size:14px}
+.menu a{color:var(--soft);text-decoration:none}.menu a.btn{color:#fff;min-height:40px;padding:0 18px;font-size:14px}
+@media(max-width:860px){.menu a:not(.btn){display:none}}
+/* Drohnenflug */
+#flight{position:relative;height:1000vh;background:var(--paper)}
+.sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#stage{position:absolute;inset:0}#stage canvas{display:block;width:100%;height:100%}
+#card{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(70px,9vh,96px);width:min(310px,calc(100vw - 96px));background:#fffffff2;border-radius:14px;padding:12px 14px;z-index:2;font-size:13.5px;line-height:1.45;box-shadow:0 8px 30px #0a0d0c26;transition:opacity .35s,transform .35s;border-top:3px solid var(--g)}
+#card.off{opacity:0;transform:translateY(12px)}
+#card .k{font-size:11.5px;color:var(--g2);font-weight:600;margin-bottom:2px}
+#card h2{font-size:clamp(17px,1.6vw,20px);margin-bottom:6px}
+#card p{margin:0 0 6px;color:var(--soft)}
+#card .f{font-size:12px;border-top:1px solid var(--line);padding-top:6px;margin-top:6px;color:var(--mute)}
+#card .f b{color:var(--g)}
+#nav{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;gap:6px;overflow-x:auto;padding:12px clamp(12px,2vw,28px);scrollbar-width:none}
+#nav button{flex:none;font:400 13px Inter,sans-serif;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fffffff0;color:var(--ink);cursor:pointer}
+#nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
+#bar{position:absolute;top:64px;left:0;height:3px;background:var(--g2);z-index:4;width:0}
+.fctl{position:absolute;top:78px;right:clamp(12px,2vw,28px);z-index:4;display:flex;gap:8px}
+.fctl button{font:600 13px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#ffffffee;color:var(--ink);cursor:pointer}
+.fctl button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+#therm{position:absolute;right:0;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 10px;border-radius:14px 0 0 14px;border:0;background:var(--heat);color:var(--ink);font:600 12px Inter,sans-serif;cursor:pointer;box-shadow:0 6px 24px #0a0d0c33}
+#therm[aria-pressed=true]{background:var(--ink);color:#fff}
+#hud{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 60%,#000a 100%)}
+#cross{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border:2px solid #fff;border-radius:50%;opacity:.85}
+#cross::before,#cross::after{content:"";position:absolute;background:#fff;left:50%;top:-10px;width:2px;height:64px;margin-left:-1px;opacity:.6}#cross::after{transform:rotate(90deg)}
+#read{position:absolute;left:50%;top:50%;margin:30px 0 0 30px;color:#fff;font:600 18px Sora,sans-serif;text-shadow:0 1px 3px #000}
+#scale{position:absolute;right:clamp(80px,8vw,110px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-size:12px;text-shadow:0 1px 2px #000}
+#grad{width:12px;height:200px;border-radius:6px;background:linear-gradient(#fff7d6,#fcbf3a,#f06a1d,#c0283c,#6a0f8e,#1f0c48,#05030f)}
+#hudt{position:absolute;left:50%;top:120px;transform:translateX(-50%);color:#fff;font-size:13px;background:#0008;padding:4px 10px;border-radius:999px;white-space:nowrap}
+#credit{position:absolute;right:12px;bottom:58px;font-size:11px;color:#fff;text-shadow:0 1px 2px #000a;z-index:2;max-width:60vw;text-align:right}
+.skip{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);z-index:3}
+#load{position:fixed;inset:0;z-index:50;background:#fff;display:grid;place-items:center;padding:24px;transition:opacity .6s}
+#load.gone{opacity:0;pointer-events:none}
+#load .in{width:min(420px,100%);display:flex;flex-direction:column;gap:16px}
+#lprog{height:6px;border-radius:3px;background:var(--line);overflow:hidden}#lbar{height:100%;width:0;background:var(--g);transition:width .2s}
+#load .row{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+html.locked,html.locked body{overflow:hidden;touch-action:none}
+@media(max-width:600px){#card{bottom:60px;padding:10px 12px;width:calc(100vw - 80px)}#card h2{font-size:16px}#card p{font-size:12.5px}#credit,.skip{display:none}#scale{right:64px}#grad{height:140px}}
+/* Inhalt */
+.hero2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px;align-items:end}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:28px}
+.fact{background:var(--paper);border-radius:14px;padding:16px}
+.fact span{display:block;font-size:13px;color:var(--mute)}
+.fact b{font:700 clamp(19px,1.8vw,23px)/1.2 Sora,sans-serif;color:var(--ink)}
+.fact.g{background:var(--g);color:#fff}.fact.g span{color:#CFE5DA}.fact.g b{color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px;margin-top:32px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff}
+.panel h3{margin-bottom:4px}.panel .sub{font-size:14px;color:var(--mute);margin-bottom:16px}
+.mrow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+.mbar{height:22px;border-radius:6px;background:var(--paper);display:flex;overflow:hidden}
+.mbar i{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+svg text{font-family:Inter,sans-serif}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+/* Rechner */
+.calc{background:var(--paper)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px;margin-top:32px}
+.fields{display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:480px){.fields{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--soft)}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid #C9D3CE;border-radius:10px;padding:12px 14px;min-height:48px;width:100%}
+.chk{flex-direction:row;align-items:center;gap:10px;font-size:14px;grid-column:1/-1}.chk input{width:22px;height:22px;min-height:0;accent-color:var(--g)}
+.res{background:var(--g);color:#fff;border-radius:22px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:20px}
+.res .kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.res .kp span{display:block;font-size:13px;color:#CFE5DA}
+.res .kp b{font:700 clamp(24px,3vw,32px)/1.15 Sora,sans-serif}
+.res .kp .hl b{color:var(--sage)}
+.res ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.res li{display:flex;gap:10px;align-items:flex-start}
+.res li em{flex:none;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--ink);font:700 12px/24px Inter,sans-serif;text-align:center;font-style:normal}
+.res li:first-child em{background:var(--sage)}
+.res .tag{align-self:flex-start;font-size:12px;color:#CFE5DA;border:1px solid #4F7F69;border-radius:999px;padding:3px 10px}
+/* Kontakt */
+.contact{background:var(--g);color:#fff}
+.contact .lead{color:#CFE5DA}
+.cform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:#fff;color:var(--ink);border-radius:18px;padding:20px}
+.cform .full{grid-column:1/-1}
+@media(max-width:480px){.cform{grid-template-columns:1fr}}
+textarea{font:16px Inter,sans-serif;border:1px solid #C9D3CE;border-radius:10px;padding:12px 14px;min-height:96px;resize:vertical}
+#cmsg{font-size:14px;color:var(--g)}
+/* Tool-Karussell */
+.car{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;margin-top:28px;scrollbar-width:thin}
+.slide{flex:0 0 min(320px,82vw);scroll-snap-align:start;border-radius:22px;background:var(--ink);padding:10px;color:#fff}
+.screen{background:#fff;color:var(--ink);border-radius:16px;height:360px;padding:16px;display:flex;flex-direction:column;gap:10px;overflow:hidden;font-size:13px}
+.screen .hd{display:flex;justify-content:space-between;align-items:center;font:600 15px Sora,sans-serif}
+.screen .chip{font:500 11px Inter,sans-serif;background:#E6F4EC;color:var(--g);padding:3px 8px;border-radius:999px}
+.row2{display:flex;justify-content:space-between;gap:8px;padding:9px 10px;background:var(--paper);border-radius:10px}
+.prog{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.prog i{display:block;height:100%;background:var(--g2)}
+.slide .cap{padding:12px 8px 6px}.slide .cap b{font:600 16px Sora,sans-serif}.slide .cap span{display:block;font-size:13px;color:#B9C7C0}
+.carnav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.round{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:20px}
+/* News */
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:28px}
+.nc{border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:8px;background:#fff}
+.nc .t{font-size:12px;font-weight:600;color:var(--g2)}
+.nc h3{font-size:19px}
+.nc p{font-size:15px;color:var(--soft)}
+/* Leistungen / Team */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px}
+.svc div{background:var(--paper);border-radius:18px;padding:20px}
+.svc b{display:block;font:600 18px Sora,sans-serif;margin-bottom:6px}
+.svc p{font-size:15px;color:var(--soft)}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:28px}
+.person{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:18px}
+.av{flex:none;width:72px;height:72px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:700 24px Sora,sans-serif}
+.person p{font-size:14px;color:var(--soft)}
+footer{background:var(--ink);color:#B9C7C0;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="load" role="status"><div class="in">
+  <div class="logo"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 35 L32 12 L58 35" fill="none" stroke="#0B4A33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#0A0D0C" stroke-width="3.5" stroke-linecap="round"><line x1="17" y1="40" x2="33" y2="40"/><line x1="17" y1="47" x2="40" y2="47"/><line x1="17" y1="54" x2="47" y2="54"/></g></svg><div><b>hirsekorn<i>.</i></b><small><span>e</span><span>n</span><span>e</span><span>r</span><span>g</span><span>y</span><span>&nbsp;</span><span>c</span><span>o</span><span>n</span><span>s</span><span>u</span><span>l</span><span>t</span><span>i</span><span>n</span><span>g</span></small></div></div>
+  <h2 style="font-size:clamp(26px,5vw,36px)">Ihr Haus wird geladen</h2>
+  <div id="lprog" role="progressbar" aria-label="Ladefortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="lbar"></div></div>
+  <div class="row"><span id="lmsg">Möbel, Licht und Himmel werden vorbereitet</span><span id="lpc">0 %</span></div>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="logo" href="#flight" aria-label="hirsekorn energy consulting, zum Anfang"><svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 35 L32 12 L58 35" fill="none" stroke="#0B4A33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#0A0D0C" stroke-width="3.5" stroke-linecap="round"><line x1="17" y1="40" x2="33" y2="40"/><line x1="17" y1="47" x2="40" y2="47"/><line x1="17" y1="54" x2="47" y2="54"/></g></svg><div><b>hirsekorn<i>.</i></b><small><span>e</span><span>n</span><span>e</span><span>r</span><span>g</span><span>y</span><span>&nbsp;</span><span>c</span><span>o</span><span>n</span><span>s</span><span>u</span><span>l</span><span>t</span><span>i</span><span>n</span><span>g</span></small></div></a>
+  <nav class="menu" aria-label="Hauptmenü"><a href="#beispiel">Beispiel</a><a href="#rechner">Schnellrechner</a><a href="#tool">Unser Tool</a><a href="#news">News</a><a href="#team">Über uns</a><a class="btn p" href="#kontakt">Kontakt</a></nav>
+</div></header>
+
+<section id="flight" aria-label="Drohnenflug durchs Haus">
+  <div class="sticky">
+    <div id="bar"></div>
+    <div id="stage"></div>
+    <div class="fctl"><button id="play" aria-pressed="false">Automatisch fliegen</button></div>
+    <button id="therm" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/><path d="M12 9v7"/></svg><span>Wärmebild</span></button>
+    <div id="hud" hidden><div id="cross"></div><div id="read">– °C</div><div id="scale"><span>20 °C</span><div id="grad"></div><span>-5 °C</span></div><div id="hudt">Wärmebild · außen 0 °C</div></div>
+    <section id="card" aria-live="polite"><div class="k" id="ck"></div><h2 id="ch"></h2><p id="cp"></p><div class="f" id="cf"></div></section>
+    <a class="btn s skip" href="#beispiel">Flug überspringen</a>
+    <nav id="nav" aria-label="Stationen"></nav>
+    <div id="credit">Möbel: Khronos glTF Sample Assets (CC BY 4.0) · Himmel: Poly Haven (CC0)</div>
+  </div>
+</section>
+
+<section class="band" id="beispiel"><div class="wrap">
+  <div class="hero2">
+    <div><div class="eyebrow">Beispielrechnung</div><h2>Einfamilienhaus, 200&nbsp;m², Baujahr 1994</h2></div>
+    <p class="lead">So rechnen wir für ein typisches Haus: 30 Jahre alte Gasheizung, ungedämmter Dachboden, Fenster zweifach verglast, Budget 40.000 €. Was lohnt sich, was gibt der Staat dazu und ab wann sind Sie im Plus?</p>
+  </div>
+  <div class="facts" id="facts"></div>
+  <div class="grid2">
+    <div class="panel"><h3>Kosten und Förderung je Maßnahme</h3><div class="sub">Grün zahlt der Staat, Schwarz zahlen Sie.</div><div id="mbars"></div>
+      <div class="legend"><span style="--c:#2E8F63">Förderung</span><span style="--c:#0A0D0C">Eigenanteil</span></div></div>
+    <div class="panel"><h3>Energiekosten pro Jahr</h3><div class="sub">Heute mit Gas, nachher mit Wärmepumpe und Dämmung</div><svg id="ebars" width="100%" height="260" role="img" aria-label="Energiekosten vorher und nachher"></svg></div>
+    <div class="panel" style="grid-column:1/-1"><h3>Lohnt sich das? Kosten über 20 Jahre</h3><div class="sub">Eigenanteil plus Energiekosten im Vergleich zu „weiter wie bisher“</div><svg id="line" width="100%" height="300" role="img" aria-label="Kumulierte Kosten über 20 Jahre"></svg>
+      <div class="legend"><span style="--c:#0B4A33">Sanierung: Eigenanteil + Energiekosten</span><span style="--c:#B0B8B4">Weiter wie bisher: nur Gaskosten</span></div></div>
+  </div>
+  <p class="note" id="assume"></p>
+</div></section>
+
+<section class="band calc" id="rechner"><div class="wrap">
+  <div class="eyebrow">Schnellrechner</div><h2>Was bringt Ihr Budget?</h2>
+  <p class="lead" style="margin-top:12px">Sechs Angaben, eine erste Schätzung in 30 Sekunden. Vorausgefüllt mit dem Beispielhaus.</p>
+  <div class="cgrid">
+    <form id="cf2" class="fields" onsubmit="return false">
+      <label>Wohnfläche (m²)<input id="qa" type="number" min="50" max="600" step="5" value="200" inputmode="numeric"></label>
+      <label>Baujahr<input id="qy" type="number" min="1900" max="2026" value="1994" inputmode="numeric"></label>
+      <label>Heizung heute<select id="qh"><option value="gas">Gas</option><option value="oil">Öl</option><option value="wp">Wärmepumpe</option></select></label>
+      <label>Alter der Heizung (Jahre)<input id="qha" type="number" min="0" max="60" value="30" inputmode="numeric"></label>
+      <label>Ihr Budget (€)<input id="qb" type="number" min="0" step="1000" value="40000" inputmode="numeric"></label>
+      <label>Verbrauch pro Jahr (kWh, optional)<input id="qk" type="number" min="0" step="500" placeholder="wird geschätzt" inputmode="numeric"></label>
+      <label class="chk"><input id="ql" type="checkbox"> Haushaltseinkommen unter 40.000 € pro Jahr</label>
+    </form>
+    <div class="res" aria-live="polite">
+      <span class="tag">Grobe Schätzung, ersetzt keine Beratung</span>
+      <div class="kp"><div class="hl"><span>Mögliche Förderung</span><b id="rf">–</b></div><div><span>Ihr Eigenanteil</span><b id="re">–</b></div><div><span>Ersparnis pro Jahr</span><b id="rs">–</b></div><div><span>Amortisation</span><b id="rm">–</b></div></div>
+      <div><div style="font-weight:600;margin-bottom:8px">Empfohlene Reihenfolge</div><ol id="rl"></ol></div>
+      <a class="btn w" href="#kontakt" id="toContact">Ergebnis mit Berater besprechen</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band contact" id="kontakt"><div class="wrap">
+  <div class="cgrid" style="margin-top:0;align-items:center">
+    <div><div class="eyebrow" style="color:var(--sage)">Kontakt</div><h2>Mit uns Kontakt aufnehmen</h2><p class="lead" style="margin-top:12px">Rückruf, Telefon oder WhatsApp. Ihr Ergebnis aus dem Schnellrechner schicken wir automatisch mit. Telefon: [Ihre Nummer] · E-Mail: [Ihre Adresse]</p></div>
+    <form class="cform" id="contactForm">
+      <label>Name<input id="cn" autocomplete="name"></label>
+      <label>Telefon oder E-Mail<input id="cc" autocomplete="email"></label>
+      <label class="full">Worum geht es?<textarea id="ct">Ich interessiere mich für eine Beratung zu meinem Haus.</textarea></label>
+      <button class="btn p full" type="submit">Rückruf anfordern</button>
+      <p id="cmsg" class="full" role="status"></p>
+    </form>
+  </div>
+</div></section>
+
+<section class="band" id="tool"><div class="wrap">
+  <div class="hero2"><div><div class="eyebrow">Unser Tool</div><h2>Ihr Haus, Ihre Förderung, Ihre Fristen. An einem Ort.</h2></div>
+  <div class="carnav"><button class="round" id="prev" aria-label="Zurück">‹</button><button class="round" id="next" aria-label="Weiter">›</button></div></div>
+  <div class="car" id="car" tabindex="0" aria-label="Tool-Vorschau, nach links und rechts wischen">
+    <div class="slide"><div class="screen"><div class="hd">Übersicht <span class="chip">Schritt 3 von 8</span></div><div class="prog"><i style="width:38%"></i></div><div class="row2"><span>Förderung</span><b style="color:#0B4A33">13.810 €</b></div><div class="row2"><span>Nächster Termin</span><b>14.01.</b></div><div class="row2"><span>Offene Unterlagen</span><b>2</b></div><div class="row2"><span>Ersparnis pro Jahr</span><b>≈ 1.510 €</b></div></div><div class="cap"><b>Übersicht</b><span>Alles auf einen Blick</span></div></div>
+    <div class="slide"><div class="screen"><div class="hd">Mein Haus <span class="chip">200 m²</span></div><div class="row2"><span>Baujahr</span><b>1994</b></div><div class="row2"><span>Heizung</span><b>Gas, 30 J.</b></div><div class="row2"><span>Verbrauch</span><b>26.000 kWh</b></div><div class="row2"><span>Fenster</span><b>2-fach</b></div><div class="row2"><span>Fotos</span><b>8 hochgeladen</b></div></div><div class="cap"><b>Mein Haus</b><span>Daten und Fotos erfassen</span></div></div>
+    <div class="slide"><div class="screen"><div class="hd">Unterlagen <span class="chip">2 offen</span></div><div class="row2"><span>Grundriss</span><b style="color:#2E8F63">✓</b></div><div class="row2"><span>Heizkostenabrechnung</span><b style="color:#2E8F63">✓</b></div><div class="row2"><span>Schornsteinfeger-Protokoll</span><b style="color:#B4691F">offen</b></div><div class="row2"><span>Einkommensnachweis</span><b style="color:#B4691F">offen</b></div></div><div class="cap"><b>Unterlagen</b><span>Checkliste statt Zettelchaos</span></div></div>
+    <div class="slide"><div class="screen"><div class="hd">ROI-Rechner <span class="chip">Budget 40.000 €</span></div><div class="row2"><span>Wärmepumpe</span><b style="color:#0B4A33">16 J.</b></div><div class="row2"><span>Dachboden</span><b style="color:#0B4A33">14 J.</b></div><div class="row2"><span>Abgleich</span><b style="color:#0B4A33">7 J.</b></div><div class="row2"><span>Fenster</span><b style="color:#B4691F">≈ 80 J.</b></div><div style="color:#5C6A63">Neue Fenster lohnen sich hier nicht.</div></div><div class="cap"><b>ROI-Rechner</b><span>Was lohnt sich zuerst?</span></div></div>
+    <div class="slide"><div class="screen"><div class="hd">Fristen <span class="chip">1 dringend</span></div><div class="row2"><span>Klimabonus-Antrag</span><b style="color:#B4691F">31.01.2027</b></div><div class="row2"><span>Handwerker-Angebot</span><b>20.01.</b></div><div class="row2"><span>Verwendungsnachweis</span><b>später</b></div></div><div class="cap"><b>Fristen</b><span>Nichts verpassen</span></div></div>
+    <div class="slide"><div class="screen"><div class="hd">Termine <span class="chip">Diese Woche</span></div><div class="row2"><span>Fotos Heizungsraum</span><b>bis Fr.</b></div><div class="row2"><span>Vor-Ort-Termin</span><b>14.01., 9 Uhr</b></div><div class="row2"><span>Angebote einholen</span><b>bis 20.01.</b></div></div><div class="cap"><b>Termine</b><span>Wer liefert was bis wann</span></div></div>
+    <div class="slide"><div class="screen"><div class="hd">Ergebnis <span class="chip">nach Sanierung</span></div><div style="display:flex;gap:10px;align-items:center;font:700 34px Sora,sans-serif"><span style="color:#B4691F">E</span>→<span style="color:#2E8F63">A</span></div><div class="row2"><span>Energiekosten</span><b>3.120 → 1.610 €</b></div><div class="row2"><span>CO₂ pro Jahr</span><b style="color:#0B4A33">− 2,7 t</b></div></div><div class="cap"><b>Ergebnis</b><span>Vorher und nachher</span></div></div>
+    <div class="slide"><div class="screen"><div class="hd">Fördertracker <span class="chip">KfW 458</span></div><div class="row2"><span>Antrag</span><b style="color:#2E8F63">✓</b></div><div class="row2"><span>Zusage</span><b style="color:#2E8F63">✓</b></div><div class="row2"><span>Umsetzung</span><b>läuft</b></div><div class="row2"><span>Auszahlung</span><b style="color:#5C6A63">offen</b></div><div class="prog"><i style="width:62%"></i></div></div><div class="cap"><b>Fördertracker</b><span>Jeder Antrag im Blick</span></div></div>
+  </div>
+</div></section>
+
+<section class="band calc" id="news"><div class="wrap">
+  <div class="eyebrow">Was Sie jetzt wissen sollten</div><h2>Die wichtigsten News für Hausbesitzer</h2>
+  <div class="news">
+    <article class="nc"><div class="t">Frist</div><h3>Klimabonus sinkt nach dem 31.01.2027</h3><p>Wer die alte Öl- oder Gasheizung tauschen will, sollte den Antrag vorher stellen. Danach fällt der Bonus schrittweise.</p></article>
+    <article class="nc"><div class="t">Steuer</div><h3>Steuerbonus für Sanierung ab 2027</h3><p>Statt Zuschuss: 15 % der Kosten über drei Jahre von der Steuer absetzen. Wir prüfen, was für Sie besser ist.</p></article>
+    <article class="nc"><div class="t">Förderung</div><h3>Energieberatung zu 50 % gefördert</h3><p>Der Sanierungsfahrplan (iSFP) kostet Sie nur die Hälfte und bringt zusätzlich 5 % auf Dämmung und Fenster.</p></article>
+  </div>
+</div></section>
+
+<section class="band" id="team"><div class="wrap">
+  <div class="eyebrow">Leistungen</div><h2>Was wir für Sie tun</h2>
+  <div class="svc">
+    <div><b>Energieberatung und iSFP</b><p>Bestandsaufnahme vor Ort und Sanierungsfahrplan mit klarer Reihenfolge.</p></div>
+    <div><b>Fördermittel</b><p>Wir holen das Maximum aus KfW, BAFA und Steuer und stellen die Anträge.</p></div>
+    <div><b>Baubegleitung</b><p>Angebote prüfen, Umsetzung begleiten, Nachweise einreichen.</p></div>
+  </div>
+  <h2 style="margin-top:64px">Über uns</h2>
+  <div class="team">
+    <div class="person"><div class="av" aria-hidden="true">WH</div><div><b>Waldemar Hirsekorn</b><p>Energieberater, Wirtschaftsingenieur. Rechnet jede Maßnahme auf Förderung und Rendite durch.</p></div></div>
+    <div class="person"><div class="av" aria-hidden="true" style="background:var(--ink)">AH</div><div><b>Alexander Hirsekorn</b><p>Maschinenbauingenieur. Technik, Tools und Kommunikation.</p></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 hirsekorn. energy consulting · Entwurf</span>
+  <span><a href="#">Impressum</a> · <a href="#">Datenschutz</a> · <a href="#kontakt">Kontakt</a></span>
+</div></footer>
+
+<script type="module">
+
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RGBELoader} from 'three/addons/loaders/RGBELoader.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+{
+const $=i=>document.getElementById(i);
+const SZ={ChairDamaskPurplegold:2705299,DiffuseTransmissionPlant:7678870,GlamVelvetSofa:4199852,SheenChair:5500920,sky:2001313,tex:2245000};
+const TOTAL=Object.values(SZ).reduce((a,b)=>a+b,0);const got={};
+function progress(){const done=Object.values(got).reduce((a,b)=>a+b,0);const pc=Math.min(99,Math.floor(done/TOTAL*100));$('lbar').style.width=pc+'%';$('lpc').textContent=pc+' %';$('lprog').setAttribute('aria-valuenow',pc)}
+const bufs={};function getBuf(n){return bufs[n]??=(async()=>{const r=await fetch('data/'+n+'.js');if(!r.ok)throw new Error(n);const rd=r.body.getReader();const parts=[];let len=0;for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);len+=value.length;got[n]=len;progress()}
+  const all=new Uint8Array(len);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+  let a=0;for(let i=0;i<all.length;i++){if(all[i]===61&&all[i+1]===34){a=i+2;break}}let e=all.length-1;while(e>a&&all[e]!==34)e--;
+  const b=atob(new TextDecoder().decode(all.subarray(a,e)));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer})()}
+const S=[
+ {id:'anflug',n:'Anflug',k:'Station 1 von 8',h:'Wo verliert Ihr Haus Geld?',p:'Ein typisches Einfamilienhaus mit rund 200 m² Wohnfläche. Von außen sieht man nichts. Schalten Sie rechts das Wärmebild ein: hell und rot ist, wo Wärme entweicht.',f:'<b>Scrollen</b> startet den Flug. Unten springen Sie direkt zu jeder Station.'},
+ {id:'wand',n:'Fenster & Wand',k:'Station 2 von 8',h:'Was steckt in Ihrer Wand?',p:'Im Fensterschnitt sieht man den Aufbau: Mauerwerk, Dämmschicht (gelb), Putz. Ohne Dämmung fließt die Wärme direkt durchs Mauerwerk. Fenster und Rollladenkästen sind typische Schwachstellen.',f:'Förderung Gebäudehülle: <b>15 %</b>, mit Sanierungsfahrplan (iSFP) <b>+5 %</b>.'},
+ {id:'hk',n:'Heizkörper',k:'Station 3 von 8',h:'Heizkörper: der günstigste Hebel',p:'Hydraulischer Abgleich und gute Thermostate sorgen dafür, dass jeder Raum genau so viel Wärme bekommt wie nötig. Kleine Kosten, spürbare Wirkung.',f:'Gehört zu den schnellen Maßnahmen, die wir zuerst prüfen.'},
+ {id:'heizung',n:'Heizungsraum',k:'Station 4 von 8',h:'Der größte Hebel: die Heizung',p:'Ein alter Öl- oder Gaskessel ist meist der größte Kostenfaktor. Der Umstieg auf eine Wärmepumpe wird am stärksten gefördert.',f:'KfW 458: <b>30 %</b> Grundförderung + Klimabonus + Einkommensbonus, zusammen bis <b>70 %</b>. Klimabonus sinkt nach dem 31.01.2027.'},
+ {id:'keller',n:'Kellerdecke',k:'Station 5 von 8',h:'Warme Füße: Kellerdecke dämmen',p:'Links gedämmt, rechts noch nicht. Dämmplatten von unten an die Kellerdecke: wenig Aufwand, oft an einem Tag erledigt.',f:'Förderung Gebäudehülle: <b>15 %</b> (+5 % mit iSFP).'},
+ {id:'geschoss',n:'Dachboden',k:'Station 6 von 8',h:'Oberste Geschossdecke',p:'Warme Luft steigt nach oben. Ist der Dachboden unbeheizt, reicht oft eine Dämmschicht auf dem Boden. Bei vielen Häusern ist das nach GEG sogar Pflicht.',f:'Eine der rentabelsten Maßnahmen überhaupt.'},
+ {id:'dach',n:'Dach',k:'Station 7 von 8',h:'Dach dämmen',p:'Wird das Dachgeschoss bewohnt, gehört die Dämmung zwischen und unter die Sparren. Wichtig sind dichte Anschlüsse, zum Beispiel am Dachfenster.',f:'Lohnt sich besonders, wenn das Dach ohnehin neu gedeckt wird.'},
+ {id:'solar',n:'PV & Solarthermie',k:'',h:'Energie vom eigenen Dach',p:'Links erzeugen Photovoltaik-Module Strom, zum Beispiel für die Wärmepumpe. Rechts erwärmen Solarthermie-Röhren Wasser. Die Wärme fließt über gedämmte Leitungen in den Speicher im Keller und hilft bei Warmwasser und Heizung.',f:'Solarthermie ist über die Heizungsförderung (KfW 458) förderfähig. Photovoltaik rechnet sich über den eigenen Stromverbrauch.'},
+ {id:'finale',n:'Ihr Plan',k:'Station 8 von 8',h:'Was holen Sie aus Ihrem Budget heraus?',p:'Wir rechnen für Ihr Haus durch, welche Reihenfolge sich lohnt: maximale Förderung, echte Einsparung, klarer Eigenanteil. Inklusive Wärmepumpe und Photovoltaik.',f:'Individueller Sanierungsfahrplan (iSFP): <b>50 %</b> gefördert. <b>[Button: Budget-Check starten]</b>'}
+];
+const K=[
+ [[16,6,24],[0,3.5,0],'anflug'],
+ [[9,4.2,15],[1.5,2.5,4],null],
+ [[3.2,1.9,9],[2.5,1.75,5],null],
+ [[2.6,1.8,5.6],[1.75,1.7,4.7],'wand'],
+ [[2.5,1.75,4.1],[2.6,1.3,0],null],
+ [[1.4,1.35,1.9],[4.4,0.8,0.8],'hk'],
+ [[-1.5,1.8,-1.4],[-2.75,0.4,-3.2],null],
+ [[-2.75,1.2,-3.15],[-2.6,-1.5,-3.2],null],
+ [[-2.4,-1.2,-3.0],[3.2,-1.6,-3.2],null],
+ [[0.3,-1.1,-1.0],[3.2,-1.5,-3.4],'heizung'],
+ [[0.2,-1.8,0.8],[0.4,-0.5,4.4],'keller'],
+ [[-2.7,-1.3,-3.1],[-2.75,3,-3.2],null],
+ [[-2.75,2.0,-3.15],[-2.7,6,-3.2],null],
+ [[-2.6,5.0,-3.15],[-2.5,8,-3.0],null],
+ [[-2.7,6.6,-3.2],[-1,6.4,0],null],
+ [[-1.4,6.9,-1.2],[1.8,6.0,1.5],'geschoss'],
+ [[-0.4,7.3,-0.6],[2.2,7.9,3.2],'dach'],
+ [[2.5,6.95,2.0],[2.5,8.8,3.6],null],
+ [[2.5,7.45,2.7],[2.5,9.5,4.2],null],
+ [[2.5,9.4,4.0],[1,6,1],null],
+ [[0.5,12.5,12.5],[0.2,7.4,2.6],'solar'],
+ [[-12,8.5,19],[0.5,3.2,0],'finale']
+];
+S.forEach((s,i)=>s.k=`Station ${i+1} von ${S.length}`);
+const st=Object.fromEntries(S.map((s,i)=>[s.id,i]));
+const stationKF={};K.forEach((k,i)=>{if(k[2])stationKF[k[2]]=i});
+
+// Renderer
+const stage=$('stage');
+const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=0.9;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.appendChild(R.domElement);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#cfe3ec');
+const cam=new THREE.PerspectiveCamera(60,1,0.05,400);
+const sun=new THREE.DirectionalLight('#fff1dc',3.2);sun.position.set(14,20,12);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-15,right:15,top:15,bottom:-15,near:1,far:60});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.03;scene.add(sun);
+const hemi=new THREE.HemisphereLight('#dfefff','#6f7d5a',0.35);scene.add(hemi);
+const pmrem=new THREE.PMREMGenerator(R);const envIn=pmrem.fromScene(new RoomEnvironment(R),0.04).texture;let envOut=null;
+const hiQ=innerWidth>820&&!matchMedia('(pointer: coarse)').matches;if(hiQ)sun.shadow.mapSize.set(4096,4096);
+const composer=new EffectComposer(R);composer.addPass(new RenderPass(scene,cam));let gtao=null;if(hiQ){gtao=new GTAOPass(scene,cam,innerWidth,innerHeight);gtao.blendIntensity=0.9;gtao.updateGtaoMaterial({radius:0.6,distanceExponent:1.5,thickness:1,scale:1.2,samples:16});composer.addPass(gtao)}composer.addPass(new OutputPass());
+const skyReady=getBuf('sky').then(buf=>{const hdr=(()=>{const l=new RGBELoader();const t=l.parse(buf);const tx=new THREE.DataTexture(t.data,t.width,t.height,THREE.RGBAFormat,t.type);tx.colorSpace=THREE.LinearSRGBColorSpace;tx.minFilter=tx.magFilter=THREE.LinearFilter;tx.generateMipmaps=false;tx.flipY=true;tx.needsUpdate=true;return tx})();hdr.mapping=THREE.EquirectangularReflectionMapping;envOut=pmrem.fromEquirectangular(hdr).texture;scene.environment=envOut;scene.background=hdr;scene.backgroundBlurriness=0.02;scene.backgroundIntensity=0.9;hdrBg=hdr});
+let hdrBg=null;
+
+// Texturen
+const maxAniso=R.capabilities.getMaxAnisotropy();
+function tex(t,rx,ry,color=true){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=maxAniso;if(color)t.colorSpace=THREE.SRGBColorSpace;return t}
+function cnv(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);return new THREE.CanvasTexture(c)}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function speckle(g,w,h,base,n,cols,size=2){g.fillStyle=base;g.fillRect(0,0,w,h);for(let i=0;i<n;i++){g.fillStyle=cols[i%cols.length];g.globalAlpha=rnd(0.05,0.25);const s=rnd(0.5,size);g.fillRect(rnd(0,w),rnd(0,h),s,s)}g.globalAlpha=1}
+let texDone;const texReady=new Promise(r=>texDone=r);const LM=new THREE.LoadingManager(()=>{got.tex=SZ.tex;progress();texDone()});const TL=new THREE.TextureLoader(LM);
+const T={
+ plaster:tex(cnv(512,512,(g,w,h)=>speckle(g,w,h,'#f2f0ea',24000,['#ffffff','#d9d5cc','#e8e4da'],2.5)),0.6,0.6),
+ plasterBump:tex(cnv(512,512,(g,w,h)=>speckle(g,w,h,'#808080',30000,['#ffffff','#000000'],2)),0.6,0.6,false),
+ stone:tex(cnv(512,512,(g,w,h)=>{speckle(g,w,h,'#878b8e',20000,['#6d7174','#a3a7aa','#5c6063'],3);g.strokeStyle='#5f6366';g.lineWidth=3;for(let x=0;x<w;x+=128){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}}),0.5,1),
+ roof:tex(cnv(512,512,(g,w,h)=>{const rows=8,cols=6,rh=h/rows,cw=w/cols;for(let r=0;r<rows;r++)for(let c=-1;c<=cols;c++){const x=c*cw+(r%2)*cw/2,y=r*rh;const gr=g.createLinearGradient(0,y,0,y+rh);const b=rnd(0,10);gr.addColorStop(0,`rgb(${70+b},${75+b},${82+b})`);gr.addColorStop(0.85,`rgb(${48+b},${52+b},${58+b})`);gr.addColorStop(1,'#1d2024');g.fillStyle=gr;g.fillRect(x+1,y,cw-2,rh);g.fillStyle='#22262a';g.fillRect(x,y,2,rh)}}),0.55,0.42),
+ wool:tex(cnv(512,512,(g,w,h)=>{g.fillStyle='#e6c45c';g.fillRect(0,0,w,h);for(let i=0;i<5000;i++){g.strokeStyle=Math.random()<0.5?'#f6dc86':'#c9a443';g.globalAlpha=rnd(0.15,0.5);g.lineWidth=rnd(0.5,1.5);g.beginPath();const x=rnd(0,w),y=rnd(0,h);g.moveTo(x,y);g.bezierCurveTo(x+rnd(-20,20),y+rnd(-8,8),x+rnd(-20,20),y+rnd(-8,8),x+rnd(-30,30),y+rnd(-6,6));g.stroke()}g.globalAlpha=1}),0.8,0.8),
+ boards:tex(cnv(512,512,(g,w,h)=>{g.fillStyle='#e5c55e';g.fillRect(0,0,w,h);for(let i=0;i<3000;i++){g.fillStyle=Math.random()<0.5?'#f2d97c':'#c9a744';g.globalAlpha=rnd(0.1,0.35);g.fillRect(rnd(0,w),rnd(0,h),rnd(2,14),1)}g.globalAlpha=1;g.strokeStyle='#b59339';g.lineWidth=3;for(let x=0;x<=w;x+=256){g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke()}for(let y=0;y<=h;y+=128){g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}}),0.5,0.5),
+ concrete:tex(cnv(512,512,(g,w,h)=>speckle(g,w,h,'#a9a8a2',26000,['#8f8e88','#c2c1bb','#7d7c77'],3)),0.4,0.4),
+ paving:tex(cnv(512,512,(g,w,h)=>{g.fillStyle='#8e8a83';g.fillRect(0,0,w,h);for(let y=0;y<4;y++)for(let x=0;x<4;x++){const b=rnd(-12,12);g.fillStyle=`rgb(${178+b},${172+b},${162+b})`;g.fillRect(x*128+3,y*128+3,122,122)}speckle}),0.5,0.5),
+ rug:tex(cnv(512,512,(g,w,h)=>{speckle(g,w,h,'#b7a184',30000,['#9c876b','#cbb79b'],2);g.strokeStyle='#5f6f7a';g.lineWidth=14;g.strokeRect(30,30,w-60,h-60);g.lineWidth=4;g.strokeRect(60,60,w-120,h-120)}),1,1),
+ pv:tex(cnv(256,512,(g,w,h)=>{g.fillStyle='#d9dde2';g.fillRect(0,0,w,h);for(let y=0;y<10;y++)for(let x=0;x<6;x++){const gr=g.createLinearGradient(0,0,40,48);gr.addColorStop(0,'#1d2f55');gr.addColorStop(1,'#13213f');g.fillStyle=gr;g.fillRect(x*42+3,y*50+5,39,47)}}),1,1),
+ grille:tex(cnv(256,256,(g,w,h)=>{g.fillStyle='#e8e9e7';g.fillRect(0,0,w,h);g.fillStyle='#2a2d30';g.beginPath();g.arc(100,128,92,0,7);g.fill();g.strokeStyle='#6d7276';g.lineWidth=3;for(let r=20;r<92;r+=12){g.beginPath();g.arc(100,128,r,0,7);g.stroke()}g.fillStyle='#c9cbcc';for(let y=20;y<240;y+=10)g.fillRect(205,y,36,4)}),1,1),
+ wood:tex(cnv(512,128,(g,w,h)=>{g.fillStyle='#9a7350';g.fillRect(0,0,w,h);for(let i=0;i<60;i++){g.strokeStyle=Math.random()<0.5?'#7d5a3c':'#b08a63';g.globalAlpha=0.4;g.lineWidth=rnd(1,3);const y=rnd(0,h);g.beginPath();g.moveTo(0,y);g.bezierCurveTo(w/3,y+rnd(-6,6),2*w/3,y+rnd(-6,6),w,y+rnd(-4,4));g.stroke()}g.globalAlpha=1}),1,1),
+ parquet:tex(TL.load('tex/hardwood2_diffuse.jpg'),0.9,0.9),
+ parquetR:tex(TL.load('tex/hardwood2_roughness.jpg'),0.9,0.9,false),
+ brick:tex(TL.load('tex/brick_diffuse.jpg'),0.7,0.7),
+ grass:tex(TL.load('tex/grass.jpg'),40,40)
+};
+T.flow=tex(cnv(64,256,(g,w,h)=>{g.fillStyle='#55595e';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=64){const gr=g.createLinearGradient(0,y,0,y+64);gr.addColorStop(0,'#55595e');gr.addColorStop(0.5,'#ff8a3a');gr.addColorStop(1,'#55595e');g.fillStyle=gr;g.fillRect(0,y,w,64)}}),1,3);
+T.paving=tex(cnv(512,512,(g,w,h)=>{g.fillStyle='#7f7b74';g.fillRect(0,0,w,h);for(let y=0;y<4;y++)for(let x=0;x<4;x++){const b=rnd(-12,12);g.fillStyle=`rgb(${180+b},${174+b},${164+b})`;g.fillRect(x*128+3,y*128+3,122,122)}}),0.5,0.5);
+
+const M=(o)=>new THREE.MeshStandardMaterial(Object.assign({roughness:0.85,metalness:0},o));
+const mat={
+ plaster:M({color:'#ffffff',map:T.plaster,bumpMap:T.plasterBump,bumpScale:0.6}),
+ inner:M({color:'#f6f2ea',envMapIntensity:0.7}),
+ brick:M({map:T.brick,color:'#e0a08a'}),
+ ins:M({map:T.wool,roughness:1}),
+ plinth:M({map:T.stone}),
+ roof:M({map:T.roof,bumpMap:T.roof,bumpScale:2,roughness:0.6,metalness:0.1}),
+ frame:M({color:'#3a3f45',roughness:0.45}),
+ glass:new THREE.MeshPhysicalMaterial({color:'#bcd4df',transparent:true,opacity:0.22,roughness:0.03,metalness:0,envMapIntensity:1.6,side:THREE.DoubleSide,depthWrite:false}),
+ alu:M({color:'#a9adb1',metalness:0.8,roughness:0.35}),
+ concrete:M({map:T.concrete}),
+ floor:M({map:T.parquet,roughnessMap:T.parquetR,roughness:0.6,envMapIntensity:0.6}),
+ slab:M({map:T.concrete,color:'#d6d2ca'}),
+ grass:M({map:T.grass,color:'#a9b48e',roughness:1}),
+ paving:M({map:T.paving}),
+ white:M({color:'#f2f1ed',roughness:0.4}),
+ dark:M({color:'#2c3034',roughness:0.5}),
+ pv:M({map:T.pv,roughness:0.2,metalness:0.5,envMapIntensity:1.3}),
+ copper:M({color:'#b87342',metalness:0.85,roughness:0.35}),
+ red:M({color:'#c23b3b',roughness:0.4}),
+ wood:M({map:T.wood,roughness:0.7}),
+ timber:M({map:T.wood,color:'#d9b98f',roughness:0.85}),
+ rug:M({map:T.rug,roughness:1}),
+ boards:M({map:T.boards,roughness:1}),
+ anth:M({color:'#45494e',roughness:0.4,metalness:0.2}),
+ doorWood:M({map:T.wood,color:'#8a6a50',roughness:0.55}),
+ leaf:M({color:'#5d7a3f',roughness:0.9}),leaf2:M({color:'#4c6a35',roughness:0.9}),leaf3:M({color:'#6f8c4a',roughness:0.9}),
+ hedge:M({color:'#ffffff',map:tex(cnv(256,256,(g,w,h)=>{g.fillStyle='#3c5a2b';g.fillRect(0,0,w,h);for(let i=0;i<4000;i++){g.fillStyle=['#4e7036','#2f4a22','#5f8240'][i%3];g.globalAlpha=0.6;g.beginPath();g.ellipse(rnd(0,w),rnd(0,h),rnd(2,5),rnd(1,3),rnd(0,3),0,7);g.fill()}g.globalAlpha=1}),1,1),roughness:1}),
+ cream:M({color:'#e9e3d3',roughness:0.45}),
+ pipeIns:M({color:'#8d9296',roughness:0.9}),
+ tank:M({color:'#dfe4d9',roughness:0.35,transparent:true,opacity:0.92}),
+ lampShade:M({color:'#f3efe6',emissive:'#ffdca8',emissiveIntensity:0.6,side:THREE.DoubleSide}),
+ canvasArt:M({color:'#c98b5e',roughness:0.8}),canvasArt2:M({color:'#6f8fa8',roughness:0.8}),
+ book1:M({color:'#8b3a3a'}),book2:M({color:'#2f5d7c'}),book3:M({color:'#c9a66b'}),book4:M({color:'#3e6b4f'}),
+ cardboard:M({color:'#b08a5a',roughness:0.95}),
+ tube:new THREE.MeshPhysicalMaterial({color:'#1a2433',roughness:0.08,metalness:0.2,clearcoat:1,clearcoatRoughness:0.05,envMapIntensity:1.5}),
+ flow:M({map:T.flow,emissive:'#ff7a2a',emissiveMap:T.flow,emissiveIntensity:0.0,roughness:0.6})
+};
+
+function heat(o,h){o.userData.heat=h;return o}
+function box(w,h,d,m,x,y,z,ry=0,hv){const me=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);me.position.set(x,y,z);me.rotation.y=ry;if(hv!==undefined)heat(me,hv);scene.add(me);return me}
+function rbox(w,h,d,r,m,x,y,z,ry=0,parent=scene){const me=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,4,r),m);me.position.set(x,y,z);me.rotation.y=ry;parent.add(me);return me}
+function cyl(r,h,m,x,y,z,seg=24,rot){const me=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,seg),m);me.position.set(x,y,z);if(rot)me.rotation.set(...rot);scene.add(me);return me}
+function rectPath(x0,y0,x1,y1){const p=new THREE.Path();p.moveTo(x0,y0);p.lineTo(x1,y0);p.lineTo(x1,y1);p.lineTo(x0,y1);p.lineTo(x0,y0);return p}
+function shapeOf(pts,holes){const s=new THREE.Shape();s.moveTo(...pts[0]);pts.slice(1).forEach(p=>s.lineTo(...p));s.lineTo(...pts[0]);(holes||[]).forEach(h=>s.holes.push(rectPath(h[0],h[1],h[0]+h[2],h[1]+h[3])));return s}
+function wall(pts,holes,layers,pos,rotY){const g=new THREE.Group();let z=0;const sh=shapeOf(pts,holes);
+  layers.forEach(([t,m,h])=>{const me=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false}),m);me.position.z=z;z+=t;if(h!==undefined)heat(me,h);g.add(me)});
+  g.position.set(...pos);g.rotation.y=rotY;scene.add(g);return g}
+
+// --- Rohbau ---
+const TH=0.48,IN=5-TH;
+const WL=[[0.015,mat.inner],[0.305,mat.brick],[0.14,mat.ins],[0.02,mat.plaster,0.34]];
+const frontHoles=[[1.8,1.0,1.4,1.5],[-4.0,1.0,1.4,1.5],[-1.9,0.5,1.1,2.2],[-4.0,3.9,1.4,1.3],[-0.7,3.9,1.4,1.3],[1.8,3.9,1.4,1.3]];
+const rect=(w,h)=>[[-w/2,0],[w/2,0],[w/2,h],[-w/2,h]];
+wall(rect(10,5.7),frontHoles,WL,[0,0,5-TH],0);
+const backHoles=[[-3.2,1.0,1.4,1.5],[0.6,0.5,2.6,2.2],[-3.2,3.9,1.4,1.3],[1.5,3.9,1.4,1.3]];
+wall(rect(10,5.7),backHoles,WL,[0,0,-5+TH],Math.PI);
+const gable=[[-5,0],[5,0],[5,5.7],[0,9.1],[-5,5.7]];
+const sideHoles=[[-1.5,1.0,1.4,1.5],[-1.5,3.9,1.4,1.3],[-0.5,6.6,1,1.1]];
+wall(gable,sideHoles,WL,[5-TH,0,0],Math.PI/2);
+wall(gable,sideHoles,WL,[-5+TH,0,0],-Math.PI/2);
+const KW=[[0.02,M({color:'#d3d0c8'})],[0.46,mat.concrete]];
+wall(rect(10,2.6),[],KW,[0,-2.6,5-TH],0);wall(rect(10,2.6),[],KW,[0,-2.6,-5+TH],Math.PI);
+wall(rect(10,2.6),[],KW,[5-TH,-2.6,0],Math.PI/2);wall(rect(10,2.6),[],KW,[-5+TH,-2.6,0],-Math.PI/2);
+// Sockel + Ecken
+[[0,5.02,10.06,0.04],[0,-5.02,10.06,0.04],[5.02,0,0.04,10.06],[-5.02,0,0.04,10.06]].forEach(b=>box(b[2],0.5,b[3],mat.plinth,b[0],0.25,b[1],0,0.3));
+[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>box(0.5,5.2,0.5,mat.plaster,a*4.76,3.1,b*4.76,0,0.5));
+// Fenster
+const winList=[];
+function win(x,y,z,w,h,rotY,opt={}){const g=new THREE.Group();const f=0.075,d=0.09;
+  const bars=[[0,h/2-f/2,w,f],[0,-h/2+f/2,w,f],[-w/2+f/2,0,f,h],[w/2-f/2,0,f,h]];
+  if(!opt.door&&!opt.open)bars.push([0,0,f*1.1,h]);
+  bars.forEach(b=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b[2],b[3],d),mat.frame);m.position.set(b[0],b[1],0);g.add(m)});
+  if(!opt.open){[[0,h/2,w,0.02],[0,-h/2,w,0.02],[-w/2,0,0.02,h],[w/2,0,0.02,h]].forEach(b=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b[2]+0.02,b[3]+0.02,TH),mat.plaster);m.position.set(b[0],b[1],0.16-TH/2);g.add(m)});
+    const gl=new THREE.Mesh(new THREE.PlaneGeometry(w-0.1,h-0.1),mat.glass);heat(gl,0.12);gl.userData.glass=1;g.add(gl)}
+  else{const s=new THREE.Group();const sw=w/2-0.04;[[0,h/2-0.1,sw,0.06],[0,-h/2+0.1,sw,0.06],[-sw/2+0.03,0,0.06,h-0.2],[sw/2-0.03,0,0.06,h-0.2]].forEach(b=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b[2],b[3],0.06),mat.frame);m.position.set(b[0],b[1],0);s.add(m)});const gl=new THREE.Mesh(new THREE.PlaneGeometry(sw-0.1,h-0.3),mat.glass);s.add(gl);s.position.set(-sw/2,0,0);const piv=new THREE.Group();piv.position.set(w/2-0.05,0,-0.07);piv.rotation.y=-1.2;piv.add(s);g.add(piv)}
+  if(!opt.door){const sill=new THREE.Mesh(new THREE.BoxGeometry(w+0.12,0.03,0.24),mat.alu);sill.position.set(0,-h/2-0.015,0.12);g.add(sill);
+    const isill=new THREE.Mesh(new THREE.BoxGeometry(w+0.1,0.03,0.25),mat.white);isill.position.set(0,-h/2-0.015,-0.4);g.add(isill)}
+  if(opt.shutter){const sb=new THREE.Mesh(new THREE.BoxGeometry(w,0.06,0.05),mat.anth);sb.position.set(0,h/2-0.03,0.07);g.add(sb)}
+  g.position.set(x,y,z);g.rotation.y=rotY;scene.add(g);const side=Math.abs(Math.sin(rotY))>0.5;winList.push([x,y,z,side?0.6:w/2,h/2,side?w/2:0.6])}
+const zF=5-0.16;
+frontHoles.forEach((h,i)=>{if(i===2)return;win(h[0]+h[2]/2,h[1]+h[3]/2,zF,h[2],h[3],0,{open:i===0,shutter:h[1]>3})});
+backHoles.forEach((h,i)=>win(-(h[0]+h[2]/2),h[1]+h[3]/2,-zF,h[2],h[3],Math.PI,{door:i===1,shutter:h[1]>3}));
+[1,-1].forEach(sg=>sideHoles.forEach(h=>win(sg*zF,h[1]+h[3]/2,-sg*(h[0]+h[2]/2),h[2],h[3],sg*Math.PI/2,{})));
+// Wandschnitt an der Laibung des Flugfensters
+function sectionTex(dir,labels){// dir: Reihenfolge außen->innen entlang u (h) oder v (v)
+  const W=480,H=dir==='h'?1500:480;return cnv(W,H,(g)=>{const L=[['#f4f2ec',20,'Außenputz'],['wool',140,'Dämmung 14 cm'],['mas',300,'Mauerwerk 30 cm'],['#f6f3ee',20,'Innenputz']];let x=0;
+   L.forEach(([c,t])=>{if(c==='wool'){g.fillStyle='#e8c75c';g.fillRect(x,0,t,H);for(let i=0;i<1500;i++){g.strokeStyle=Math.random()<0.5?'#f7df8c':'#c6a140';g.globalAlpha=0.45;g.beginPath();const a=x+rnd(0,t),b=rnd(0,H);g.moveTo(a,b);g.quadraticCurveTo(a+rnd(-15,15),b+rnd(-6,6),a+rnd(-25,25),b+rnd(-3,3));g.stroke()}g.globalAlpha=1}
+     else if(c==='mas'){g.fillStyle='#b9b6ae';g.fillRect(x,0,t,H);const ch=dir==='h'?246:H;for(let y=0;y<H;y+=ch+4){const b=rnd(-8,8);g.fillStyle=`rgb(${196+b},${110+b},${82+b})`;g.fillRect(x+3,y+4,t-6,ch-4);
+        g.fillStyle='rgba(90,40,25,.55)';for(let r=0;r<5;r++)for(let k=0;k<9;k++)g.fillRect(x+16+k*31,y+24+r*(ch-40)/5,18,dir==='h'?20:14)}}
+     else{g.fillStyle=c;g.fillRect(x,0,t,H)}x+=t});
+   if(labels){g.font='600 22px Inter, sans-serif';g.textAlign='center';g.fillStyle='#0A0D0C';[[10,'Putz'],[90,'Dämmung'],[310,'Mauerwerk']].forEach(([cx,tx])=>{g.save();g.translate(cx,H/2);g.rotate(-Math.PI/2);g.fillStyle='rgba(255,255,255,.85)';const w=g.measureText(tx).width+20;g.fillRect(-w/2,-15,w,30);g.fillStyle='#0A0D0C';g.fillText(tx,0,8);g.restore()})}})}
+{const sm=(t)=>new THREE.MeshStandardMaterial({map:t,roughness:0.9,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
+ const tl=sectionTex('h',true),tr=sectionTex('h',false),tt=sectionTex('v',false);[tl,tr,tt].forEach(t=>t.colorSpace=THREE.SRGBColorSpace);
+ const pl=new THREE.Mesh(new THREE.PlaneGeometry(TH,1.5),sm(tl));pl.position.set(1.801,1.75,5-TH/2);pl.rotation.y=Math.PI/2;scene.add(pl);
+ const pr=new THREE.Mesh(new THREE.PlaneGeometry(TH,1.5),sm(tr));pr.position.set(3.199,1.75,5-TH/2);pr.rotation.y=Math.PI/2;scene.add(pr);
+ const pt=new THREE.Mesh(new THREE.PlaneGeometry(1.4,TH),sm(tt));tt.rotation=Math.PI/2;tt.center.set(0.5,0.5);pt.position.set(2.5,2.499,5-TH/2);pt.rotation.x=Math.PI/2;scene.add(pt);
+ const pb=new THREE.Mesh(new THREE.PlaneGeometry(1.4,TH),sm(tt));pb.position.set(2.5,1.001,5-TH/2);pb.rotation.x=-Math.PI/2;scene.add(pb)}
+// Haustür, Vordach, Lampe, Stufen
+{const d=box(1.1,2.2,0.07,mat.doorWood,-1.35,1.6,4.72,0,0.7);
+ box(0.18,1.8,0.075,mat.glass,-1.0,1.6,4.73);box(0.04,0.9,0.05,mat.alu,-1.7,1.55,4.79);
+ box(1.9,0.03,1.1,M({color:'#dce7ec',transparent:true,opacity:0.5,roughness:0.05}),-1.35,2.95,5.5);
+ [-2.2,-0.5].forEach(x=>box(0.03,0.03,1.1,mat.alu,x,2.93,5.5));
+ const lamp=box(0.12,0.22,0.1,mat.anth,-2.25,2.3,5.06);const ll=new THREE.PointLight('#ffd9a0',2,4,2);ll.position.set(-2.25,2.2,5.3);scene.add(ll);
+ box(1.8,0.25,0.8,mat.paving,-1.35,0.12,5.4);box(1.6,0.25,0.5,mat.paving,-1.35,0.37,5.25)}
+// Decken
+function slab(y,t,m,holes,x0=-IN,x1=IN){const sh=shapeOf([[x0,-IN],[x1,-IN],[x1,IN],[x0,IN]],holes);const me=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:t,bevelEnabled:false}),m);me.rotation.x=-Math.PI/2;me.position.y=y;scene.add(me);return me}
+const stair=[[-4.0,2.4,2.5,1.8]];
+slab(-0.1,0.3,mat.slab,stair);slab(0.2,0.03,mat.floor,stair);
+heat(slab(-0.22,0.12,M({map:T.boards}),[],0.1,IN),0.2);
+slab(2.85,0.25,mat.slab,stair);slab(3.1,0.03,mat.floor,stair);
+const hatch=[[-3.9,2.5,2.3,1.6]];
+slab(5.6,0.2,mat.slab,hatch);heat(slab(5.8,0.22,mat.ins,hatch),0.25);
+slab(-2.6,0.05,mat.concrete,[]);
+box(0.8,0.03,6,mat.timber,-1,6.04,1.2);
+// Treppen
+function stairs(yTop,yBot,xTop,xBot){const n=14,dy=(yTop-yBot)/n,dx=(xTop-xBot)/n;for(let i=0;i<n;i++){box(Math.abs(dx)+0.04,0.05,0.55,mat.timber,xTop-dx*(i+0.5),yTop-dy*(i+1)+0.02,-3.925)}
+  const len=Math.hypot(xTop-xBot,yTop-yBot);const s=box(len,0.25,0.04,mat.white,(xTop+xBot)/2,(yTop+yBot)/2,-3.63);s.rotation.z=Math.atan2(yTop-yBot,xTop-xBot)}
+stairs(0.23,-2.55,-1.5,-4.0);stairs(3.13,0.23,-4.0,-1.5);
+// Geländer EG/OG
+[0.23,3.13].forEach(y=>{for(let x=-3.95;x<=-1.55;x+=0.3)box(0.02,0.88,0.02,mat.anth,x,y+0.44,-2.42);box(2.5,0.04,0.05,mat.anth,-2.75,y+0.9,-2.42)});
+// Dach
+const RL=Math.hypot(5.6,3.9),ang=Math.atan2(5.6,3.9);
+function roofPlane(rotY,holes,pv){const g=new THREE.Group();const sh=shapeOf([[-5.6,0],[5.6,0],[5.6,RL],[-5.6,RL]],holes);
+  g.add(new THREE.Mesh(new THREE.ExtrudeGeometry(shapeOf([[-4.45,0.75],[4.45,0.75],[4.45,RL-0.05],[-4.45,RL-0.05]],holes),{depth:0.22,bevelEnabled:false}),mat.ins));
+  const tile=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.08,bevelEnabled:false}),mat.roof);tile.position.z=0.22;heat(tile,0.6);g.add(tile);
+  for(let x=-4.3;x<=4.3;x+=0.86){if(holes.some(h=>x>h[0]-0.05&&x<h[0]+h[2]+0.05))continue;const r=new THREE.Mesh(new THREE.BoxGeometry(0.1,RL-0.75,0.1),mat.timber);r.position.set(x,(RL+0.75)/2,-0.05);g.add(r)}
+  if(pv){[[1.1,1.25],[4.45,1.25]].forEach(([cx,yb])=>{const c=new THREE.Group();const hd=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.14,0.14),mat.alu);hd.position.set(0,2.05,0.42);c.add(hd);heat(hd,1);
+      for(let k=0;k<12;k++){const tb=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,1.9,12),mat.tube);tb.position.set(-0.55+k*0.1,1.05,0.42);c.add(tb);heat(tb,0.7)}
+      const rl=new THREE.Mesh(new THREE.BoxGeometry(1.2,0.04,0.06),mat.alu);rl.position.set(0,0.12,0.38);c.add(rl);c.position.set(cx,yb,0);g.add(c)});
+    const pipe=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,3.6,12),mat.flow);pipe.rotation.z=Math.PI/2;pipe.position.set(2.75,3.32,0.42);g.add(pipe);heat(pipe,1);
+    const down=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1.1,12),mat.flow);down.position.set(4.95,2.8,0.42);g.add(down);heat(down,1)}
+  if(pv)for(let i=0;i<5;i++)for(let j=0;j<3;j++){const p=new THREE.Mesh(new THREE.BoxGeometry(1.0,1.65,0.04),[mat.alu,mat.alu,mat.alu,mat.alu,mat.pv,mat.alu]);p.position.set(-4.6+i*1.06,1.4+j*1.72,0.36);g.add(p)}
+  holes.forEach(h=>{const f=new THREE.Mesh(new THREE.BoxGeometry(h[2]+0.14,h[3]+0.14,0.06),mat.anth);f.position.set(h[0]+h[2]/2,h[1]+h[3]/2,0.31);g.add(f);const sash=new THREE.Group();const sp=new THREE.Mesh(new THREE.BoxGeometry(h[2],h[3],0.05),mat.anth);sp.position.y=h[3]/2;sash.add(sp);const gl=new THREE.Mesh(new THREE.PlaneGeometry(h[2]-0.12,h[3]-0.12),mat.glass);gl.position.set(0,h[3]/2,0.03);sash.add(gl);sash.position.set(h[0]+h[2]/2,h[1]+h[3],0.34);sash.rotation.x=-1.15;g.add(sash)});
+  // Ortgang + Traufe
+  const fa=new THREE.Mesh(new THREE.BoxGeometry(11.3,0.22,0.05),mat.anth);fa.position.set(0,0.0,0.2);fa.rotation.x=Math.PI/2*0;g.add(fa);
+  [-5.62,5.62].forEach(x=>{const o=new THREE.Mesh(new THREE.BoxGeometry(0.05,RL,0.32),mat.anth);o.position.set(x,RL/2,0.16);g.add(o)});
+  g.rotation.order='YXZ';g.rotation.y=rotY;g.rotation.x=-ang;
+  const dir=new THREE.Vector3(0,0,5.6).applyAxisAngle(new THREE.Vector3(0,1,0),rotY);g.position.set(dir.x,5.2,dir.z);scene.add(g);
+  // Dachrinne + Fallrohr
+  const gut=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.08,11.2,16,1,true,0,Math.PI),mat.alu);gut.rotation.z=Math.PI/2;gut.rotation.y=rotY;
+  const gp=new THREE.Vector3(0,0,5.72).applyAxisAngle(new THREE.Vector3(0,1,0),rotY);gut.position.set(gp.x,5.12,gp.z);gut.material.side=THREE.DoubleSide;scene.add(gut);
+  const dp=new THREE.Vector3(4.6,0,5.4).applyAxisAngle(new THREE.Vector3(0,1,0),rotY);cyl(0.045,5.1,mat.alu,dp.x,2.6,dp.z,12)}
+const roofHole=[1.8,2.95,1.4,1.4];
+roofPlane(0,[roofHole],true);roofPlane(Math.PI,[],false);
+box(11.3,0.16,0.36,mat.anth,0,9.45,0);
+// Schornstein
+box(0.55,3.9,0.55,M({color:'#9a9a96',map:T.concrete}),-3.6,7.9,-0.6,0,0.85);box(0.7,0.06,0.7,mat.anth,-3.6,9.88,-0.6);
+
+// --- Garten ---
+{const sh=shapeOf([[-120,-120],[120,-120],[120,120],[-120,120]],[[-5,-5,10,10]]);const g=new THREE.Mesh(new THREE.ShapeGeometry(sh),mat.grass);g.rotation.x=-Math.PI/2;T.grass.repeat.set(0.18,0.18);scene.add(g);
+ box(1.8,0.04,14,mat.paving,-1.35,0.02,12.8);box(10,0.06,4,mat.paving,0,0.03,-7);
+ box(14,0.06,1.4,M({color:'#6c6f73'}),0,0.03,21);
+ // Hecke + Zaun
+ box(9,1.1,0.7,mat.hedge,-7.5,0.55,19.4,0,0.1);box(9,1.1,0.7,mat.hedge,5.6,0.55,19.4,0,0.1);
+ for(let z=-14;z<=19;z+=2.2){box(0.6,1.2,2.2,mat.hedge,-13,0.6,z);box(0.6,1.2,2.2,mat.hedge,13,0.6,z)}
+ // Briefkasten
+ box(0.35,0.4,0.2,mat.anth,0.2,1.0,19.6);cyl(0.03,0.8,mat.anth,0.2,0.4,19.6,8);
+ // Bäume
+ [[-9,6,1.1],[9.5,-8,1.3],[10.5,6,1],[-10,-7,1.2],[-6,15,0.8]].forEach(([x,z,s])=>{cyl(0.14*s,2.4*s,mat.wood,x,1.2*s,z,10);
+   const ls=[mat.leaf,mat.leaf2,mat.leaf3];for(let i=0;i<9;i++){const r=rnd(0.7,1.2)*s;const c=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1),ls[i%3]);c.position.set(x+rnd(-1,1)*s,(2.6+rnd(0,1.6))*s,z+rnd(-1,1)*s);heat(c,0.05);scene.add(c)}});
+ // Gartenmöbel auf Terrasse
+ box(1.6,0.05,0.9,mat.wood,2,0.75,-7.2);[[1.4,-6.5],[2.6,-6.5],[1.4,-7.9],[2.6,-7.9]].forEach(([x,z])=>box(0.45,0.45,0.45,mat.anth,x,0.25,z));}
+// Wärmepumpe
+{const g=new THREE.Group();const b=new THREE.Mesh(new RoundedBoxGeometry(1.1,0.9,0.42,3,0.03),[M({color:'#ecedeb'}),M({color:'#ecedeb'}),M({color:'#ecedeb'}),M({color:'#ecedeb'}),M({map:T.grille}),M({color:'#ecedeb'})]);g.add(b);
+ const base=new THREE.Mesh(new THREE.BoxGeometry(1.3,0.1,0.6),mat.concrete);base.position.y=-0.5;g.add(base);
+ g.position.set(-6.4,0.55,1.5);g.rotation.y=-Math.PI/2;scene.add(g)}
+
+// --- Innen: Wohnzimmer ---
+{const fy=0.23;
+ box(2.8,0.01,2.0,mat.rug,1.6,fy+0.005,-0.6);
+ // Couchtisch
+ box(1.1,0.04,0.6,mat.wood,1.6,fy+0.42,-0.4);[[1.1,-0.65],[2.1,-0.65],[1.1,-0.15],[2.1,-0.15]].forEach(([x,z])=>box(0.04,0.4,0.04,mat.anth,x,fy+0.2,z));
+ box(0.25,0.03,0.18,mat.book2,1.4,fy+0.455,-0.35);
+ // Sideboard + Bücher + Bilder an Rückwand
+ rbox(2.4,0.6,0.42,0.02,mat.white,1.7,fy+0.38,-4.28);
+ [mat.book1,mat.book2,mat.book3,mat.book4,mat.book1,mat.book3].forEach((m,i)=>box(0.05,0.24,0.18,m,0.9+i*0.06,fy+0.8,-4.25));
+ box(1.0,0.7,0.03,mat.canvasArt,1.4,1.9,-4.5);box(0.6,0.8,0.03,mat.canvasArt2,2.6,1.95,-4.5);
+ // Stehlampe
+ cyl(0.015,1.5,mat.anth,3.9,fy+0.75,-2.9,8);cyl(0.16,0.02,mat.anth,3.9,fy+0.01,-2.9,16);
+ const sh=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.24,0.3,24,1,true),mat.lampShade);sh.position.set(3.9,fy+1.55,-2.9);scene.add(sh);
+ const fl=new THREE.PointLight('#ffcf94',4,6,2);fl.position.set(3.9,fy+1.4,-2.9);scene.add(fl);
+ // Essplatz
+ box(1.8,0.05,0.9,mat.wood,-2.4,fy+0.74,1.6);[[-3.2,1.2],[-1.6,1.2],[-3.2,2.0],[-1.6,2.0]].forEach(([x,z])=>box(0.05,0.72,0.05,mat.anth,x,fy+0.36,z));
+ const pend=new THREE.Mesh(new THREE.ConeGeometry(0.28,0.25,24,1,true),mat.lampShade);pend.position.set(-2.4,2.15,1.6);scene.add(pend);cyl(0.006,0.55,mat.anth,-2.4,2.55,1.6,6);
+ const pl=new THREE.PointLight('#ffd29a',6,6,2);pl.position.set(-2.4,2.0,1.6);scene.add(pl);
+ // Küchenzeile an linker Wand
+ rbox(0.62,0.9,3.0,0.02,mat.white,-4.2,fy+0.45,-0.2);box(0.64,0.04,3.02,M({color:'#3b3d40',roughness:0.3}),-4.2,fy+0.92,-0.2);
+ rbox(0.4,0.7,2.4,0.02,mat.white,-4.3,2.1,-0.2);
+}
+// Sockelleisten + Vorhänge
+[0.23,3.13].forEach(y=>{box(2*IN,0.08,0.015,mat.white,0,y+0.04,-IN+0.008);box(2*IN,0.08,0.015,mat.white,0,y+0.04,IN-0.008);box(0.015,0.08,2*IN,mat.white,IN-0.008,y+0.04,0);box(0.015,0.08,2*IN,mat.white,-IN+0.008,y+0.04,0)});
+{const cm=M({color:'#e8e1d3',roughness:1,side:THREE.DoubleSide}); [[-0.45,-IN+0.12],[-2.05,-IN+0.12]].forEach(([x,z])=>{for(let k=0;k<5;k++)box(0.09,2.5,0.05,cm,x+k*0.07,1.5,z+(k%2)*0.03)});}
+// Deckenleuchte Wohnzimmer
+{const d=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.22,0.06,32),M({color:'#fff',emissive:'#fff0d8',emissiveIntensity:1.2}));d.position.set(1.6,2.82,-0.6);scene.add(d)}
+// Heizkörper
+{const g=new THREE.Group();const rm=M({color:'#f4f4f2',roughness:0.35});for(let i=0;i<16;i++){const r=new THREE.Mesh(new RoundedBoxGeometry(0.07,0.6,0.1,2,0.02),rm);r.position.set(0,0,i*0.07);heat(r,0.9);g.add(r)}
+ const th=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.12,16),mat.white);th.rotation.x=Math.PI/2;th.position.set(-0.02,0.15,-0.12);g.add(th);
+ const thk=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.028,0.05,12),mat.red);thk.rotation.x=Math.PI/2;thk.position.set(-0.02,0.15,-0.2);g.add(thk);
+ const p1=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.4,8),M({color:'#e8e8e8',metalness:0.6,roughness:0.3}));p1.position.set(0,-0.45,-0.05);g.add(p1);
+ g.position.set(IN-0.1,0.66,0.25);scene.add(g)}
+// --- Keller / Heizungsraum ---
+{const fy=-2.55;
+ const boiler=rbox(0.9,1.6,0.8,0.04,mat.cream,3.4,fy+0.8,-3.6);heat(boiler,1);
+ box(0.6,0.5,0.02,mat.dark,3.4,fy+0.55,-3.19);box(0.3,0.12,0.02,M({color:'#2b6f8f',emissive:'#1b5a7a',emissiveIntensity:0.8}),3.4,fy+1.3,-3.19);box(0.5,0.06,0.02,mat.red,3.4,fy+1.48,-3.19);
+ const tankW=cyl(0.36,1.75,mat.white,2.15,fy+0.875,-3.8,32);heat(tankW,0.8);cyl(0.37,0.05,mat.anth,2.15,fy+1.77,-3.8,32);
+ const exp=new THREE.Mesh(new THREE.SphereGeometry(0.22,24,16),mat.red);exp.scale.y=1.3;exp.position.set(4.25,fy+1.7,-4.2);scene.add(exp);
+ [[3.2,-3.9],[3.6,-3.9]].forEach(([x,z])=>{cyl(0.03,0.9,mat.copper,x,fy+2.0,z,10);cyl(0.055,0.6,mat.pipeIns,x,fy+2.1,z,12)});
+ cyl(0.03,4,mat.copper,1.5,fy+2.45,-3.95,10,[0,0,Math.PI/2]);cyl(0.055,3.2,mat.pipeIns,1.2,fy+2.45,-3.95,12,[0,0,Math.PI/2]);
+ cyl(0.03,4,mat.copper,1.5,fy+2.3,-4.05,10,[0,0,Math.PI/2]);
+ // Abgasrohr zum Schornstein
+ cyl(0.08,1.0,mat.alu,3.4,fy+2.0,-3.6,16);
+ // Öltanks
+ rbox(1.0,1.5,0.7,0.08,mat.tank,-0.2,fy+0.75,-4.05);rbox(1.0,1.5,0.7,0.08,mat.tank,0.9,fy+0.75,-4.05);
+ // Waschmaschine + Regal
+ rbox(0.6,0.85,0.6,0.04,mat.white,4.0,fy+0.43,2.2);const door=new THREE.Mesh(new THREE.CircleGeometry(0.2,32),M({color:'#3b4a55',roughness:0.1,metalness:0.3}));door.position.set(3.69,fy+0.5,2.2);door.rotation.y=-Math.PI/2;scene.add(door);
+ [0.4,0.9,1.4].forEach(h=>box(0.4,0.03,1.6,mat.timber,4.25,fy+h,0.4));[[4.25,-0.38],[4.25,1.18]].forEach(([x,z])=>box(0.4,1.5,0.03,mat.timber,x,fy+0.75,z));
+ [[4.25,fy+0.55,0.0],[4.25,fy+0.55,0.6],[4.25,fy+1.05,0.2],[4.25,fy+1.55,0.8]].forEach(p=>box(0.32,0.25,0.4,mat.cardboard,...p));
+ // Glühbirne
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.05,12,8),M({emissive:'#ffe0a8',emissiveIntensity:3,color:'#fff'}));bulb.position.set(1.5,-0.4,-1.8);scene.add(bulb);
+ const bl=new THREE.PointLight('#ffdcae',12,10,2);bl.position.set(1.5,-0.5,-1.8);scene.add(bl);
+ const bl2=new THREE.PointLight('#ffdcae',6,8,2);bl2.position.set(0,-0.6,2.5);scene.add(bl2);
+}
+// --- Dachboden ---
+{const fy=6.05;[[0.8,-2.0],[1.4,-2.1],[3.2,-1.0]].forEach(([x,z],i)=>box(0.5,0.35+i*0.05,0.4,mat.cardboard,x,fy+0.2,z,0.2*i));
+ rbox(0.7,0.25,0.45,0.04,M({color:'#6b3b2a',roughness:0.6}),-0.2,fy+0.15,-2.6);
+ const al=new THREE.PointLight('#ffe2b8',6,9,2);al.position.set(0,8.2,0);scene.add(al);}
+// Licht OG
+{const l=new THREE.PointLight('#ffe2b8',4,8,2);l.position.set(-2,5,0);scene.add(l)}
+
+// --- Möbelmodelle ---
+const loader=new GLTFLoader();let loaded=0;const items=[
+ ['GlamVelvetSofa',{w:2.3,pos:[1.6,0.23,-1.85],ry:0}],
+ ['SheenChair',{w:0.8,pos:[3.25,0.23,-0.3],ry:-Math.PI/2}],
+ ['DiffuseTransmissionPlant',{h:1.3,pos:[0.1,0.23,-4.1],ry:0}],
+ ['ChairDamaskPurplegold',{w:0.55,pos:[-2.8,0.23,0.95],ry:0,copies:[[-2.0,0.23,0.95,0],[-2.8,0.23,2.25,Math.PI],[-2.0,0.23,2.25,Math.PI]]}]
+];
+const loadEl=$('load');const modelPromises=[];
+function place(root,o,p,ry){const s=root.clone();s.rotation.y=ry;s.position.set(...p);scene.add(s);s.traverse(m=>{if(m.isMesh){m.castShadow=m.receiveShadow=true;heat(m,0.15)}})}
+items.forEach(([n,o])=>modelPromises.push(getBuf(n).then(buf=>loader.parseAsync(buf,'')).then(gl=>{const root=gl.scene;const ls=[];root.traverse(c=>{if(c.isLight)ls.push(c)});ls.forEach(l=>l.removeFromParent());
+  const bb=new THREE.Box3().setFromObject(root),sz=bb.getSize(new THREE.Vector3());const sc=o.h?o.h/sz.y:o.w/Math.max(sz.x,sz.z);root.scale.setScalar(sc);
+  const bb2=new THREE.Box3().setFromObject(root),c=bb2.getCenter(new THREE.Vector3());root.position.set(-c.x,-bb2.min.y,-c.z);
+  const wrap=new THREE.Group();wrap.add(root);place(wrap,o,o.pos,o.ry);(o.copies||[]).forEach(cp=>place(wrap,o,cp.slice(0,3),cp[3]));
+  loaded++}).catch(()=>{loaded++})));
+
+// Schatten an
+scene.traverse(o=>{if(o.isMesh){o.castShadow=o.material!==mat.glass;o.receiveShadow=true}});
+
+// --- Wärmebild ---
+const TV=`varying vec3 vW;varying vec3 vN;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`;
+const NW=Math.min(winList.length,32);
+const TF=`#define NW ${NW}
+uniform float uBase;uniform float uGlass;uniform vec3 uC[NW];uniform vec3 uH[NW];uniform float uTime;varying vec3 vW;varying vec3 vN;
+float hsh(vec3 p){return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hsh(i),hsh(i+vec3(1,0,0)),f.x),mix(hsh(i+vec3(0,1,0)),hsh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hsh(i+vec3(0,0,1)),hsh(i+vec3(1,0,1)),f.x),mix(hsh(i+vec3(0,1,1)),hsh(i+vec3(1,1,1)),f.x),f.y),f.z);}
+vec3 iron(float t){t=clamp(t,0.,1.);vec3 c0=vec3(.02,.01,.06),c1=vec3(.12,.05,.28),c2=vec3(.42,.06,.56),c3=vec3(.75,.16,.24),c4=vec3(.94,.42,.11),c5=vec3(.99,.75,.23),c6=vec3(1.,.97,.84);
+ if(t<.16)return mix(c0,c1,t/.16);if(t<.33)return mix(c1,c2,(t-.16)/.17);if(t<.5)return mix(c2,c3,(t-.33)/.17);if(t<.67)return mix(c3,c4,(t-.5)/.17);if(t<.84)return mix(c4,c5,(t-.67)/.17);return mix(c5,c6,(t-.84)/.16);}
+void main(){float t=uBase;bool outside=abs(vW.x)>4.7||abs(vW.z)>4.7||vW.y>9.0;
+ for(int i=0;i<NW;i++){vec3 q=abs(vW-uC[i])-uH[i];float d=length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);
+  if(uGlass>.5){if(d<0.05){float e=clamp(-d,0.,1.);t=uBase+0.42*exp(-e*e/0.012);}}
+  else if(outside){float dd=max(d,0.);t+=0.30*exp(-dd*dd/0.06)+0.10*exp(-dd*dd/0.5);}}
+ if(outside&&uGlass<.5){float dc=min(min(length(vW.xz-vec2(5,5)),length(vW.xz-vec2(-5,5))),min(length(vW.xz-vec2(5,-5)),length(vW.xz-vec2(-5,-5))));
+  t+=0.12*exp(-dc*dc/0.25);t+=0.12*exp(-pow(vW.y-0.45,2.)/0.08)*step(-0.2,vW.y)*step(vW.y,1.5)*step(4.4,max(abs(vW.x),abs(vW.z)));
+  t+=0.10*exp(-pow(vW.y-5.4,2.)/0.15)*step(4.4,max(abs(vW.x),abs(vW.z)));}
+ if(!outside)t=0.6+0.35*uBase;
+ t+=(vn(vW*3.)-.5)*0.05+(vn(vW*0.7)-.5)*0.05;
+ float sh=0.85+0.15*max(dot(vN,normalize(vec3(.3,.8,.5))),0.);
+ gl_FragColor=vec4(iron(t)*sh,1.);}`;
+const thermU={uC:{value:[]},uH:{value:[]}};for(let i=0;i<NW;i++){const w=winList[i];thermU.uC.value.push(new THREE.Vector3(w[0],w[1],w[2]));thermU.uH.value.push(new THREE.Vector3(w[3],w[4],w[5]))}
+const tMats={};function thermMat(h,glass){const k=Math.round(h*100)+'_'+glass;return tMats[k]??=new THREE.ShaderMaterial({vertexShader:TV,fragmentShader:TF,uniforms:{uBase:{value:h},uGlass:{value:glass},uC:thermU.uC,uH:thermU.uH,uTime:{value:0}}})}
+function thermAt(pt,mesh){const h=mesh.userData.heat??0.1;let t=h;const out=Math.abs(pt.x)>4.7||Math.abs(pt.z)>4.7||pt.y>9;
+  for(let i=0;i<NW;i++){const w=winList[i];const q=[Math.abs(pt.x-w[0])-w[3],Math.abs(pt.y-w[1])-w[4],Math.abs(pt.z-w[2])-w[5]];const d=Math.hypot(...q.map(v=>Math.max(v,0)))+Math.min(Math.max(...q),0);
+    if(mesh.userData.glass){if(d<0.05){const e=Math.min(1,Math.max(0,-d));t=h+0.42*Math.exp(-e*e/0.012)}}else if(out){const dd=Math.max(d,0);t+=0.30*Math.exp(-dd*dd/0.06)+0.10*Math.exp(-dd*dd/0.5)}}
+  if(!out)t=0.6+0.35*h;return -5+Math.min(1,Math.max(0,t))*25}
+let thermal=false;const thermBtn=$('therm');const hud=$('hud');
+function setThermal(on){thermal=on;thermBtn.setAttribute('aria-pressed',on);hud.hidden=!on;
+  scene.traverse(m=>{if(!m.isMesh)return;if(on){m.userData.orig??=m.material;m.material=thermMat(m.userData.heat??0.1,m.userData.glass?1:0)}else if(m.userData.orig)m.material=m.userData.orig});
+  scene.background=on?new THREE.Color('#05030f'):(hdrBg||new THREE.Color('#cfe3ec'))}
+const ray=new THREE.Raycaster();let lastRead=0;
+function readout(now){if(!thermal||now-lastRead<150)return;lastRead=now;ray.setFromCamera(new THREE.Vector2(0,0),cam);const hit=ray.intersectObjects(scene.children,true).find(h=>h.object.isMesh);
+  $('read').textContent=hit?thermAt(hit.point,hit.object).toFixed(1).replace('.',',')+' °C':'– °C'}
+thermBtn.addEventListener('click',()=>setThermal(!thermal));
+
+// --- Kamera & Scroll ---
+const P=new THREE.CatmullRomCurve3(K.map(k=>new THREE.Vector3(...k[0])),false,'centripetal');
+const L=new THREE.CatmullRomCurve3(K.map(k=>new THREE.Vector3(...k[1])),false,'centripetal');
+const N=K.length-1;
+const nav=$('nav');nav.innerHTML=S.map(s=>`<button data-s="${s.id}">${s.n}</button>`).join('');
+const FL=document.getElementById('flight');const flTop=()=>FL.getBoundingClientRect().top+scrollY;const maxScroll=()=>FL.offsetHeight-innerHeight;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;scrollTo({top:flTop()+stationKF[b.dataset.s]/N*maxScroll(),behavior:reduce.matches?'auto':'smooth'})});
+const card=$('card'),bar=$('bar');let cur=null;
+function showStation(id){if(id===cur)return;cur=id;card.classList.add('off');
+  if(id){const s=S[st[id]];setTimeout(()=>{if(cur!==id)return;$('ck').textContent=s.k;$('ch').textContent=s.h;$('cp').textContent=s.p;$('cf').innerHTML=s.f;card.classList.remove('off')},reduce.matches?0:180)}
+  nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===id))}
+const target=()=>{const r=FL.getBoundingClientRect();return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))};
+let smooth=target();
+function frame(){const fr=FL.getBoundingClientRect();if(fr.bottom<=0||fr.top>=innerHeight){requestAnimationFrame(frame);return}const t=target();smooth+=(t-smooth)*(reduce.matches?1:0.08);const u=Math.min(0.9999,smooth);
+  cam.position.copy(P.getPoint(u));cam.lookAt(L.getPoint(u));
+  const f=u*N;let id=null;for(const k in stationKF){if(Math.abs(stationKF[k]-f)<0.75)id=k}
+  showStation(id);bar.style.width=(t*100)+'%';
+  const p=cam.position,inside=Math.abs(p.x)<4.55&&Math.abs(p.z)<4.55&&p.y<8.6;if(envOut&&!thermal)scene.environment=inside?envIn:envOut;
+  const now=performance.now();mat.flow.map.offset.y=-now/1500;mat.flow.emissiveIntensity=Math.max(0,1-Math.abs(f-stationKF.solar)*1.2)*1.4;readout(now);
+  if(thermal)R.render(scene,cam);else composer.render();requestAnimationFrame(frame)}
+function size(){const w=stage.clientWidth||innerWidth,h=stage.clientHeight||innerHeight;R.setSize(w,h,false);composer.setSize(w,h);cam.aspect=w/h;cam.fov=w<h?75:60;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const play=$('play');let auto=null;
+function stopAuto(){if(auto){cancelAnimationFrame(auto);auto=null;play.setAttribute('aria-pressed','false');play.textContent='Automatisch fliegen'}}
+play.addEventListener('click',()=>{if(auto){stopAuto();return}
+  if(target()>=0.999||target()<=0.001)scrollTo(0,flTop());play.setAttribute('aria-pressed','true');play.textContent='Anhalten';
+  let last=performance.now();const step=now=>{const dt=now-last;last=now;const f=target()*N;const near=Object.values(stationKF).some(i=>Math.abs(i-f)<0.35);
+    scrollBy(0,maxScroll()*dt/(near?90000:30000));if(target()>=0.999){stopAuto();return}auto=requestAnimationFrame(step)};auto=requestAnimationFrame(step)});
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(e.isTrusted&&!(ev==='keydown'&&e.target===play))stopAuto()},{passive:true}));
+scrollTo(0,0);
+Promise.allSettled([skyReady,texReady,...modelPromises]).then(()=>{$('lbar').style.width='100%';$('lpc').textContent='100 %';$('lmsg').textContent='Fertig';
+  R.compile(scene,cam);requestAnimationFrame(()=>{frame();setTimeout(()=>{document.documentElement.classList.remove('locked');loadEl.classList.add('gone');setTimeout(()=>loadEl.remove(),700)},150)})});
+}
+
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const eur=v=>Math.round(v).toLocaleString('de-DE')+' €';
+const GAS=0.12,OIL=0.11,ELEC=0.28,JAZ=3.2,CAP=28000,LIMIT=15;
+function cls(y){return y<=1977?180:y<=1994?130:y<=2001?110:y<=2015?80:50}
+function plan(o){
+  const kwh=o.kwh>0?o.kwh:o.area*cls(o.year),fossil=o.heat!=='wp',price=o.heat==='oil'?OIL:GAS;
+  const before=fossil?kwh*price:kwh*0.91/JAZ*ELEC;
+  const wpCost=22000+40*o.area,wpRate=Math.min(0.30+(fossil&&o.age>=20?0.16:0)+(o.low?0.30:0),0.70);
+  const all=[
+    fossil&&{k:'wp',n:'Wärmepumpe statt '+(o.heat==='oil'?'Öl':'Gas'),c:wpCost,f:Math.min(wpCost,CAP)*wpRate,s:before-kwh*0.91/JAZ*ELEC,must:o.age>=15},
+    {k:'ogd',n:'Oberste Geschossdecke',c:25*o.area,f:25*o.area*0.15,s:before*0.0994},
+    {k:'kd',n:'Kellerdecke',c:27.5*o.area,f:27.5*o.area*0.15,s:before*0.0609},
+    {k:'fe',n:'Fenster (3-fach)',c:120*o.area,f:120*o.area*0.15,s:before*0.0801},
+    {k:'ha',n:'Hydraulischer Abgleich',c:6*o.area,f:6*o.area*0.15,s:before*0.0481}
+  ].filter(Boolean);
+  all.forEach(m=>{m.e=m.c-m.f;m.y=m.e/m.s;m.ok=m.must||m.y<=LIMIT});
+  const order=[...all].sort((x,y)=>(y.must?1:0)-(x.must?1:0)||x.y-y.y);
+  const chosen=[];let own=0;
+  for(const m of order){if(m.ok&&own+m.e<=o.budget){chosen.push(m);own+=m.e}}
+  const cost=chosen.reduce((a,m)=>a+m.c,0),fund=chosen.reduce((a,m)=>a+m.f,0),save=chosen.reduce((a,m)=>a+m.s,0);
+  return {kwh,before,after:before-save,save,cost,fund,own,chosen,all,amort:save>0?own/save:Infinity,fossil}
+}
+const yrs=v=>isFinite(v)?v.toFixed(1).replace('.',',')+' Jahre':'–';
+// Beispielhaus
+const ex=plan({area:200,year:1994,heat:'gas',age:30,budget:40000,low:false,kwh:0});
+$('facts').innerHTML=[['Gasverbrauch heute',Math.round(ex.kwh).toLocaleString('de-DE')+' kWh'],['Energiekosten heute',eur(ex.before)+'/Jahr'],['Investition',eur(ex.cost)],['Förderung',eur(ex.fund),1],['Ersparnis',eur(ex.save)+'/Jahr'],['Amortisation',yrs(ex.amort)]].map(([a,b,g])=>`<div class="fact${g?' g':''}"><span>${a}</span><b>${b}</b></div>`).join('');
+const maxC=Math.max(...ex.all.map(m=>m.c));
+$('mbars').innerHTML=ex.all.map(m=>{const in_=ex.chosen.includes(m);return `<div class="mrow" style="${in_?'':'opacity:.55'}"><span>${m.n}<br><small style="color:${in_?'#2E8F63':'#5C6A63'}">${in_?'empfohlen · ':'lohnt sich kaum · '}${Math.round(m.y)} J.</small></span><div class="mbar" style="width:${Math.max(8,m.c/maxC*100)}%"><i style="width:${m.f/m.c*100}%;background:#2E8F63"></i><i style="width:${(1-m.f/m.c)*100}%;background:${in_?'#0A0D0C':'#B0B8B4'}"></i></div><b>${eur(m.c)}</b></div>`}).join('');
+$('assume').textContent=`Annahmen: 26.000 kWh Gas pro Jahr, Gas 12 ct/kWh, Wärmepumpenstrom 28 ct/kWh, Jahresarbeitszahl 3,2. Wärmepumpe 30.000 €, förderfähig bis 28.000 €, 30 % Grundförderung + 16 % Klimabonus (Antrag bis 31.01.2027). Dämmung und Abgleich 15 % (mit Sanierungsfahrplan 20 %). Empfohlen sind Maßnahmen, die sich in höchstens ${LIMIT} Jahren bezahlt machen, die Heizung immer zuerst. Die Kurve rechnet vorsichtig mit gleichbleibenden Preisen: Steigt Gas stärker als Strom, wird der Vorteil größer. Stand Dezember 2026, Beispielwerte ohne Gewähr.`;
+function draw(){
+  const s=$('ebars'),W=s.clientWidth,H=260;s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const mx=ex.before*1.15,bw=Math.min(120,W/4);const items=[['Heute (Gas)',ex.before,'#B0B8B4'],['Nachher',ex.after,'#0B4A33']];
+  let h='';items.forEach(([l,v,c],i)=>{const x=W/2+(i?20:-20-bw),bh=v/mx*(H-70);h+=`<rect x="${x}" y="${H-30-bh}" width="${bw}" height="${bh}" rx="8" fill="${c}"/><text x="${x+bw/2}" y="${H-38-bh}" text-anchor="middle" font-size="16" font-weight="600" fill="#0A0D0C">${eur(v)}</text><text x="${x+bw/2}" y="${H-10}" text-anchor="middle" font-size="13" fill="#5C6A63">${l}</text>`});
+  h+=`<text x="${W/2}" y="20" text-anchor="middle" font-size="14" font-weight="600" fill="#2E8F63">− ${eur(ex.save)} pro Jahr</text>`;s.innerHTML=h;
+  const L=$('line'),LW=L.clientWidth,LH=300,pl=52,pr=12,pt=28,pb=34;L.setAttribute('viewBox',`0 0 ${LW} ${LH}`);
+  const A=[ex.own],B=[0];let a=ex.own,b=0,ea=ex.after,eb=ex.before;
+  for(let y=1;y<=20;y++){a+=ea;b+=eb;A.push(a);B.push(b)}
+  const my=Math.max(...A,...B)*1.05,X=i=>pl+i/20*(LW-pl-pr),Y=v=>pt+(1-v/my)*(LH-pt-pb);
+  let g='';for(let k=0;k<=4;k++){const v=my*k/4;g+=`<line x1="${pl}" x2="${LW-pr}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E3E6E2"/><text x="${pl-8}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#5C6A63">${Math.round(v/1000)} T€</text>`}
+  for(let y=0;y<=20;y+=5)g+=`<text x="${X(y)}" y="${LH-12}" text-anchor="middle" font-size="11" fill="#5C6A63">${y===0?'heute':'Jahr '+y}</text>`;
+  const path=arr=>arr.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+  g+=`<path d="${path(B)}" fill="none" stroke="#B0B8B4" stroke-width="3"/><path d="${path(A)}" fill="none" stroke="#0B4A33" stroke-width="3.5"/>`;
+  const be=A.findIndex((v,i)=>i>0&&v<=B[i]);if(be>0){const anc=be>15?'end':'middle';g+=`<circle cx="${X(be)}" cy="${Y(A[be])}" r="6" fill="#8FD3B0" stroke="#0B4A33" stroke-width="2"/><text x="${X(be)}" y="${Y(A[be])-14}" text-anchor="${anc}" font-size="13" font-weight="600" fill="#0B4A33">ab Jahr ${be} im Plus</text>`}
+  g+=`<text x="${LW-pr}" y="16" text-anchor="end" font-size="12" font-weight="600" fill="#0B4A33">Vorteil nach 20 Jahren: ${eur(B[20]-A[20])}</text>`;
+  L.innerHTML=g}
+const ro=new ResizeObserver(draw);ro.observe($('ebars'));ro.observe($('line'));
+// Schnellrechner
+function calc(){const r=plan({area:+$('qa').value||0,year:+$('qy').value||1990,heat:$('qh').value,age:+$('qha').value||0,budget:+$('qb').value||0,low:$('ql').checked,kwh:+$('qk').value||0});
+  $('rf').textContent=eur(r.fund);$('re').textContent=eur(r.own);$('rs').textContent=eur(r.save);$('rm').textContent=yrs(r.amort);
+  $('rl').innerHTML=r.chosen.map((m,i)=>`<li><em>${i+1}</em><span>${m.n}: ${eur(m.c)}, davon Förderung ${eur(m.f)}</span></li>`).join('')||'<li>Budget erhöhen, um Maßnahmen zu sehen</li>';
+  window.__calc=r}
+$('cf2').addEventListener('input',calc);calc();
+// Kontakt
+$('contactForm').addEventListener('submit',e=>{e.preventDefault();$('cmsg').textContent='Danke! Im Entwurf ist der Versand noch nicht angebunden. Mit dem Livegang geht die Anfrage direkt an uns.'});
+$('toContact').addEventListener('click',()=>{const r=window.__calc;if(r)$('ct').value=`Schnellrechner: Förderung ${eur(r.fund)}, Eigenanteil ${eur(r.own)}, Ersparnis ${eur(r.save)} pro Jahr. Bitte um Rückruf.`});
+// Karussell
+const car=$('car');const step=()=>car.querySelector('.slide').offsetWidth+18;
+$('prev').addEventListener('click',()=>car.scrollBy({left:-step(),behavior:'smooth'}));$('next').addEventListener('click',()=>car.scrollBy({left:step(),behavior:'smooth'}));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')car.scrollBy({left:step()});if(e.key==='ArrowLeft')car.scrollBy({left:-step()})});
+}
+</script>
+
+</body>
+</html>
