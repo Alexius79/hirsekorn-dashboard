@@ -120,6 +120,60 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px;border-t
 @media(max-width:1100px){.blocks{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:900px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
 @media(max-width:600px){.wrap{padding:0 14px}.ni{grid-template-columns:1fr}.logo .word{font-size:22px}.stamp{text-align:left}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{justify-content:center;text-align:center;padding:10px 8px;font-size:13px}.status{padding:18px 16px}.status-top .big{font-size:44px}.blocks{grid-template-columns:1fr 1fr;gap:10px}.blk{padding:12px}.phases{font-size:11px}.g2,.g3{grid-template-columns:1fr}td.r,th.r{white-space:normal}}
+
+/* === Farbiger: Kopf dunkelgrün === */
+header{background:var(--g);color:#fff;border-bottom:0}
+.logo .word{color:#fff}.logo .word span{color:var(--sage)}
+.logo .tag2{color:#CFE5DA}
+.brand p{color:#CFE5DA}
+.stamp{color:#CFE5DA}.stamp b{color:#fff;background:var(--red);padding:1px 7px;border-radius:99px}
+.btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.32);color:#fff}
+a.btn:hover,a.btn:active,a.btn:focus-visible{background:var(--sage);border-color:var(--sage);color:var(--ink)}
+nav{background:var(--ink);border-top:0}
+nav a{color:#CFE5DA}
+nav a:hover{color:#fff;border-bottom-color:var(--sage)}
+/* News: Datum grün, Rest schwarz */
+.ni{padding:0;gap:0;overflow:hidden;border:0;background:var(--ink);color:#fff}
+.ni>.d{background:var(--g);color:#fff;padding:14px 16px;font-size:15px}
+.ni>.d small{color:var(--sage)}
+.ni>div:last-child{padding:14px 16px}
+.ni h4{color:#fff}
+.ni p{color:#D6DDD9}
+.ni .w{color:var(--sage)}
+.ni .src{color:#9FB0A8}
+.ni .src a{color:var(--sage)}
+.ni .tag{background:rgba(143,211,176,.16);color:var(--sage)}
+.ni .tag.red{background:#B4452F;color:#fff}
+.ni .tag.amber{background:#E8A33F;color:var(--ink)}
+.ni .tag.grey{background:rgba(255,255,255,.12);color:#D6DDD9}
+/* To-dos */
+#todo .tablewrap{border:0;border-radius:16px;background:var(--cream);padding:6px}
+#todo table{border-collapse:separate;border-spacing:0 6px;background:transparent}
+#todo th{background:var(--g);color:#fff}
+#todo th:first-child{border-radius:10px 0 0 10px}#todo th:last-child{border-radius:0 10px 10px 0}
+#todo td{background:#fff;border-top:0}
+#todo td:first-child{border-radius:10px 0 0 10px}#todo td:last-child{border-radius:0 10px 10px 0}
+#todo td.n{width:52px}
+#todo td.n{color:#fff;font-family:Sora,Inter,sans-serif}
+#todo tr:nth-child(2) td,#todo tr:nth-child(3) td{background:#FBEAE5}
+#todo td:nth-child(3),#todo td:nth-child(4){font-weight:600;white-space:nowrap}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
+#todo tr:nth-child(2) .num,#todo tr:nth-child(3) .num{background:var(--red)}
+/* Projektstand: Karten invertiert */
+#stand .area{background:var(--ink);color:#fff;border:0;padding:0;overflow:hidden}
+#stand .area .hd{background:var(--g);padding:14px 18px;align-items:center}
+#stand .area .hd h3{color:#fff;font-size:15px}
+#stand .area .pc{color:var(--sage)}
+#stand .area .bar{margin:0;border-radius:0;height:6px;background:#1E2622}
+#stand .area .bar i{background:var(--sage)}
+#stand .area .note{color:#C9D3CE;padding:12px 18px 0;margin:0}
+#stand .area .links{padding:12px 18px 16px}
+#stand .area .links a{background:rgba(143,211,176,.14);color:var(--sage)}
+#stand .area .links a:hover{background:var(--sage);color:var(--ink)}
+#stand .area .links a.dl{background:#fff;color:var(--ink)}
+#stand .area .links span.off{background:rgba(255,255,255,.06);color:#7D8A84}
+footer{background:var(--g);color:#CFE5DA;border-top:0}
+@media(max-width:600px){#todo td:nth-child(3),#todo td:nth-child(4){white-space:normal}#todo td.n{width:40px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -131,10 +185,10 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px;border-t
  <div class="wrap">
   <div class="brand">
    <div>
-    <a class="logo" href="/" aria-label="hirsekorn energy consulting, Projekt-Dashboard"><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 35 L32 12 L58 35" fill="none" stroke="#0B4A33" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#0A0D0C" stroke-width="3.5" stroke-linecap="round"><line x1="17" y1="40" x2="33" y2="40"/><line x1="17" y1="47" x2="40" y2="47"/><line x1="17" y1="54" x2="47" y2="54"/></g></svg><div><div class="word">hirsekorn<span>.</span></div><div class="tag2"><span>e</span><span>n</span><span>e</span><span>r</span><span>g</span><span>y</span><span style="width:5px"></span><span>c</span><span>o</span><span>n</span><span>s</span><span>u</span><span>l</span><span>t</span><span>i</span><span>n</span><span>g</span></div></div></a>
+    <a class="logo" href="/" aria-label="hirsekorn energy consulting, Projekt-Dashboard"><svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 35 L32 12 L58 35" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><g stroke="#8FD3B0" stroke-width="3.5" stroke-linecap="round"><line x1="17" y1="40" x2="33" y2="40"/><line x1="17" y1="47" x2="40" y2="47"/><line x1="17" y1="54" x2="47" y2="54"/></g></svg><div><div class="word">hirsekorn<span>.</span></div><div class="tag2"><span>e</span><span>n</span><span>e</span><span>r</span><span>g</span><span>y</span><span style="width:5px"></span><span>c</span><span>o</span><span>n</span><span>s</span><span>u</span><span>l</span><span>t</span><span>i</span><span>n</span><span>g</span></div></div></a>
     <p>Projekt-Dashboard für Waldemar und Alexander</p>
    </div>
-   <div class="stamp">Stand: 20.12.2026, 20:15 Uhr<br>Nächste große Frist: <b>31.12.2026</b></div>
+   <div class="stamp">Stand: 20.12.2026, 20:30 Uhr<br>Nächste große Frist: <b>31.12.2026</b></div>
   </div>
   <div class="btns">
    <a class="btn" href="/berichte/marktrecherche.html">Marktrecherche</a>
@@ -205,16 +259,16 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:24px;border-t
  <p class="sub">Nach Priorität sortiert. Die vollständige Aufgabenliste liegt im <a href="https://app.notion.com/p/43cd1f4bfbc281db81bdd9ccc4cde653" target="_blank" rel="noopener">Notion-Masterplan</a>.</p>
  <div class="tablewrap"><table>
   <tr><th>#</th><th>Aufgabe</th><th>Wer</th><th>Bis</th><th>Status</th></tr>
-  <tr><td class="n">1</td><td><b>dena-Expertenliste klären:</b> Ist Waldemar als Energieeffizienz-Experte eingetragen? Ohne Listung keine geförderte Beratung (iSFP) und keine BAFA-Hüllenanträge.<br><span class="note">Größter Blocker für alles Weitere.</span></td><td>Waldemar</td><td>sofort</td><td><span class="tag red">offen</span></td></tr>
-  <tr><td class="n">2</td><td><b>Erste Kunden für den EBW-Zuschuss:</b> Falls gelistet, Anträge für Bekannte und Familie noch bis 31.12.2026 stellen (50 %, max. 650 €).</td><td>Waldemar</td><td>31.12.2026</td><td><span class="tag red">offen</span></td></tr>
-  <tr><td class="n">3</td><td><b>Region, Kapazität, haupt- oder nebenberuflich</b> festlegen. Der Businessplan empfiehlt: nebenberuflich starten, 10 Kunden im Jahr 2027.</td><td>Beide</td><td>Ende Dez</td><td><span class="tag amber">offen</span></td></tr>
-  <tr><td class="n">4</td><td><b>3 Referenzhäuser</b> bis 31.01.2027 gewinnen (Klimabonus-Frist als Anlass), mit Fotos und Zahlen für Instagram.</td><td>Beide</td><td>31.01.2027</td><td><span class="tag amber">offen</span></td></tr>
-  <tr><td class="n">5</td><td><b>Name und Marke prüfen</b> (DPMA-Markenrecherche, Domain, Instagram-Handle). Logo 11 ist gewählt (<a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG#artboard-Logo11" target="_blank" rel="noopener">ansehen</a>).</td><td>Alexander</td><td>Jan 2027</td><td><span class="tag amber">offen</span></td></tr>
-  <tr><td class="n">6</td><td><b>Recht und Absicherung:</b> GbR-Vertrag, Gewerbeanmeldung, Berufshaftpflicht, Impressum und Datenschutz für Web, Instagram und die Agenten (Kundendaten, KI-Kennzeichnung).</td><td>Beide</td><td>vor Start</td><td><span class="tag amber">offen</span></td></tr>
-  <tr><td class="n">7</td><td><b>Agentic Marketing aufsetzen:</b> Content-Agent und Förder-Radar für die ersten Reels, ROI-Check als Lead-Funnel.</td><td>Alexander + Claude</td><td>Jan 2027</td><td><span class="tag grey">geplant</span></td></tr>
-  <tr><td class="n">8</td><td><b>iSFP-Software 2.7.x</b> klären (welches Programm, Lizenz, Kosten). Optionen und Preise stehen im Businessplan, Kapitel 6.</td><td>Waldemar</td><td>Jan 2027</td><td><span class="tag grey">offen</span></td></tr>
-  <tr><td class="n">9</td><td><b>Businessplan</b> mit Szenarien 10, 30 und 50 Kunden pro Jahr, Kosten, Team und Tools. <a href="/berichte/businessplan.html">Lesen</a></td><td>Claude + Beide</td><td>20.12.2026</td><td><span class="tag">Version 1 fertig</span></td></tr>
-  <tr><td class="n">10</td><td><b>Handwerker-Partner</b> finden (Heizung, Dämmung) für die Umsetzung der Maßnahmen.</td><td>Waldemar</td><td>Feb 2027</td><td><span class="tag grey">offen</span></td></tr>
+  <tr><td class="n"><span class="num">1</span></td><td><b>dena-Expertenliste klären:</b> Ist Waldemar als Energieeffizienz-Experte eingetragen? Ohne Listung keine geförderte Beratung (iSFP) und keine BAFA-Hüllenanträge.<br><span class="note">Größter Blocker für alles Weitere.</span></td><td>Waldemar</td><td>sofort</td><td><span class="tag red">offen</span></td></tr>
+  <tr><td class="n"><span class="num">2</span></td><td><b>Erste Kunden für den EBW-Zuschuss:</b> Falls gelistet, Anträge für Bekannte und Familie noch bis 31.12.2026 stellen (50 %, max. 650 €).</td><td>Waldemar</td><td>31.12.2026</td><td><span class="tag red">offen</span></td></tr>
+  <tr><td class="n"><span class="num">3</span></td><td><b>Region, Kapazität, haupt- oder nebenberuflich</b> festlegen. Der Businessplan empfiehlt: nebenberuflich starten, 10 Kunden im Jahr 2027.</td><td>Beide</td><td>Ende Dez</td><td><span class="tag amber">offen</span></td></tr>
+  <tr><td class="n"><span class="num">4</span></td><td><b>3 Referenzhäuser</b> bis 31.01.2027 gewinnen (Klimabonus-Frist als Anlass), mit Fotos und Zahlen für Instagram.</td><td>Beide</td><td>31.01.2027</td><td><span class="tag amber">offen</span></td></tr>
+  <tr><td class="n"><span class="num">5</span></td><td><b>Name und Marke prüfen</b> (DPMA-Markenrecherche, Domain, Instagram-Handle). Logo 11 ist gewählt (<a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG#artboard-Logo11" target="_blank" rel="noopener">ansehen</a>).</td><td>Alexander</td><td>Jan 2027</td><td><span class="tag amber">offen</span></td></tr>
+  <tr><td class="n"><span class="num">6</span></td><td><b>Recht und Absicherung:</b> GbR-Vertrag, Gewerbeanmeldung, Berufshaftpflicht, Impressum und Datenschutz für Web, Instagram und die Agenten (Kundendaten, KI-Kennzeichnung).</td><td>Beide</td><td>vor Start</td><td><span class="tag amber">offen</span></td></tr>
+  <tr><td class="n"><span class="num">7</span></td><td><b>Agentic Marketing aufsetzen:</b> Content-Agent und Förder-Radar für die ersten Reels, ROI-Check als Lead-Funnel.</td><td>Alexander + Claude</td><td>Jan 2027</td><td><span class="tag grey">geplant</span></td></tr>
+  <tr><td class="n"><span class="num">8</span></td><td><b>iSFP-Software 2.7.x</b> klären (welches Programm, Lizenz, Kosten). Optionen und Preise stehen im Businessplan, Kapitel 6.</td><td>Waldemar</td><td>Jan 2027</td><td><span class="tag grey">offen</span></td></tr>
+  <tr><td class="n"><span class="num">9</span></td><td><b>Businessplan</b> mit Szenarien 10, 30 und 50 Kunden pro Jahr, Kosten, Team und Tools. <a href="/berichte/businessplan.html">Lesen</a></td><td>Claude + Beide</td><td>20.12.2026</td><td><span class="tag">Version 1 fertig</span></td></tr>
+  <tr><td class="n"><span class="num">10</span></td><td><b>Handwerker-Partner</b> finden (Heizung, Dämmung) für die Umsetzung der Maßnahmen.</td><td>Waldemar</td><td>Feb 2027</td><td><span class="tag grey">offen</span></td></tr>
  </table></div>
 </section>
 
