@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Businessplan 2027 · Hirsekorn Energy Consulting</title>
+<link rel="stylesheet" href="/berichte/report.css">
+<style>
+.hec-bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1F3D2B;padding:10px 22px;border-bottom:2px solid #C8962E}
+.hec-bar a,.hec-bar button{font:600 14px Inter,system-ui,-apple-system,sans-serif;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:8px 14px;cursor:pointer}
+.hec-bar a:hover,.hec-bar button:hover,.hec-bar a:active,.hec-bar button:active{background:#C8962E;border-color:#C8962E}
+.steps { counter-reset: s; display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm; margin: 3mm 0; }
+.step { background: var(--cream); border-radius: 2mm; padding: 3mm 3.5mm 3mm 12mm; position: relative; page-break-inside: avoid; font-size: 8.8pt; }
+.step:before { counter-increment: s; content: counter(s); position: absolute; left: 3mm; top: 2.8mm; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--green); color: #fff; font-weight: 700; text-align: center; line-height: 6.5mm; font-size: 9pt; }
+.step b { color: var(--green); display: block; margin-bottom: .6mm; font-size: 9.4pt; }
+.step.hot:before { background: var(--gold); }
+.formula { font-family: "DejaVu Serif", serif; background: #fff; border: 1px solid var(--line); border-radius: 2mm; padding: 2.5mm 4mm; margin: 1.5mm 0 3mm; font-size: 10pt; color: var(--ink); }
+.formula small { font-family: Inter; color: var(--muted); font-size: 7.8pt; display:block; margin-top: 1mm; }
+tr.sum td { font-weight: 700; background: #e9f0ea !important; color: var(--green); }
+.scen { page-break-inside: avoid; }
+.scen h3 .tag { vertical-align: middle; }
+.sc { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin:3mm 0 4mm; }
+.sc > div { background:var(--cream); border-radius:3mm; padding:3.5mm; border-top:1.2mm solid var(--green2); page-break-inside:avoid; font-size:8.6pt; }
+.sc h4 { margin:0 0 1mm; color:var(--green); font-size:10.5pt; } .sc .big { font-size:15pt; font-weight:700; color:var(--green); font-family:"Inter Display",Inter; }
+.sc ul { padding-left:4mm; margin:1.5mm 0 0; }
+.role { display:grid; grid-template-columns:1fr 1fr; gap:4mm; } .role > div { background:#e9f0ea; border-radius:2.5mm; padding:4mm; }
+.role h4 { margin:0 0 1mm; color:var(--green); }
+@media screen{.step,.sc>div{font-size:15px}.step b{font-size:16px}.sc h4{font-size:17px}.sc .big{font-size:24px}}
+@media screen and (max-width:700px){.sc,.role,.steps{grid-template-columns:1fr !important}.step{padding-left:44px}}
+.fig.nofig{background:#F6F2E8;border-radius:2mm;padding:3mm 4mm;margin:3mm 0 4mm}
+.fig .cap{font-size:8pt;color:#5d645e}.fig .cap b{color:#1F3D2B}
+@media screen{.fig .cap{font-size:13px}}
+@media screen and (max-width:700px){.hec-bar a,.hec-bar button{font-size:13px;padding:7px 10px}}
+</style>
+</head>
+<body>
+<div class="hec-bar"><a href="/">← Zum Dashboard</a><button type="button" id="printbtn">Als PDF speichern</button></div>
+<div class="cover">
+<div class="grain" style="width:210mm;height:210mm;right:-80mm;top:-60mm;opacity:.13"></div>
+<div class="grain" style="width:70mm;height:70mm;right:28mm;bottom:52mm;opacity:.9"></div>
+<div class="brand">Hirsekorn Energy Consulting</div>
+<h1>Business&shy;plan 2027</h1>
+<div class="sub">Was passiert bei 10, 30 und 50 Kunden im Jahr? Einnahmen, Ausgaben, Zeitbedarf, Team, Werkzeuge und Lizenzen, nach bestem Stand im Dezember 2026.</div>
+<div class="meta">Stand: 20. Dezember 2026<br>Für Waldemar und Alexander<br>Arbeitsdokument, Version 1 · alle Beträge netto, sofern nicht anders angegeben</div>
+</div>
+<div class="section" style="page-break-before:auto;padding-top:4mm">
+<h2>Inhalt</h2>
+<div class="toc">
+<div><b>1</b>Das Wichtigste in Kürze</div><div><b>2</b>Geschäftsidee und Angebot</div><div><b>3</b>Markt und Förderlage 2027</div>
+<div><b>4</b>Team und Rollen</div><div><b>5</b>Die drei Szenarien</div><div><b>6</b>Kosten im Detail: Tools, Software, Lizenzen</div>
+<div><b>7</b>Kapazität und Ressourcen</div><div><b>8</b>Marketing und Vertrieb</div><div><b>9</b>Rechtsform, Steuern, Versicherung</div>
+<div><b>10</b>Risiken und Gegenmaßnahmen</div><div><b>11</b>Fahrplan 2027</div><div><b>12</b>Annahmen und Quellen</div>
+</div>
+<h2 style="margin-top:10mm"><span class="num">1</span>Das Wichtigste in Kürze</h2>
+<p class="lead">Energieberatung zu zweit trägt sich schon ab etwa 4 Kunden im Jahr. Mit 30 Kunden ist sie ein starkes Nebeneinkommen, mit 50 Kunden ein halber bis dreiviertel Vollzeitjob für Waldemar. Zwei volle Gehälter trägt sie erst ab rund 77 Kunden oder mit mehr Baubegleitung pro Kunde.</p>
+<div class="kpis">
+<div class="kpi"><div class="v">1.890 €</div><div class="l">Ø Umsatz pro Kunde (netto), Mix aus iSFP, Check, Heizlast, Baubegleitung</div></div>
+<div class="kpi"><div class="v">5.128 €</div><div class="l">Startinvest einmalig: Software, Messgeräte, Tablet, Drohne, Gründung</div></div>
+<div class="kpi"><div class="v">4–8</div><div class="l">Kunden pro Jahr bis zur Gewinnschwelle (je nach Fixkosten-Stufe)</div></div>
+<div class="kpi"><div class="v">44 T€</div><div class="l">Gewinn vor Steuern bei 30 Kunden, also ca. 22 T€ je Person</div></div>
+</div>
+<table><tr><th></th><th class="r">10 Kunden</th><th class="r">30 Kunden</th><th class="r">50 Kunden</th></tr><tr class=""><td>Umsatz (netto)</td><td class="r">18.905 €</td><td class="r">56.715 €</td><td class="r">94.525 €</td></tr><tr class=""><td>Kosten gesamt</td><td class="r">7.190 €</td><td class="r">12.480 €</td><td class="r">17.400 €</td></tr><tr class="sum"><td>Gewinn vor Steuern</td><td class="r">11.715 €</td><td class="r">44.235 €</td><td class="r">77.125 €</td></tr><tr><td>Wochenstunden Waldemar / Alexander</td><td class="r">6 h / 7 h</td><td class="r">15 h / 13 h</td><td class="r">25 h / 20 h</td></tr></table>
+<div class="box green"><h4>Was daraus folgt</h4><ul>
+<li><b>Nebenberuflich starten.</b> 10 Kunden brauchen rund 6 Stunden pro Woche von Waldemar und 7 von Alexander. Das geht neben dem Job, ohne finanzielles Risiko.</li>
+<li><b>Der Hebel ist der Umsatz pro Kunde, nicht die Kundenzahl.</b> Ein iSFP allein bringt 1.350 €. Wer zusätzlich Heizlast und Baubegleitung bucht, bringt über 4.000 €. Baubegleitung wird zu 50 % gefördert und ist für den Kunden deshalb leicht zu verkaufen.</li>
+<li><b>Fixkosten klein halten.</b> Tools und Lizenzen kosten im Start unter 2.000 € im Jahr. Teurer werden Werbung, Versicherung und Steuerberatung, und auch die wachsen erst mit den Kunden.</li>
+<li><b>Größtes Risiko ist die Förderung.</b> Der BAFA-Zuschuss für den iSFP endet am 31.12.2026, eine Nachfolge ist nicht veröffentlicht. Deshalb verkaufen wir den Fördercheck und die Baubegleitung als Kernprodukt, nicht nur den iSFP.</li></ul></div>
+</div>
+<div class="section"><h2><span class="num">2</span>Geschäftsidee und Angebot</h2>
+<p class="lead">Zwei Ingenieure, die für dein Haus rechnen: Wir sagen jedem Eigentümer, was er mit seinem Budget macht, wie viel Förderung er bekommt und wann sich jeder Euro Eigenanteil zurückverdient.</p>
+<p>Unser Versprechen kommt aus der Kundenorientierung: <b>maximale Förderung plus größte Einsparung</b> (ROI-Kompass). Wir sind neutral und nehmen keine Provisionen von Handwerkern. Das ist gleichzeitig Pflicht für die Förderfähigkeit und unser Verkaufsargument.</p>
+<h3>Leistungen und Preise</h3>
+<table><tr><th>Leistung</th><th class="r">netto</th><th class="r">brutto</th><th class="r">Anteil Kunden</th><th class="r">Zeit Waldemar</th><th class="r">Ø Beitrag</th></tr><tr><td>Sanierungsfahrplan (iSFP) EFH/ZFH</td><td class="r">1.350 €</td><td class="r">1.606 €</td><td class="r">55 %</td><td class="r">20 h</td><td class="r">743 €</td></tr><tr><td>Heizungs- & Förder-Check vor Ort</td><td class="r">420 €</td><td class="r">500 €</td><td class="r">45 %</td><td class="r">4 h</td><td class="r">189 €</td></tr><tr><td>Heizlast + hydraulischer Abgleich</td><td class="r">1.010 €</td><td class="r">1.202 €</td><td class="r">30 %</td><td class="r">6 h</td><td class="r">303 €</td></tr><tr><td>Fachplanung & Baubegleitung (BEG)</td><td class="r">1.680 €</td><td class="r">1.999 €</td><td class="r">35 %</td><td class="r">12 h</td><td class="r">588 €</td></tr><tr><td>Energieausweis (Bedarf)</td><td class="r">340 €</td><td class="r">405 €</td><td class="r">20 %</td><td class="r">3 h</td><td class="r">68 €</td></tr><tr class="sum"><td>Ø pro Kunde</td><td></td><td></td><td></td><td class="r">19,4 h</td><td class="r">1.890 €</td></tr></table>
+<p class="note">Der Anteil sagt, wie viele unserer Kunden die Leistung buchen. Ein Kunde bucht im Schnitt 1,85 Leistungen. Preise liegen in der Mitte des Marktes: iSFP 1.300 bis 2.500 € brutto, Energieausweis 250 bis 600 €, Heizlast mit Abgleich ab 1.200 €, Baubegleitung 590 bis 5.000 € (Quellen in Abschnitt 12).</p>
+<div class="fig nofig"><div class="cap"><b>Abb. 1</b> Woraus sich die 1.890 € Umsatz pro Kunde zusammensetzen (Preis × Anteil der Kunden) · Grafik im Original-PDF des Businessplans</div></div>
+<div class="two">
+<div class="box"><h4>Kostenloser Einstieg</h4>Online-Fördercheck (15 Minuten) über Instagram und Website. Er ist unser Lead-Magnet und liefert die Daten für das Erstgespräch.</div>
+<div class="box"><h4>Nicht im Angebot (vorerst)</h4>Nichtwohngebäude, Effizienzhaus-Komplettsanierung KfW 261, Blower-Door und Thermografie als eigene Leistung. Diese vergeben wir an Partner.</div></div>
+</div>
+<div class="section"><h2><span class="num">3</span>Markt und Förderlage 2027</h2>
+<p class="lead">Die Nachfrage ist da, aber sie hängt an der Förderung. Die Lage für 2027 ist teilweise offen.</p>
+<table><tr><th>Thema</th><th>Stand Dezember 2026</th><th>Folge für uns</th></tr>
+<tr><td>BAFA-Zuschuss Energieberatung (iSFP)</td><td>50 %, max. 650 € (EFH). Richtlinie endet 31.12.2026, Nachfolge nicht veröffentlicht. Haushaltsposten 2027 sinkt von ca. 196 auf 162 Mio. €.</td><td>iSFP wird für Kunden ggf. doppelt so teuer. Preis anpassbar halten, Check als günstigen Einstieg anbieten.</td></tr>
+<tr><td>Fachplanung und Baubegleitung</td><td>50 % Zuschuss, EFH bis 5.000 € förderfähig. Kein Enddatum bekannt.</td><td>Unser stabilstes Produkt. In jedem Gespräch anbieten.</td></tr>
+<tr><td>KfW 458 Heizung</td><td>30 % + Klimabonus 16 % (Antrag bis 31.01.2027, danach 12 %) + Einkommensbonus, Deckel 70 %.</td><td>Frist im Januar als Marketing-Anlass nutzen. Achtung: Für KfW 458 braucht man keinen Energieberater.</td></tr>
+<tr><td>BEG Einzelmaßnahmen Hülle</td><td>15 %, iSFP-Bonus 5 % nur auf Kosten über 30.000 €.</td><td>Hülle gebündelt verkaufen, iSFP lohnt sich vor allem bei großen Paketen.</td></tr>
+<tr><td>Wettbewerb</td><td>Plattformen (Enter, 42watt) mit Kampfpreisen ab ca. 1.300 €, Einzelberater mit Instagram-Funnel (engimos, 13.100 Follower).</td><td>Nicht über den Preis konkurrieren, sondern über ROI-Rechnung, Nähe und Content.</td></tr></table>
+<p class="note">Details: Marktrecherche-PDF und Kundenorientierung (Dezember 2026). Voraussetzung für alle geförderten Leistungen ist Waldemars Eintrag in der Energieeffizienz-Expertenliste der dena, der noch bestätigt werden muss.</p>
+</div>
+<div class="section"><h2><span class="num">4</span>Team und Rollen</h2>
+<p class="lead">Zwei Personen, klar getrennte Aufgaben. Beim Vor-Ort-Termin sind wir zu zweit: Einer spricht mit dem Kunden, der andere nimmt auf.</p>
+<div class="role">
+<div><h4>Waldemar · Fachlich</h4>Wirtschaftsingenieur, Energieberater mit Zertifikat 2026.<ul>
+<li>Erstgespräch fachlich, Angebot, Förderanträge</li><li>Vor-Ort: Gespräch mit dem Kunden, Gebäudebewertung</li>
+<li>Berechnung in der Energieberater-Software, iSFP, Heizlast</li><li>Abschlussgespräch, Baubegleitung, Unterschrift als Experte</li><li>Fortbildung für die dena-Liste</li></ul></div>
+<div><h4>Alexander · Aufnahme, Marketing, Technik</h4>Maschinenbauingenieur, Marketing.<ul>
+<li>Vor-Ort: Fotos, Aufmaß, Wärmebild, Drohne fürs Dach, Video für Content</li><li>Instagram, Website, Werbung, Fördercheck-Funnel</li>
+<li>Terminvereinbarung, Kunden-Tool, Agentensystem</li><li>Plausibilitätsprüfung der Berechnung (Ingenieur-Blick)</li><li>Buchhaltung, Tools, Dashboard</li></ul></div></div>
+<h3>Ablauf eines Auftrags (iSFP)</h3>
+<div class="steps">
+<div class="step"><b>Lead und Fördercheck</b>Kunde kommt über Instagram, Website oder Empfehlung. Alexander, 0,5 h</div>
+<div class="step"><b>Erstgespräch (Video)</b>Budget, Ziel, Förderlage. Angebot. Waldemar + Alexander, 1 h</div>
+<div class="step hot"><b>Vor-Ort-Termin zu zweit</b>Begehung 2 bis 3 h. Waldemar spricht, Alexander nimmt auf. Fahrt ca. 1 h</div>
+<div class="step"><b>Berechnung und Szenarien</b>Waldemar in der Software, 10 bis 12 h. Alexander prüft</div>
+<div class="step"><b>Bericht und ROI-Kompass</b>iSFP plus unsere Seite mit Eigenanteil und Amortisation, 3 h</div>
+<div class="step hot"><b>Abschlussgespräch</b>Waldemar, 1,5 h. Hier verkaufen wir Heizlast und Baubegleitung</div>
+<div class="step"><b>Förderung und Nachweis</b>Anträge, Verwendungsnachweis, 1,5 h</div>
+<div class="step"><b>Content und Empfehlung</b>Vorher-Nachher-Post (mit Einwilligung), Bewertung. Alexander, 1,5 h</div></div>
+<p class="note">Durchlaufzeit iSFP inkl. Förderung: einige Wochen bis Monate. Unser Ziel: Bericht 4 Wochen nach dem Vor-Ort-Termin.</p>
+</div>
+<div class="section"><h2><span class="num">5</span>Die drei Szenarien</h2>
+<p class="lead">Gleiche Preise und gleicher Leistungsmix, nur die Kundenzahl ändert sich. Fixkosten wachsen in Stufen mit (mehr Werbung, höhere Versicherung, mehr Steuerberatung).</p>
+<div class="sc">
+<div><h4>10 Kunden · Start</h4><div class="big">11,7 T€</div>Gewinn vor Steuern<ul><li>Umsatz 18.905 €</li><li>Kosten 7.190 €</li><li>Waldemar 6 h/Woche</li><li>Alexander 7 h/Woche</li><li>ca. 1 Kunde pro Monat</li><li>Kleinunternehmerregelung möglich</li></ul></div>
+<div><h4>30 Kunden · Ausbau</h4><div class="big">44,2 T€</div>Gewinn vor Steuern<ul><li>Umsatz 56.715 €</li><li>Kosten 12.480 €</li><li>Waldemar 15 h/Woche</li><li>Alexander 13 h/Woche</li><li>2 bis 3 Kunden pro Monat</li><li>Kunden-Tool Stufe 1 läuft</li></ul></div>
+<div><h4>50 Kunden · Etabliert</h4><div class="big">77,1 T€</div>Gewinn vor Steuern<ul><li>Umsatz 94.525 €</li><li>Kosten 17.400 €</li><li>Waldemar 25 h/Woche</li><li>Alexander 20 h/Woche</li><li>ca. 1 Kunde pro Woche</li><li>Waldemar ggf. hauptberuflich</li></ul></div></div>
+<table><tr><th></th><th class="r">10 Kunden</th><th class="r">30 Kunden</th><th class="r">50 Kunden</th></tr><tr class=""><td>Umsatz (netto)</td><td class="r">18.905 €</td><td class="r">56.715 €</td><td class="r">94.525 €</td></tr><tr class=""><td>– Variable Kosten (Fahrt, Druck)</td><td class="r">550 €</td><td class="r">1.650 €</td><td class="r">2.750 €</td></tr><tr class=""><td>– Fixkosten (Tools, Versicherung, Marketing …)</td><td class="r">6.640 €</td><td class="r">10.830 €</td><td class="r">14.650 €</td></tr><tr class="sum"><td>= Gewinn vor Steuern, laufendes Jahr</td><td class="r">11.715 €</td><td class="r">44.235 €</td><td class="r">77.125 €</td></tr><tr class=""><td>Gewinn im 1. Jahr (nach Startinvest 5.128 €)</td><td class="r">6.587 €</td><td class="r">39.107 €</td><td class="r">71.997 €</td></tr><tr><td>Gewinn je Person (Teilung 50/50)</td><td class="r">5.858 €</td><td class="r">22.118 €</td><td class="r">38.562 €</td></tr><tr class=""><td>Stunden Waldemar pro Jahr</td><td class="r">274 h</td><td class="r">702 h</td><td class="r">1.130 h</td></tr><tr class=""><td>Stunden Alexander pro Jahr</td><td class="r">300 h</td><td class="r">580 h</td><td class="r">900 h</td></tr><tr><td>Gewinn pro Arbeitsstunde (vor Steuern)</td><td class="r">20 €/h</td><td class="r">35 €/h</td><td class="r">38 €/h</td></tr></table>
+<div class="fig nofig"><div class="cap"><b>Abb. 2</b> Umsatz, aufgeteilt in Kosten und Gewinn vor Steuern, laufendes Jahr · Grafik im Original-PDF des Businessplans</div></div>
+<div class="fig nofig"><div class="cap"><b>Abb. 3</b> Gewinn nach Kundenzahl. Die Sprünge bei 20 und 40 Kunden sind die nächste Fixkosten-Stufe. · Grafik im Original-PDF des Businessplans</div></div>
+<h3>Was, wenn es schlechter läuft? (30 Kunden)</h3>
+<table><tr><th>Fall</th><th class="r">Gewinn</th><th class="r">pro Stunde</th></tr>
+<tr><td>Basis</td><td class="r">44.235 €</td><td class="r">35 €/h</td></tr>
+<tr><td>Preise 15 % niedriger (z. B. weil der BAFA-Zuschuss wegfällt)</td><td class="r">35.728 €</td><td class="r">28 €/h</td></tr>
+<tr><td>Jeder Auftrag dauert 20 % länger (Einarbeitung im ersten Jahr)</td><td class="r">44.235 €</td><td class="r">29 €/h</td></tr>
+<tr><td>Beides zusammen</td><td class="r">35.728 €</td><td class="r">23 €/h</td></tr></table>
+<p class="note">Gewinn vor Einkommensteuer, Kranken- und Rentenversicherung. Bei nebenberuflicher Tätigkeit laufen Kranken- und Rentenversicherung meist über den Hauptjob.</p>
+</div>
+<div class="section"><h2><span class="num">6</span>Kosten im Detail: Tools, Software, Lizenzen</h2>
+<p class="lead">Rund 5.128 € einmalig, danach 6.640 € bis 14.650 € Fixkosten im Jahr. Den größten Teil machen Werbung, Versicherung und Steuerberatung aus, nicht Software.</p>
+<div class="two-60"><div><h3>Startinvest (einmalig)</h3><table><tr><th>Posten</th><th class="r">netto</th></tr><tr><td>Energieberater-Software (Wohngebäude, iSFP 2.7)</td><td class="r">899 €</td></tr><tr><td>Heizlast-Software</td><td class="r">699 €</td></tr><tr><td>Wärmebildkamera, Einstiegsklasse</td><td class="r">900 €</td></tr><tr><td>Tablet + Stift für die Aufnahme</td><td class="r">800 €</td></tr><tr><td>Drohne bis 249 g (Dach, Content)</td><td class="r">600 €</td></tr><tr><td>Laser, Feuchtemesser, Kleinmessgeräte</td><td class="r">300 €</td></tr><tr><td>Mikrofon + Licht für Content</td><td class="r">400 €</td></tr><tr><td>GbR-Vertrag, Gewerbe/Finanzamt</td><td class="r">530 €</td></tr><tr class="sum"><td>Startinvest einmalig</td><td class="r">5.128 €</td></tr></table>
+<p class="note">Laptops und Smartphone sind vorhanden. Energieberater-Software alternativ zur Miete ab ca. 109 €/Monat (Hottgenroth/ETU), dann ohne Einmalpreis.</p></div>
+<div><h3>Software-Optionen für Waldemar</h3><table><tr><th>Programm</th><th class="r">Preis netto</th></tr>
+<tr><td>Hottgenroth / ETU Energieberater Wohnen</td><td class="r">799–899 € oder 109 €/Mon.</td></tr>
+<tr><td>EVEBI Wohngebäude</td><td class="r">780 € + 145–264 €/J.</td></tr>
+<tr><td>BKI Energieplaner Basis</td><td class="r">599 €</td></tr>
+<tr><td>Dämmwerk (Basis + Wohngeb. + Beratung + iSFP)</td><td class="r">ca. 1.320 €</td></tr>
+<tr><td>Hottgenroth TGA Heizlast</td><td class="r">699 €</td></tr></table>
+<p class="note">Pflicht ab 01.12.2026: iSFP mit Druckanwendung 2.7.x. Vor dem Kauf prüfen, welche Software das schon kann, und die Testversionen nutzen.</p></div></div>
+<h3>Laufende Kosten pro Jahr</h3>
+<table><tr><th>Posten</th><th class="r">10 Kunden</th><th class="r">30 Kunden</th><th class="r">50 Kunden</th></tr><tr><td colspan="4" style="background:#efe9da;font-weight:700;color:#1F3D2B">Software & Lizenzen</td></tr><tr><td>Pflege Energieberater- und Heizlast-Software</td><td class="r">300 €</td><td class="r">300 €</td><td class="r">300 €</td></tr><tr><td>KI-Werkzeuge (Claude u. a.)</td><td class="r">430 €</td><td class="r">1.300 €</td><td class="r">1.800 €</td></tr><tr><td>Mail & Office, 2 Nutzer</td><td class="r">170 €</td><td class="r">170 €</td><td class="r">170 €</td></tr><tr><td>Notion, 2 Nutzer</td><td class="r">230 €</td><td class="r">230 €</td><td class="r">230 €</td></tr><tr><td>Website-Hosting + Domain</td><td class="r">250 €</td><td class="r">250 €</td><td class="r">250 €</td></tr><tr><td>Canva Pro + Videoschnitt</td><td class="r">200 €</td><td class="r">200 €</td><td class="r">200 €</td></tr><tr><td>Buchhaltungs-Software</td><td class="r">180 €</td><td class="r">180 €</td><td class="r">180 €</td></tr><tr><td>Terminbuchung / CRM</td><td class="r">0 €</td><td class="r">120 €</td><td class="r">240 €</td></tr><tr><td>Rechtstexte-Abo (Impressum, Datenschutz)</td><td class="r">120 €</td><td class="r">120 €</td><td class="r">120 €</td></tr><tr><td>Kunden-Tool: Hosting + Datenbank</td><td class="r">0 €</td><td class="r">300 €</td><td class="r">600 €</td></tr><tr><td colspan="4" style="background:#efe9da;font-weight:700;color:#1F3D2B">Versicherung & Pflichten</td></tr><tr><td>Berufshaftpflicht inkl. Vermögensschaden</td><td class="r">900 €</td><td class="r">1.200 €</td><td class="r">1.500 €</td></tr><tr><td>Fortbildung für dena-Listung</td><td class="r">500 €</td><td class="r">500 €</td><td class="r">500 €</td></tr><tr><td>Verbandsmitgliedschaft (z. B. GIH)</td><td class="r">300 €</td><td class="r">300 €</td><td class="r">300 €</td></tr><tr><td>IHK, Drohnen-Haftpflicht, Kleinkram</td><td class="r">160 €</td><td class="r">160 €</td><td class="r">160 €</td></tr><tr><td colspan="4" style="background:#efe9da;font-weight:700;color:#1F3D2B">Büro & Beratung</td></tr><tr><td>Steuerberatung</td><td class="r">1.200 €</td><td class="r">1.800 €</td><td class="r">2.400 €</td></tr><tr><td>Telefon & Internet (anteilig)</td><td class="r">300 €</td><td class="r">300 €</td><td class="r">300 €</td></tr><tr><td colspan="4" style="background:#efe9da;font-weight:700;color:#1F3D2B">Marketing</td></tr><tr><td>Meta-Werbung (Instagram/Facebook)</td><td class="r">1.200 €</td><td class="r">3.000 €</td><td class="r">4.800 €</td></tr><tr><td>Druck: Flyer, Visitenkarten, Mappen</td><td class="r">200 €</td><td class="r">400 €</td><td class="r">600 €</td></tr><tr class="sum"><td>Fixkosten pro Jahr</td><td class="r">6.640 €</td><td class="r">10.830 €</td><td class="r">14.650 €</td></tr>
+<tr><td>Variable Kosten je Kunde: Fahrt ca. 40 €, Druck und Mappe ca. 15 €</td><td class="r">550 €</td><td class="r">1.650 €</td><td class="r">2.750 €</td></tr></table>
+<p class="note">Werte gerundet, teils Schätzungen (Versicherung, Verband, Pflegeverträge). Angebote einholen, bevor wir starten.</p>
+</div>
+<div class="section"><h2><span class="num">7</span>Kapazität und Ressourcen</h2>
+<p class="lead">Pro Kunde brauchen wir im Schnitt 19,4 Stunden von Waldemar und 7 Stunden von Alexander. Dazu kommen feste Stunden für Marketing, Fortbildung und Verwaltung.</p>
+<div class="fig nofig"><div class="cap"><b>Abb. 4</b> Wochenstunden je Person und Szenario (46 Arbeitswochen) · Grafik im Original-PDF des Businessplans</div></div>
+<table><tr><th>Ressource</th><th>10 Kunden</th><th>30 Kunden</th><th>50 Kunden</th></tr>
+<tr><td>Waldemar</td><td>nebenberuflich, 1 Abend + 1 Samstag pro Monat für Vor-Ort</td><td>Teilzeit oder reduzierter Hauptjob</td><td>hauptberuflich sinnvoll, ab ca. 77 Kunden ausgelastet</td></tr>
+<tr><td>Alexander</td><td>nebenberuflich, Content am Wochenende</td><td>fester Content-Plan, 3 Posts/Woche</td><td>Agenten übernehmen Lead-Qualifizierung</td></tr>
+<tr><td>Vor-Ort-Termine</td><td>ca. 1 pro Monat</td><td>2 bis 3 pro Monat</td><td>ca. 1 pro Woche, feste Tage</td></tr>
+<tr><td>Werkzeuge</td><td>Notion, Canva, Software, Tablet</td><td>+ Terminbuchung, Kunden-Tool Stufe 1</td><td>+ CRM, Agentensystem Marketing/Sales</td></tr>
+<tr><td>Partner</td><td>1 Heizungsbauer, 1 Dachdecker als Empfehlungspartner</td><td>Blower-Door- und Thermografie-Partner</td><td>2. Energieberater (frei) für Spitzen</td></tr></table>
+<div class="box"><h4>Engpass ist Waldemars Zeit</h4>Er ist der Einzige, der unterschreiben darf. Alles, was nicht seine Unterschrift braucht, übernimmt Alexander oder ein Werkzeug: Aufmaß, Fotos, Unterlagen sammeln (Kunden-Tool), Terminplanung, Bericht-Layout.</div>
+</div>
+<div class="section"><h2><span class="num">8</span>Marketing und Vertrieb</h2>
+<p class="lead">Instagram ist der Hauptkanal. Pro Auftrag rechnen wir mit 5 Leads und 2 bis 3 Erstgesprächen.</p>
+<table><tr><th>Trichter</th><th class="r">10 Kunden</th><th class="r">30 Kunden</th><th class="r">50 Kunden</th></tr>
+<tr><td>Leads (Fördercheck, Anfrage, DM)</td><td class="r">50</td><td class="r">150</td><td class="r">250</td></tr>
+<tr><td>Erstgespräche (50 % der Leads)</td><td class="r">25</td><td class="r">75</td><td class="r">125</td></tr>
+<tr><td>Aufträge (40 % der Gespräche)</td><td class="r">10</td><td class="r">30</td><td class="r">50</td></tr>
+<tr><td>Werbebudget Meta</td><td class="r">1.200 €</td><td class="r">3.000 €</td><td class="r">4.800 €</td></tr>
+<tr><td>Werbekosten pro Auftrag</td><td class="r">120 €</td><td class="r">100 €</td><td class="r">96 €</td></tr></table>
+<div class="two"><div class="box green"><h4>Kanäle</h4><ul><li>Instagram: Reels vom Vor-Ort-Termin, ROI-Rechnungen, Fristen (Energy Chamäleon)</li><li>Website mit Fördercheck</li><li>Google-Unternehmensprofil mit Bewertungen</li><li>Empfehlungen von Kunden und Handwerkern</li></ul></div>
+<div class="box"><h4>Agentensystem (später)</h4><ul><li>7a Agentic Marketing: Content-Plan, Antworten auf Kommentare</li><li>7b Agentic Sales: Fördercheck auswerten, Termine buchen</li><li>8 Kunden-Tool: Unterlagen, Fristen, ROI nach der Beauftragung</li><li>Erst nach 5 bis 10 echten Aufträgen bauen</li></ul></div></div>
+</div>
+<div class="section"><h2><span class="num">9</span>Rechtsform, Steuern, Versicherung</h2>
+<table><tr><th>Thema</th><th>Empfehlung für den Start</th></tr>
+<tr><td>Rechtsform</td><td>GbR mit schriftlichem Vertrag (Gewinnverteilung, Austritt, Haftung). Später UG oder GmbH, wenn Haftung oder Umsatz es verlangen.</td></tr>
+<tr><td>Freiberuf oder Gewerbe</td><td>Ingenieurähnliche Beratung kann freiberuflich sein. Mit Marketing- und Vermittlungsanteilen wird es schnell gewerblich (Gewerbesteuer, IHK). Vor der Anmeldung mit dem Steuerberater klären.</td></tr>
+<tr><td>Umsatzsteuer</td><td>Bei 10 Kunden (unter 25.000 € Umsatz) ist die Kleinunternehmerregelung möglich. Privatkunden zahlen dann 19 % weniger, dafür kein Vorsteuerabzug. Ab 30 Kunden regulär mit 19 %.</td></tr>
+<tr><td>Versicherung</td><td>Berufshaftpflicht mit Vermögensschäden ist Pflicht (Beispiel: vergessener Förderantrag kostet den Kunden tausende Euro). Deckung 250.000 € bis 1 Mio. € üblich. Drohne braucht eigene Haftpflicht.</td></tr>
+<tr><td>Datenschutz</td><td>Kundendaten (Grundrisse, Einkommen für den Bonus) sind sensibel. AV-Verträge mit allen Tools, Speicherort EU.</td></tr>
+<tr><td>Neutralität</td><td>Keine Provisionen von Handwerkern oder Herstellern. Das verlangen die Förderrichtlinien für unabhängige Energieberatung.</td></tr></table>
+<p class="note">Kein Rechts- oder Steuerrat. Einmal mit einem Steuerberater und der IHK durchsprechen (Gründungsberatung ist oft kostenlos).</p>
+</div>
+<div class="section"><h2><span class="num">10</span>Risiken und Gegenmaßnahmen</h2>
+<table><tr><th>Risiko</th><th>Wahrscheinlich</th><th>Gegenmaßnahme</th></tr>
+<tr><td>dena-Listung von Waldemar fehlt oder verzögert sich</td><td><span class="tag gold">offen</span></td><td>Sofort klären. Bis dahin nur ungeförderte Leistungen (Heizungs-Check, Energieausweis).</td></tr>
+<tr><td>BAFA-Zuschuss für den iSFP fällt 2027 weg</td><td><span class="tag gold">mittel</span></td><td>Preis flexibel, Check als Einstieg, Baubegleitung (weiter 50 % gefördert) in den Mittelpunkt.</td></tr>
+<tr><td>Zu wenig Leads</td><td><span class="tag gold">mittel</span></td><td>3 Referenzhäuser bis 31.01.2027 als Content, Handwerkerpartner, Klimabonus-Frist als Anlass.</td></tr>
+<tr><td>Aufträge dauern länger als geplant</td><td><span class="tag">hoch im 1. Jahr</span></td><td>Zeiten pro Auftrag messen, Vorlagen bauen, Alexander übernimmt Aufnahme.</td></tr>
+<tr><td>Haftungsfall</td><td><span class="tag grey">gering</span></td><td>Berufshaftpflicht, Vier-Augen-Prinzip, Fristen im Kunden-Tool.</td></tr>
+<tr><td>Zu viel Werkzeug, zu wenig Kunden</td><td><span class="tag gold">mittel</span></td><td>Tools und Agenten erst nach 5 bis 10 Aufträgen ausbauen (Audit).</td></tr></table>
+</div>
+<div class="section"><h2><span class="num">11</span>Fahrplan 2027</h2>
+<div class="steps">
+<div class="step hot"><b>Januar</b>dena-Listung klären, GbR gründen, Versicherung, Software testen und kaufen. Klimabonus-Frist 31.01. als Content.</div>
+<div class="step"><b>Februar bis März</b>3 Referenzhäuser (Familie, Freunde) zum Vorzugspreis. Zeiten messen, Content sammeln.</div>
+<div class="step"><b>April bis Juni</b>Website + Fördercheck live, Werbung starten. Ziel 5 zahlende Kunden.</div>
+<div class="step"><b>Juli bis September</b>Partner-Netz (Heizung, Dach, Blower-Door). Kunden-Tool Stufe 1. Ziel 10 Kunden kumuliert.</div>
+<div class="step"><b>Oktober bis Dezember</b>Bilanz ziehen: Preise, Zeiten, Kanäle. Entscheidung, ob Waldemar 2028 Stunden im Hauptjob reduziert.</div>
+<div class="step"><b>2028</b>Ziel 30 Kunden. Agentensystem Marketing/Sales nach echten Daten aufbauen.</div></div>
+<div class="box green"><h4>Unser Ziel für 2027</h4>10 bezahlte Kunden, 3 davon mit Baubegleitung, und messbare Zeiten pro Auftrag. Damit stehen die Zahlen dieses Plans auf echten Daten statt auf Schätzungen.</div>
+<h2 style="margin-top:8mm"><span class="num">12</span>Annahmen und Quellen</h2>
+<ul class="note"><li>Alle Beträge netto ohne Umsatzsteuer. 46 Arbeitswochen pro Jahr, Vollzeit Waldemar ca. 1.650 produktive Stunden.</li>
+<li>Gleicher Leistungsmix in allen Szenarien. Fixkosten in Stufen (unter 20, 20 bis 39, ab 40 Kunden).</li>
+<li>Schätzungen: Versicherungsbeitrag, Verband, Pflegeverträge, Stundenaufwand, Konversionsraten. Nach den ersten Aufträgen ersetzen.</li></ul>
+<p class="src">Quellen (abgerufen Dezember 2026): enerfokus.de/energieberater-kosten (Marktpreise Beratung, Baubegleitung, Heizlast) · energieberatung-planz.de/blog/foerderung-2027-bafa-kfw (EBW-Ende, Haushalt 2027, Baubegleitung) · reduco.ai/blog/energieberater-software-vergleich (Software-Preise, iSFP 2.7.x) · hackceleration.com Vergleich Heizlast-Software (Hottgenroth TGA Heizlast) · bau.de Forum Vermögensschadenhaftpflicht Energieberater (Deckungssummen) · exali.de Berufshaftpflicht-Kosten · 42watt.de/magazin/isfp-ablauf (Ablauf, Vor-Ort 2 bis 3 h) · giga.de (Canva Pro 110 €/Jahr) · ostend.digital Meta-Ads-Kosten · dena Factsheet Energieeffizienz-Expertenliste 2026 · eigene Marktrecherche und Kundenorientierung, Dezember 2026.</p>
+</div>
+<script>
+document.getElementById('printbtn').addEventListener('click',function(){window.print();});
+if(new URLSearchParams(location.search).get('print')==='1'){window.addEventListener('load',function(){setTimeout(function(){window.print();},400);});}
+</script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Projekt-Dashboard · Hirsekorn Energy Consulting</title>
+<style>
+:root{--g:#1F3D2B;--g2:#2E5A3E;--gold:#C8962E;--cream:#F6F2E8;--ink:#1d211e;--muted:#5d645e;--line:#e3ddcf;--red:#b4452f;--ok:#2f7d4f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--cream);line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:var(--g2)}
+header{background:var(--g);color:#fff;padding:28px 0 0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.brand{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 28px;justify-content:space-between}
+.brand h1{margin:0;font-size:28px;letter-spacing:-.01em}
+.brand h1 span{color:var(--gold)}
+.brand p{margin:4px 0 0;color:#cfdccf;font-size:14px}
+.stamp{font-size:13px;color:#cfdccf;text-align:right}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.25);color:#fff;background:rgba(255,255,255,.06);transition:background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+a.btn:hover,a.btn:active,a.btn:focus-visible{background:var(--gold);border-color:var(--gold);outline:none}
+.btn.dis{color:rgba(255,255,255,.45);border-style:dashed;cursor:default}
+nav{position:sticky;top:0;z-index:10;background:var(--g);border-top:1px solid rgba(255,255,255,.12);margin-top:22px}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{color:#dfe8df;text-decoration:none;font-size:14px;font-weight:600;padding:12px 12px;white-space:nowrap;border-bottom:3px solid transparent}
+nav a:hover{border-bottom-color:var(--gold);color:#fff}
+main{padding-top:8px;padding-bottom:60px}
+section{margin-top:36px;scroll-margin-top:60px}
+h2{font-size:22px;color:var(--g);margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:16px;color:var(--g)}
+.card p{margin:0 0 8px;font-size:14px}
+.kpi .v{font-size:28px;font-weight:700;color:var(--g);line-height:1.1}
+.kpi .l{font-size:13px;color:var(--muted);margin-top:4px}
+.kpi.alert .v{color:var(--red)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:99px;background:#eef3ee;color:var(--g2)}
+.tag.red{background:#f8e3de;color:var(--red)}
+.tag.amber{background:#fbefd6;color:#8a5d00}
+.tag.grey{background:#eceae4;color:#5d645e}
+.news{display:flex;flex-direction:column;gap:10px}
+.ni{display:grid;grid-template-columns:110px 1fr;gap:14px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.ni .d{font-weight:700;color:var(--g);font-size:14px}
+.ni .d small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.ni h4{margin:4px 0 4px;font-size:15px}
+.ni p{margin:0;font-size:14px;color:#333}
+.ni .src{font-size:12px;color:var(--muted);margin-top:6px}
+.ni .w{font-size:13px;margin-top:6px;color:var(--g2)}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+th{background:var(--g);color:#fff;text-align:left;padding:10px 12px;font-weight:600;font-size:13px}
+td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+td.n{font-weight:700;color:var(--gold);width:36px}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.sum td{font-weight:700;background:#eef3ee;color:var(--g)}
+.mini td{padding:6px 0;border-top:1px solid var(--line)}
+ul.clean{margin:0;padding-left:18px;font-size:14px}
+ul.clean li{margin:3px 0}
+.doc{display:flex;gap:14px;align-items:flex-start}
+.doc .ic{flex:none;width:44px;height:54px;border-radius:6px;background:var(--g);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{font-size:13px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:7px;background:#eef3ee}
+.links span.off{font-size:13px;font-weight:600;padding:6px 10px;border-radius:7px;background:#eceae4;color:#9a9d97;cursor:default}
+.note{font-size:13px;color:var(--muted)}
+.bar{height:8px;background:#eceae4;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:var(--gold)}
+.area{display:flex;flex-direction:column}
+.area .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.area .hd h3{margin:0}
+.area .pc{font-size:20px;font-weight:800;color:var(--g);white-space:nowrap}
+.area .links{margin-top:auto;padding-top:10px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.flow .arrow{align-self:center;font-size:26px;color:var(--gold);font-weight:700}
+.stage h3{margin-top:8px}
+.stage .note{margin-top:10px}
+.base{margin-top:14px;background:var(--g);color:#fff;border-radius:12px;padding:14px 18px;font-size:14px}
+.base b{color:var(--gold)}
+.status{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;margin-top:24px;box-shadow:0 2px 10px rgba(31,61,43,.06)}
+.status-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px}
+.status-top .lbl{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.status-top .big{font-size:52px;font-weight:800;color:var(--g);line-height:1}
+.status-top .phase{font-size:16px;font-weight:600;color:var(--g)}
+.status-top .phase span{display:block;font-size:13px;font-weight:500;color:var(--muted)}
+.track{position:relative;height:22px;background:#eceae4;border-radius:99px;margin:18px 0 8px;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--g2),var(--gold));border-radius:99px}
+.track .mark{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.phases{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:12px;color:var(--muted);gap:6px}
+.phases div{border-top:3px solid #d9d4c7;padding-top:6px}
+.phases div.on{border-top-color:var(--gold);color:var(--g);font-weight:700}
+.phases b{display:block;font-size:13px}
+.blocks{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:20px}
+.blk{background:var(--cream);border-radius:12px;padding:14px}
+.blk .n{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.05em}
+.blk h3{margin:2px 0 6px;font-size:15px;color:var(--g)}
+.blk .p{font-size:26px;font-weight:800;color:var(--g);line-height:1}
+.blk .bar{background:#fff;height:7px}
+.blk p{margin:6px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:24px}
+@media(max-width:1100px){.blocks{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+@media(max-width:600px){.wrap{padding:0 14px}.ni{grid-template-columns:1fr}.brand h1{font-size:23px}.stamp{text-align:left}.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.btn{justify-content:center;text-align:center;padding:10px 8px;font-size:13px}.status{padding:18px 16px}.status-top .big{font-size:44px}.blocks{grid-template-columns:1fr 1fr;gap:10px}.blk{padding:12px}.phases{font-size:11px}.g2,.g3{grid-template-columns:1fr}td.r,th.r{white-space:normal}}
+</style>
+<link rel="stylesheet" href="/assets/ui.css">
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="brand">
+   <div>
+    <h1>Hirsekorn <span>Energy</span> Consulting</h1>
+    <p>Projekt-Dashboard für Waldemar und Alexander · Arbeitstitel, Design folgt</p>
+   </div>
+   <div class="stamp">Stand: 20.12.2026, 20:00 Uhr<br>Nächste große Frist: <b style="color:#fff">31.12.2026</b></div>
+  </div>
+  <div class="btns">
+   <a class="btn" href="/berichte/marktrecherche.html">Marktrecherche</a>
+   <a class="btn" href="/berichte/businessplan.html">Businessplan</a>
+   <a class="btn" href="/berichte/kundenorientierung.html">Kundenorientierung</a>
+   <a class="btn" href="https://claude.ai/artifact/XD4Ub81Jt4RHK79MdFSHPq" target="_blank" rel="noopener" title="Entwurf: Drohnenflug durchs Haus">Homepage (Artefakt)</a>
+   <a class="btn grey" href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener" title="Kunden-Tool: Prototyp, Inhalt legen wir noch fest">Tool (Prototyp)</a>
+   <a class="btn" href="https://app.notion.com/p/43cd1f4bfbc281db81bdd9ccc4cde653" target="_blank" rel="noopener">Notion-Masterplan</a>
+   <a class="btn" href="/berichte/audit.html">Audit</a>
+  </div>
+ </div>
+ <nav><div class="wrap">
+  <a href="#status">Status</a><a href="#news">News</a><a href="#todo">Top-To-dos</a><a href="#stand">Projektstand</a><a href="#plan">Businessplan</a><a href="#agenten">Agenten</a><a href="#kunde">Kundenorientierung</a><a href="#markt">Marktrecherche</a><a href="#social">Social Media</a><a href="#tools">Tools</a><a href="#docs">Dokumente</a>
+ </div></nav>
+</header>
+
+<main class="wrap">
+
+<section id="status" class="status">
+ <div class="status-top">
+  <div><div class="lbl">Gesamtstatus</div><div class="big">22 %</div></div>
+  <div class="phase">Phase 1 von 3: Aufbau und Businessplan<span>Ziel: 33 % = Aufbau fertig, Businessplan steht</span></div>
+ </div>
+ <div class="track"><div class="fill" style="width:22%"></div><div class="mark" style="left:33.3%"></div><div class="mark" style="left:66.6%"></div></div>
+ <div class="phases">
+  <div class="on"><b>0–33 %</b>Aufbau / Businessplan</div>
+  <div><b>33–66 %</b>Planung</div>
+  <div><b>66–100 %</b>Start bis live</div>
+ </div>
+ <div class="blocks">
+  <div class="blk"><div class="n">BAUSTEIN 1</div><h3>Businessplan</h3><div class="p">90 %</div><div class="bar"><i style="width:90%"></i></div><p>Marktrecherche, Kundenorientierung und Businessplan Version 1 fertig; offen: dena-Listung, Region</p></div>
+  <div class="blk"><div class="n">BAUSTEIN 2</div><h3>Social Media</h3><div class="p">15 %</div><div class="bar"><i style="width:15%"></i></div><p>Konzept „Energy Chamäleon“ steht, Kanal noch nicht live</p></div>
+  <div class="blk"><div class="n">BAUSTEIN 3</div><h3>Webpräsenz</h3><div class="p">10 %</div><div class="bar"><i style="width:10%"></i></div><p>Dashboard online, Drohnenflug-Entwurf und Logo-Vorschläge da; Name, Design und Homepage offen</p></div>
+  <div class="blk"><div class="n">BAUSTEIN 4</div><h3>Agentic Coding</h3><div class="p">5 %</div><div class="bar"><i style="width:5%"></i></div><p>Agentic Marketing und Sales: Aufteilung steht, noch nichts gebaut</p></div>
+  <div class="blk"><div class="n">BAUSTEIN 5</div><h3>Tool für den Kunden</h3><div class="p">10 %</div><div class="bar"><i style="width:10%"></i></div><p>Klickbarer Prototyp steht, Inhalt und Struktur werden festgelegt</p></div>
+  <div class="blk"><div class="n">BAUSTEIN 6</div><h3>Reale Testphase</h3><div class="p">0 %</div><div class="bar"><i style="width:0%"></i></div><p>Eröffnung mit echten Kunden. Ziel: 3 Referenzhäuser bis 31.01.2027</p></div>
+ </div>
+ <p class="note" style="margin:14px 0 0">Gesamtstatus = Durchschnitt der 6 Bausteine. Die Werte sind eine grobe Einschätzung und werden bei jedem Update angepasst.</p>
+</section>
+
+<section id="kpis" style="margin-top:24px">
+ <div class="grid g4">
+  <div class="card kpi alert"><div class="v">11 Tage</div><div class="l">bis 31.12.2026: BAFA-Zuschuss Energieberatung (50 %, max. 650 €) endet, Nachfolge offen</div></div>
+  <div class="card kpi alert"><div class="v">42 Tage</div><div class="l">bis 31.01.2027: letzter Antragstag für 16 % Klimabonus (danach 12 %)</div></div>
+  <div class="card kpi"><div class="v">4–8</div><div class="l">Kunden pro Jahr bis zur Gewinnschwelle (Businessplan) · bisher 0 Kunden, Ziel: 3 Referenzhäuser bis 31.01.2027</div></div>
+  <div class="card kpi"><div class="v">0</div><div class="l">Instagram-Follower · Kanal noch nicht gestartet (Start Jan 2027 geplant)</div></div>
+ </div>
+</section>
+
+<section id="news">
+ <h2>Aktuelle News aus dem Markt</h2>
+ <p class="sub">Die wichtigsten Änderungen für Energieberatung und Hausbesitzer, nach Datum. Stand 20.12.2026; vor Kundengesprächen immer gegen die Merkblätter von BAFA und KfW prüfen.</p>
+ <div class="news">
+  <div class="ni"><div class="d">31.12.2026<small>in 11 Tagen</small></div><div><span class="tag red">Dringend</span><h4>BAFA-Förderung Energieberatung (EBW) läuft aus</h4><p>50 % Zuschuss, max. 650 € (EFH/ZFH) bzw. 850 € (ab 3 WE). Maßgeblich ist der Antragseingang. Eine Nachfolgeregelung ab 01.01.2027 ist nicht veröffentlicht.</p><div class="w">Für uns: Ohne dena-Listung kein geförderter iSFP. Bis zur Klärung einen „Heizungs-Check“ als Produkt ohne Listung anbieten.</div><div class="src">Quellen: <a href="https://heidelberger-energieberater.de/ebw-foerderrichtlinie-endet-2026-was-eigentuemer-jetzt-wissen-muessen/" target="_blank" rel="noopener">Heidelberger Energieberater</a> · <a href="https://www.baufi24.de/blog/aenderungen-foerderungen-2027-ausblick-112026/" target="_blank" rel="noopener">Baufi24</a></div></div></div>
+  <div class="ni"><div class="d">01.01.2027</div><div><span class="tag amber">Recht</span><h4>Zweite Stufe GModG und neue Energieausweise</h4><p>Neue Energieausweise digital als Standard, Berechnung nach DIN/TS 18599, Verbrauchsausweis mit Daten aus 2 statt 3 Jahren. Alte Ausweise bleiben 10 Jahre gültig.</p><div class="w">Für uns: Energieausweise als Einstiegsprodukt prüfen.</div><div class="src">Quellen: <a href="https://s-energieberatung.de/eee-cloud-branchenbriefing-2026-kw51/" target="_blank" rel="noopener">Branchenbriefing KW 51</a> · <a href="https://www.adac.de/news/neu-in-2027-aenderungen-fuer-hausbesitzer/" target="_blank" rel="noopener">ADAC</a></div></div></div>
+  <div class="ni"><div class="d">01.01.2027</div><div><span class="tag">Energiepreise</span><h4>Stromsteuer sinkt, Gas wird teurer</h4><p>Stromsteuer von 2,05 auf 0,1 ct/kWh. Grundversorger: Strom im Schnitt +8 %, Gas +14 % (ca. 370 € pro Jahr bei 20.000 kWh). CO₂-Preis 2027 bei 55 bis 65 €/t.</p><div class="w">Für uns: Gutes Argument für die Wärmepumpe.</div><div class="src">Quelle: <a href="https://www.adac.de/news/neu-in-2027-aenderungen-fuer-hausbesitzer/" target="_blank" rel="noopener">ADAC</a></div></div></div>
+  <div class="ni"><div class="d">ab Jan 2027<small>angekündigt</small></div><div><span class="tag amber">Förderung</span><h4>WPB-Bonus +5 % für Dämmung schlechter Gebäude</h4><p>Zusätzliche 5 Prozentpunkte für Dämmung an Gebäuden der Klasse H oder ab 300 kWh/(m²·a), nur mit einem geförderten Sanierungsfahrplan. Starttermin nicht bestätigt (ADAC nennt den 04.01.2027).</p><div class="src">Quellen: <a href="https://www.adac.de/news/neu-in-2027-aenderungen-fuer-hausbesitzer/" target="_blank" rel="noopener">ADAC</a> · <a href="https://s-energieberatung.de/eee-cloud-branchenbriefing-2026-kw51/" target="_blank" rel="noopener">Branchenbriefing KW 51</a></div></div></div>
+  <div class="ni"><div class="d">ab 2027</div><div><span class="tag">Steuer</span><h4>Steuerbonus §35c sinkt auf 15 %, max. 30.000 €</h4><p>Verteilt über 3 Jahre. Damit nicht mehr besser als der BAFA-Zuschuss; lohnt nur, wenn kein Antrag vor Baubeginn möglich ist (Bundesrat 18.12.2026).</p><div class="src">Quelle: Kundenorientierungs-Dokument, Kapitel 2</div></div></div>
+  <div class="ni"><div class="d">01.02.2027<small>in 43 Tagen</small></div><div><span class="tag red">Frist</span><h4>KfW-Heizungsförderung: Klimabonus 16 % → 12 %</h4><p>Danach halbjährlich weiter: 8 % (08/2027), 4 % (02/2028), 0 % (08/2028). Förderfähige Kosten 1. WE sinken von 28.000 € auf 27.250 €. Bei 28.000 € sind das 1.120 € weniger Zuschuss.</p><div class="w">Für uns: Ehrlicher Instagram-Hook („1.120 € verschenken? Antrag bis 31. Januar“).</div><div class="src">Quellen: <a href="https://energiemarie.de/news/kfw-heizungsfoerderung-februar-2027" target="_blank" rel="noopener">Energiemarie</a> · <a href="https://www.baufi24.de/blog/aenderungen-foerderungen-2027-ausblick-112026/" target="_blank" rel="noopener">Baufi24</a></div></div></div>
+  <div class="ni"><div class="d">Q1 2027<small>angekündigt</small></div><div><span class="tag amber">Förderung</span><h4>Wärmepumpe: Grundförderung 30 % → 15 % plus EU-Bonus</h4><p>15 % Wertschöpfungsbonus nur für Geräte aus EU-Fertigung (laut ADAC ab 01.07.2027). Kein Zuschuss mehr für den Tausch erneuerbarer Heizungen ab Baujahr 2008.</p><div class="src">Quellen: <a href="https://www.baufi24.de/blog/aenderungen-foerderungen-2027-ausblick-112026/" target="_blank" rel="noopener">Baufi24</a> · <a href="https://www.adac.de/news/neu-in-2027-aenderungen-fuer-hausbesitzer/" target="_blank" rel="noopener">ADAC</a></div></div></div>
+  <div class="ni"><div class="d">Q2 2027</div><div><span class="tag grey">Software</span><h4>iSFP-Software 2.7.x Pflicht, nächste Anpassung geplant</h4><p>Seit 01.12.2026 werden iSFP mit der Druckapplikation 2.7.x ausgegeben. Die Anpassung an neue Bilanzierungsregeln ist für Q2 2027 vorgesehen.</p><div class="src">Quelle: <a href="https://s-energieberatung.de/eee-cloud-branchenbriefing-2026-kw51/" target="_blank" rel="noopener">Branchenbriefing KW 51</a></div></div></div>
+ </div>
+</section>
+
+<section id="todo">
+ <h2>Top-To-dos: Was jetzt dringend geklärt werden muss</h2>
+ <p class="sub">Nach Priorität sortiert. Die vollständige Aufgabenliste liegt im <a href="https://app.notion.com/p/43cd1f4bfbc281db81bdd9ccc4cde653" target="_blank" rel="noopener">Notion-Masterplan</a>.</p>
+ <div class="tablewrap"><table>
+  <tr><th>#</th><th>Aufgabe</th><th>Wer</th><th>Bis</th><th>Status</th></tr>
+  <tr><td class="n">1</td><td><b>dena-Expertenliste klären:</b> Ist Waldemar als Energieeffizienz-Experte eingetragen? Ohne Listung keine geförderte Beratung (iSFP) und keine BAFA-Hüllenanträge.<br><span class="note">Größter Blocker für alles Weitere.</span></td><td>Waldemar</td><td>sofort</td><td><span class="tag red">offen</span></td></tr>
+  <tr><td class="n">2</td><td><b>Erste Kunden für den EBW-Zuschuss:</b> Falls gelistet, Anträge für Bekannte und Familie noch bis 31.12.2026 stellen (50 %, max. 650 €).</td><td>Waldemar</td><td>31.12.2026</td><td><span class="tag red">offen</span></td></tr>
+  <tr><td class="n">3</td><td><b>Region, Kapazität, haupt- oder nebenberuflich</b> festlegen. Der Businessplan empfiehlt: nebenberuflich starten, 10 Kunden im Jahr 2027.</td><td>Beide</td><td>Ende Dez</td><td><span class="tag amber">offen</span></td></tr>
+  <tr><td class="n">4</td><td><b>3 Referenzhäuser</b> bis 31.01.2027 gewinnen (Klimabonus-Frist als Anlass), mit Fotos und Zahlen für Instagram.</td><td>Beide</td><td>31.01.2027</td><td><span class="tag amber">offen</span></td></tr>
+  <tr><td class="n">5</td><td><b>Name und Marke prüfen</b> (DPMA-Markenrecherche, Domain, Instagram-Handle), Logo aus den <a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Logo-Vorschlägen</a> wählen, danach Design der Webpräsenz.</td><td>Alexander</td><td>Jan 2027</td><td><span class="tag amber">offen</span></td></tr>
+  <tr><td class="n">6</td><td><b>Recht und Absicherung:</b> GbR-Vertrag, Gewerbeanmeldung, Berufshaftpflicht, Impressum und Datenschutz für Web, Instagram und die Agenten (Kundendaten, KI-Kennzeichnung).</td><td>Beide</td><td>vor Start</td><td><span class="tag amber">offen</span></td></tr>
+  <tr><td class="n">7</td><td><b>Agentic Marketing aufsetzen:</b> Content-Agent und Förder-Radar für die ersten Reels, ROI-Check als Lead-Funnel.</td><td>Alexander + Claude</td><td>Jan 2027</td><td><span class="tag grey">geplant</span></td></tr>
+  <tr><td class="n">8</td><td><b>iSFP-Software 2.7.x</b> klären (welches Programm, Lizenz, Kosten). Optionen und Preise stehen im Businessplan, Kapitel 6.</td><td>Waldemar</td><td>Jan 2027</td><td><span class="tag grey">offen</span></td></tr>
+  <tr><td class="n">9</td><td><b>Businessplan</b> mit Szenarien 10, 30 und 50 Kunden pro Jahr, Kosten, Team und Tools. <a href="/berichte/businessplan.html">Lesen</a></td><td>Claude + Beide</td><td>20.12.2026</td><td><span class="tag">Version 1 fertig</span></td></tr>
+  <tr><td class="n">10</td><td><b>Handwerker-Partner</b> finden (Heizung, Dämmung) für die Umsetzung der Maßnahmen.</td><td>Waldemar</td><td>Feb 2027</td><td><span class="tag grey">offen</span></td></tr>
+ </table></div>
+</section>
+
+<section id="stand">
+ <h2>Projektstand nach Bereichen</h2>
+ <p class="sub">Feine Aufteilung wie im Notion-Masterplan, jeweils mit Link zum passenden Dokument. Graue Links gibt es noch nicht (offen).</p>
+ <div class="grid g3">
+  <div class="card area"><div class="hd"><h3>1 · Marktrecherche</h3><span class="pc">100 %</span></div><div class="bar"><i style="width:100%"></i></div><p class="note">Fertig (Version 1, 20.12.2026)</p><div class="links"><a href="/berichte/marktrecherche.html">Marktrecherche</a><a class="dl" href="/pdf/Hirsekorn_Marktrecherche_Energieberatung_2026-12.pdf" download>Original-PDF</a></div></div>
+  <div class="card area"><div class="hd"><h3>2 · Businessplan</h3><span class="pc">100 %</span></div><div class="bar"><i style="width:100%"></i></div><p class="note">Version 1 fertig (20.12.2026). Zahlen nach den ersten Aufträgen schärfen</p><div class="links"><a href="/berichte/businessplan.html">Businessplan</a><a class="dl" href="/pdf/Hirsekorn_Businessplan_2026-12.pdf" download>Original-PDF</a></div></div>
+  <div class="card area"><div class="hd"><h3>3 · Kundenorientierung & ROI</h3><span class="pc">90 %</span></div><div class="bar"><i style="width:90%"></i></div><p class="note">Version 1 fertig</p><div class="links"><a href="/berichte/kundenorientierung.html">Kundenorientierung</a><a class="dl" href="/pdf/Hirsekorn_Kundenorientierung_Foerderung_ROI_2026-12.pdf" download>Original-PDF</a><a href="https://claude.ai/artifact/T7zoqxq4ZVnPvFnrrduXKs" target="_blank" rel="noopener">ROI-Dokument</a></div></div>
+  <div class="card area"><div class="hd"><h3>4 · Recht & Datenschutz</h3><span class="pc">5 %</span></div><div class="bar"><i style="width:5%"></i></div><p class="note">Offen. Empfehlungen zu GbR, Steuer und Versicherung im Businessplan, Kapitel 9</p><div class="links"><span class="off">Rechts-Check (offen)</span></div></div>
+  <div class="card area"><div class="hd"><h3>5 · Marke & Webpräsenz</h3><span class="pc">15 %</span></div><div class="bar"><i style="width:15%"></i></div><p class="note">Name als Arbeitstitel, Drohnenflug-Entwurf und Logo-Vorschläge da; Auswahl und Design offen</p><div class="links"><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Logo-Vorschläge</a><a href="https://claude.ai/artifact/XD4Ub81Jt4RHK79MdFSHPq" target="_blank" rel="noopener">Drohnenflug</a><a href="https://claude.ai/artifact/48kotR5N86u7CkYcgCHLzB" target="_blank" rel="noopener">Storyboard</a><span class="off">Homepage (offen)</span></div></div>
+  <div class="card area"><div class="hd"><h3>6 · Social Media & Video</h3><span class="pc">25 %</span></div><div class="bar"><i style="width:25%"></i></div><p class="note">Konzept „Energy Chamäleon“ steht</p><div class="links"><a href="https://claude.ai/artifact/C3xDcjr1B5Qh8jUPHXHmgR" target="_blank" rel="noopener">Energy Chamäleon</a><span class="off">Instagram (offen)</span></div></div>
+  <div class="card area"><div class="hd"><h3>7a · Agentic Marketing</h3><span class="pc">10 %</span></div><div class="bar"><i style="width:10%"></i></div><p class="note">Kunden finden. Instagram-Konzept steht, Agenten noch nicht gebaut</p><div class="links"><a href="#agenten">Agenten-Übersicht</a><span class="off">Agenten (offen)</span></div></div>
+  <div class="card area"><div class="hd"><h3>7b · Agentic Sales</h3><span class="pc">5 %</span></div><div class="bar"><i style="width:5%"></i></div><p class="note">Mit Interessenten arbeiten bis zur Beauftragung. Ablauf steht im Kundenorientierungs-Dokument</p><div class="links"><a href="#agenten">Agenten-Übersicht</a><span class="off">Agenten (offen)</span></div></div>
+  <div class="card area"><div class="hd"><h3>8 · Kunden-Tool nach Beauftragung</h3><span class="pc">10 %</span></div><div class="bar"><i style="width:10%"></i></div><p class="note">Klickbarer Prototyp steht; Datenerfassung, Status, ROI-Rechner</p><div class="links"><a href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener">Tool-Prototyp</a><a href="https://claude.ai/artifact/T7zoqxq4ZVnPvFnrrduXKs" target="_blank" rel="noopener">ROI-Rechenmodell</a></div></div>
+  <div class="card area"><div class="hd"><h3>9 · Vertrieb & Partner</h3><span class="pc">5 %</span></div><div class="bar"><i style="width:5%"></i></div><p class="note">Handwerker, Makler, Banken als Zubringer. Offen</p><div class="links"><span class="off">Partnerliste (offen)</span></div></div>
+  <div class="card area"><div class="hd"><h3>10 · Dashboard & Auswertung</h3><span class="pc">35 %</span></div><div class="bar"><i style="width:35%"></i></div><p class="note">Diese Seite mit Gesamtstatus und Original-PDFs; Web- und Social-Auswertung folgen</p><div class="links"><a href="/berichte/audit.html">Audit</a><span class="off">Auswertung (offen)</span></div></div>
+ </div>
+ <p class="note" style="margin-top:12px">Alle Aufgaben je Bereich: <a href="https://app.notion.com/p/43cd1f4bfbc281db81bdd9ccc4cde653" target="_blank" rel="noopener">Notion-Masterplan</a></p>
+</section>
+
+<section id="plan">
+ <h2>Businessplan: Das Wichtigste</h2>
+ <p class="sub">Version 1 vom 20.12.2026. Gleiche Preise und gleicher Leistungsmix, nur die Kundenzahl ändert sich. Alle Beträge netto, Gewinn vor Steuern.</p>
+ <div class="grid g4" style="margin-bottom:14px">
+  <div class="card kpi"><div class="v">1.890 €</div><div class="l">Ø Umsatz pro Kunde (iSFP, Check, Heizlast, Baubegleitung)</div></div>
+  <div class="card kpi"><div class="v">5.128 €</div><div class="l">Startinvest einmalig: Software, Messgeräte, Tablet, Drohne, Gründung</div></div>
+  <div class="card kpi"><div class="v">4–8</div><div class="l">Kunden pro Jahr bis zur Gewinnschwelle</div></div>
+  <div class="card kpi"><div class="v">44 T€</div><div class="l">Gewinn bei 30 Kunden, ca. 22 T€ je Person</div></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><h3>Die drei Szenarien</h3>
+   <div class="tablewrap" style="border:0"><table class="mini">
+    <tr><td></td><td class="r"><b>10 Kunden</b></td><td class="r"><b>30 Kunden</b></td><td class="r"><b>50 Kunden</b></td></tr>
+    <tr><td>Umsatz</td><td class="r">18.905 €</td><td class="r">56.715 €</td><td class="r">94.525 €</td></tr>
+    <tr><td>Kosten</td><td class="r">7.190 €</td><td class="r">12.480 €</td><td class="r">17.400 €</td></tr>
+    <tr class="sum"><td>Gewinn</td><td class="r">11.715 €</td><td class="r">44.235 €</td><td class="r">77.125 €</td></tr>
+    <tr><td>Std./Woche W / A</td><td class="r">6 / 7</td><td class="r">15 / 13</td><td class="r">25 / 20</td></tr>
+   </table></div></div>
+  <div class="card"><h3>Was daraus folgt</h3><ul class="clean">
+   <li><b>Nebenberuflich starten:</b> 10 Kunden gehen neben dem Job, ohne finanzielles Risiko.</li>
+   <li><b>Umsatz pro Kunde ist der Hebel:</b> iSFP plus Heizlast und Baubegleitung bringt über 4.000 € statt 1.350 €.</li>
+   <li><b>Fixkosten klein:</b> Tools und Lizenzen unter 2.000 € im Jahr; teurer sind Werbung, Versicherung, Steuerberatung.</li>
+   <li><b>Größtes Risiko:</b> BAFA-Zuschuss für den iSFP endet 31.12.2026. Fördercheck und Baubegleitung als Kernprodukt.</li>
+   <li><b>Ziel 2027:</b> 10 bezahlte Kunden, 3 davon mit Baubegleitung.</li>
+  </ul>
+  <div class="links"><a href="/berichte/businessplan.html">Ganzen Businessplan lesen</a><a class="dl" href="/pdf/Hirsekorn_Businessplan_2026-12.pdf" download>Original-PDF mit Grafiken</a></div></div>
+ </div>
+</section>
+
+<section id="agenten">
+ <h2>Agentensystem entlang der Kundenreise</h2>
+ <p class="sub">Marketing findet Interessenten, Sales begleitet sie bis zur Beauftragung, danach erledigt der Kunde seine Schritte im Kunden-Tool. Alles läuft in eine gemeinsame Kundendatenbank.</p>
+ <div class="flow">
+  <div class="card stage"><span class="tag">Stufe 1</span><h3>Agentic Marketing: Kunden finden</h3><ul class="clean">
+   <li><b>Content-Agent:</b> Ideen, Skripte und Schnitt für die „Energy Chamäleon“-Reels</li>
+   <li><b>Förder-Radar:</b> beobachtet BAFA, KfW und Gesetze und macht aus jeder Änderung einen Post</li>
+   <li><b>Lead-Agent:</b> reagiert auf Kommentare („HAUS“) und Direktnachrichten und schickt den Link zum ROI-Check</li>
+   <li><b>ROI-Check online:</b> 3 bis 5 Fragen, erste Fördersumme, Interessent landet in der Datenbank</li>
+   <li><b>Auswertung:</b> Reichweite, Follower und Leads pro Post hier im Dashboard</li>
+  </ul><p class="note"><span class="tag amber">als Erstes</span> mit dem Instagram-Start im Januar 2027</p></div>
+  <div class="arrow">→</div>
+  <div class="card stage"><span class="tag">Stufe 2</span><h3>Agentic Sales: mit dem Interessenten arbeiten</h3><ul class="clean">
+   <li><b>Erstantwort und Terminbuchung</b> für den kostenlosen Förder-Check (20 Minuten)</li>
+   <li><b>Vorbereitung für Waldemar:</b> Steckbrief des Hauses, Förderfristen, erste ROI-Schätzung</li>
+   <li><b>Budget-Plan-Entwurf</b> nach dem Erstgespräch (Kosten, Förderung, Eigenanteil, Amortisation)</li>
+   <li><b>Angebot und Nachfassen:</b> Erinnerung an offene Angebote und an Fristen wie den 31.01.2027</li>
+  </ul><p class="note"><span class="tag grey">danach</span> sobald die ersten Anfragen kommen</p></div>
+  <div class="arrow">→</div>
+  <div class="card stage"><span class="tag">Stufe 3</span><h3>Kunden-Tool nach der Beauftragung</h3><ul class="clean">
+   <li><b>Datenerfassung:</b> Fotos, Verbrauch, Heizung, Rechnungen und Pläne hochladen</li>
+   <li><b>Status:</b> Wo stehen iSFP, Förderanträge, Angebote und Baubegleitung?</li>
+   <li><b>ROI-Rechner</b> für das eigene Haus</li>
+   <li><b>Termine und Fristen</b> mit Erinnerung</li>
+   <li><b>Erfolgskontrolle</b> nach 12 Monaten (Verbrauch vorher und nachher)</li>
+  </ul><p class="note"><span class="tag grey">später</span> nach den ersten 5 bis 10 Aufträgen · <a href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener">Prototyp ansehen</a></p></div>
+ </div>
+ <div class="base"><b>Gemeinsame Basis:</b> Kundendatenbank (Interessent → Kunde → Projekt), DSGVO-konform, mit Auswertung hier im Dashboard.</div>
+</section>
+
+<section id="kunde">
+ <h2>Kundenorientierung: Budget, Förderung, ROI</h2>
+ <p class="sub">Unser Kernversprechen: „Ich habe X Euro, was bringt mir am meisten?“ Wir rechnen jedem Euro Eigenanteil Förderung, Einsparung und Amortisation zu.</p>
+ <div class="grid g4" style="margin-bottom:14px">
+  <div class="card kpi"><div class="v">bis 80 %</div><div class="l">Zuschuss Heizung (KfW 458) auf max. 28.000 €</div></div>
+  <div class="card kpi"><div class="v">15 %</div><div class="l">Zuschuss Dämmung, Fenster und Co. (BAFA)</div></div>
+  <div class="card kpi"><div class="v">31.01.2027</div><div class="l">letzter Antragstag für 16 % Klimabonus</div></div>
+  <div class="card kpi"><div class="v">~5 Jahre</div><div class="l">Break-even Wärmepumpe gegenüber neuer Gasheizung (Szenario A1)</div></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><h3>Die 8 Schritte der Entscheidungslogik</h3>
+   <ul class="clean">
+    <li><b>Status aufnehmen:</b> Heizung, Verbrauch, Selbstnutzer oder Vermieter, Einkommen, fällige Bauteile.</li>
+    <li><b>iSFP erstellen:</b> verdoppelt die förderfähigen Hüllenkosten auf 60.000 €.</li>
+    <li><b>Heizung prüfen:</b> fossil und über 20 Jahre: Tausch früh planen, Antrag vor 31.01.2027.</li>
+    <li><b>Schnelle Maßnahmen:</b> hydraulischer Abgleich, oberste Geschossdecke, Kellerdecke.</li>
+    <li><b>Hülle bündeln</b> in einen Antrag ab 30.000 €, damit der iSFP-Bonus greift.</li>
+    <li><b>Förderweg je Maßnahme:</b> BAFA vor Baubeginn, §35c nur als Ausnahme.</li>
+    <li><b>Baubegleitung beantragen:</b> 50 % Zuschuss bis 5.000 €.</li>
+    <li><b>Reserve lassen:</b> 10 % oder Photovoltaik.</li>
+   </ul></div>
+  <div class="card"><h3>Kernaussagen</h3>
+   <ul class="clean">
+    <li>Mit 20.000 € holt ein typischer Eigenheimbesitzer am meisten heraus, wenn er zuerst die Heizung tauscht und die Hülle später ab 30.000 € bündelt.</li>
+    <li>Dieselben 20.000 € bringen mit alter Heizung rund 1.100 € Ersparnis pro Jahr und 13.755 € Förderung, mit junger Heizung nur rund 580 €.</li>
+    <li>Fenster und Fassade lohnen sich fast nur, wenn sie ohnehin fällig sind.</li>
+    <li>Wir raten ehrlich von unrentablen Maßnahmen ab.</li>
+   </ul>
+   <div class="links"><a href="/berichte/kundenorientierung.html">Ganzes Dokument lesen</a><a class="dl" href="/pdf/Hirsekorn_Kundenorientierung_Foerderung_ROI_2026-12.pdf" download>Original-PDF</a><a href="https://claude.ai/artifact/T7zoqxq4ZVnPvFnrrduXKs" target="_blank" rel="noopener">ROI-Dokument</a></div>
+  </div>
+ </div>
+</section>
+
+<section id="markt">
+ <h2>Marktrecherche: Das Wichtigste</h2>
+ <p class="sub">Der Markt ist groß und auf Instagram fast leer.</p>
+ <div class="grid g4" style="margin-bottom:14px">
+  <div class="card kpi"><div class="v">19,7 Mio.</div><div class="l">Wohngebäude, 60 % vor 1979 gebaut</div></div>
+  <div class="card kpi"><div class="v">~100.000</div><div class="l">geförderte Energieberatungen EFH/ZFH 2024 (+25 %)</div></div>
+  <div class="card kpi"><div class="v">24.000</div><div class="l">registrierte Energieeffizienz-Experten (dena)</div></div>
+  <div class="card kpi"><div class="v">1.100–2.150 €</div><div class="l">Marktpreis iSFP Einfamilienhaus (brutto)</div></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><h3>Was sich 2026 geändert hat</h3><ul class="clean">
+   <li>Das GModG ersetzt seit 29.07.2026 das GEG: 65-%-Regel und Beratungspflicht vor fossilen Heizungen sind weg.</li>
+   <li>Weniger Zwang zur Beratung, dafür wird „Geld sparen und Förderung sichern“ das Hauptargument.</li>
+   <li>Der iSFP-Bonus gilt seit 21.07.2026 nur noch auf Kosten über 30.000 €.</li>
+  </ul></div>
+  <div class="card"><h3>Unsere Positionierung (Vorschlag)</h3><p>„Ingenieure, die für Ihr Haus rechnen“: ein neutraler ROI-Kompass aus Förderung, Einsparung und Reihenfolge. Niemand am Markt verkauft diese Frage sichtbar.</p>
+   <div class="links"><a href="/berichte/marktrecherche.html">Ganze Marktrecherche lesen</a><a class="dl" href="/pdf/Hirsekorn_Marktrecherche_Energieberatung_2026-12.pdf" download>Original-PDF mit Screenshots</a></div></div>
+ </div>
+</section>
+
+<section id="social">
+ <h2>Social Media</h2>
+ <p class="sub">Instagram ist der Hauptkanal und der Einstieg für Agentic Marketing. Noch ist kein Kanal live; hier erscheint später die Auswertung (Follower, Reichweite, Leads).</p>
+ <div class="grid g3">
+  <div class="card"><h3>Konzept „Energy Chamäleon“</h3><p>Der Berater legt die Hand an die Fassade, seine Kleidung nimmt das Hausmuster an. Fester Hook jedes Reels: „Heute sind wir hier … wir stehen vor einem 30 Jahre alten Klinkerhaus.“</p><p class="note">Vorschläge, noch nicht freigegeben: Claim „Wir werden zu Ihrem Haus.“, CTA „HAUS“ kommentieren für den Haus-Check, Start im Januar 2027 mit der Klimabonus-Frist.</p><div class="links"><a href="https://claude.ai/artifact/C3xDcjr1B5Qh8jUPHXHmgR" target="_blank" rel="noopener">Konzept lesen</a></div></div>
+  <div class="card"><h3>Aktivitäten</h3>
+   <table class="mini"><tr><td>Instagram-Handle</td><td><span class="tag amber">offen</span></td></tr><tr><td>Profil angelegt</td><td><span class="tag grey">nein</span></td></tr><tr><td>Testdreh</td><td><span class="tag grey">geplant</span></td></tr><tr><td>Erste Reels</td><td><span class="tag grey">Jan 2027</span></td></tr><tr><td>Lead-Magnet Haus-Check</td><td><span class="tag grey">geplant</span></td></tr></table></div>
+  <div class="card"><h3>Benchmarks (Follower, Dez 2026)</h3>
+   <table class="mini"><tr><td>@energieberatung_engimos</td><td><b>13.100</b></td></tr><tr><td>@energiesparkommissar</td><td>2.240</td></tr><tr><td>@enternowde</td><td>1.257</td></tr><tr><td><b>Hirsekorn</b></td><td>0</td></tr></table>
+   <p class="note" style="margin-top:8px">Engimos (Einzelberater, Dortmund, 550+ Projekte) ist das Vorbild: konsequente Förder-Reels plus Fördercheck-Funnel.</p></div>
+ </div>
+</section>
+
+<section id="tools">
+ <h2>Tools und Links</h2>
+ <p class="sub">Was wir nutzen und was geplant ist. Kosten und Lizenzen je Szenario stehen im <a href="/berichte/businessplan.html">Businessplan, Kapitel 6</a>.</p>
+ <div class="grid g3">
+  <div class="card"><h3>Unsere Arbeitswerkzeuge</h3><ul class="clean">
+   <li><a href="https://app.notion.com/p/43cd1f4bfbc281db81bdd9ccc4cde653" target="_blank" rel="noopener">Notion-Masterplan</a> mit Aufgaben-Datenbank</li>
+   <li><a href="/berichte/audit.html">Audit Gesamtlage</a> (monatlich, nächstes Mitte Jan 2027)</li>
+   <li><a href="/berichte/businessplan.html">Businessplan 2027</a> (Version 1)</li>
+   <li>Claude-Projekt „ENERGY“ für Recherche, Dokumente und Agenten</li>
+   <li><a href="https://claude.ai/artifact/XD4Ub81Jt4RHK79MdFSHPq" target="_blank" rel="noopener">Homepage-Entwurf Drohnenflug</a> und <a href="https://claude.ai/artifact/48kotR5N86u7CkYcgCHLzB" target="_blank" rel="noopener">Storyboard</a> (Artefakte)</li>
+   <li><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Logo-Vorschläge</a> (Artefakt)</li>
+   <li><a href="https://claude.ai/artifact/C3xDcjr1B5Qh8jUPHXHmgR" target="_blank" rel="noopener">Energy Chamäleon</a> (Instagram-Konzept)</li>
+   <li><a href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener">Kunden-Tool Prototyp</a> (Artefakt)</li>
+   <li>Vercel und GitHub: dieses Dashboard, später die Homepage</li>
+  </ul></div>
+  <div class="card"><h3>Behörden und Förderung</h3><ul class="clean">
+   <li><a href="https://www.energie-effizienz-experten.de" target="_blank" rel="noopener">dena Energieeffizienz-Expertenliste</a></li>
+   <li><a href="https://www.bafa.de" target="_blank" rel="noopener">BAFA</a> (Energieberatung, BEG Einzelmaßnahmen)</li>
+   <li><a href="https://www.kfw.de" target="_blank" rel="noopener">KfW</a> (Heizungsförderung 458)</li>
+   <li><a href="https://www.foerderdatenbank.de" target="_blank" rel="noopener">Förderdatenbank des Bundes</a></li>
+  </ul></div>
+  <div class="card"><h3>Geplant</h3><ul class="clean">
+   <li>Energieberater- und Heizlast-Software (ca. 1.600 € einmalig) <span class="tag amber">klären</span></li>
+   <li>Agentic Marketing (Content, Förder-Radar, Leads)</li>
+   <li>Agentic Sales (Termine, Budget-Plan, Nachfassen)</li>
+   <li>Kundendatenbank als gemeinsame Basis</li>
+   <li>Web- und Social-Auswertung hier im Dashboard</li>
+   <li>Terminbuchung / CRM ab ca. 30 Kunden</li>
+  </ul></div>
+ </div>
+</section>
+
+<section id="docs">
+ <h2>Dokumente</h2>
+ <p class="sub">Alle Berichte sind hier komplett lesbar. „Original-PDF“ lädt die fertige PDF-Datei mit allen Grafiken und Screenshots herunter; „Als PDF speichern“ druckt die Webseite.</p>
+ <div class="grid g2">
+  <div class="card doc"><div class="ic">PDF</div><div><h3>Marktrecherche Energieberatung Deutschland</h3><p class="note">Version 1 · 20.12.2026 · 18 Seiten mit Screenshots · 10 Kapitel: Markt, Förderrahmen 2026/27, Preise, Verdienst, Wettbewerb, Vermarktung, Positionierung</p><div class="links"><a href="/berichte/marktrecherche.html">Lesen</a><a class="dl" href="/pdf/Hirsekorn_Marktrecherche_Energieberatung_2026-12.pdf" download>Original-PDF (1,7 MB)</a><a href="/berichte/marktrecherche.html?print=1">Als PDF speichern</a></div></div></div>
+  <div class="card doc"><div class="ic">PDF</div><div><h3>Businessplan 2027</h3><p class="note">Version 1 · 20.12.2026 · 14 Seiten mit Grafiken · 12 Kapitel: Szenarien 10, 30 und 50 Kunden, Einnahmen, Ausgaben, Team, Kapazität, Tools und Lizenzen, Recht, Risiken, Fahrplan 2027</p><div class="links"><a href="/berichte/businessplan.html">Lesen</a><a class="dl" href="/pdf/Hirsekorn_Businessplan_2026-12.pdf" download>Original-PDF (0,5 MB)</a><a href="/berichte/businessplan.html?print=1">Als PDF speichern</a></div></div></div>
+  <div class="card doc"><div class="ic">PDF</div><div><h3>Kundenorientierung: Budget, Förderung, ROI</h3><p class="note">Version 1 · 20.12.2026 · 13 Seiten mit Grafiken · 9 Kapitel: Förderlandschaft, Klimabonus-Frist, Entscheidungslogik, Maßnahmen-Katalog, Szenarien, ROI-Rechenmodell</p><div class="links"><a href="/berichte/kundenorientierung.html">Lesen</a><a class="dl" href="/pdf/Hirsekorn_Kundenorientierung_Foerderung_ROI_2026-12.pdf" download>Original-PDF (0,4 MB)</a><a href="/berichte/kundenorientierung.html?print=1">Als PDF speichern</a></div></div></div>
+  <div class="card doc"><div class="ic">PDF</div><div><h3>Audit: Lage und Optionen</h3><p class="note">Version 1 · 20.12.2026 · 8 Kapitel: Kurzfazit, Ausgangslage, Bewertung, Optionen, Risiken, Tun, Lassen, offene Fragen</p><div class="links"><a href="/berichte/audit.html">Lesen</a><a href="/berichte/audit.html?print=1">Als PDF speichern</a></div></div></div>
+  <div class="card doc"><div class="ic">DOC</div><div><h3>Weitere Konzepte</h3><p class="note">Logo-Vorschläge, Energy Chamäleon (Instagram), Drohnenflug und Storyboard (Homepage), Kunden-Tool-Prototyp, ROI-Dokument</p><div class="links"><a href="https://claude.ai/artifact/7kvwg2GVZyGGNwugN8XFxG" target="_blank" rel="noopener">Logo-Vorschläge</a><a href="https://claude.ai/artifact/C3xDcjr1B5Qh8jUPHXHmgR" target="_blank" rel="noopener">Chamäleon</a><a href="https://claude.ai/artifact/XD4Ub81Jt4RHK79MdFSHPq" target="_blank" rel="noopener">Drohnenflug</a><a href="https://claude.ai/artifact/48kotR5N86u7CkYcgCHLzB" target="_blank" rel="noopener">Storyboard</a><a href="https://claude.ai/artifact/KwB7DwrJnLiUAuMCokGtXQ" target="_blank" rel="noopener">Tool-Prototyp</a><a href="https://claude.ai/artifact/T7zoqxq4ZVnPvFnrrduXKs" target="_blank" rel="noopener">ROI-Dokument</a></div><p class="note" style="margin-top:8px">Die Artefakt-Links öffnen sich nur für den Besitzer oder wenn sie in Claude geteilt sind.</p></div></div>
+ </div>
+</section>
+
+</main>
+<footer>Hirsekorn Energy Consulting · internes Projekt-Dashboard · bitte nicht öffentlich verlinken</footer>
+</body>
+</html>
