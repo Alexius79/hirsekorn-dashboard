@@ -133,19 +133,19 @@ nav{background:var(--ink);border-top:0}
 nav a{color:#CFE5DA}
 nav a:hover{color:#fff;border-bottom-color:var(--sage)}
 /* News: Datum grün, Rest schwarz */
-.ni{padding:0;gap:0;overflow:hidden;border:0;background:var(--ink);color:#fff}
+.ni{padding:0;gap:0;overflow:hidden;border:1px solid #DDE1DC;background:#EDEFEB;color:var(--ink)}
 .ni>.d{background:var(--g);color:#fff;padding:14px 16px;font-size:15px}
 .ni>.d small{color:var(--sage)}
 .ni>div:last-child{padding:14px 16px}
-.ni h4{color:#fff}
-.ni p{color:#D6DDD9}
-.ni .w{color:var(--sage)}
-.ni .src{color:#9FB0A8}
-.ni .src a{color:var(--sage)}
-.ni .tag{background:rgba(143,211,176,.16);color:var(--sage)}
+.ni h4{color:var(--ink)}
+.ni p{color:#1E2420}
+.ni .w{color:var(--g);font-weight:600}
+.ni .src{color:#5C6A63}
+.ni .src a{color:var(--g)}
+.ni .tag{background:#D7EBDF;color:var(--g)}
 .ni .tag.red{background:#B4452F;color:#fff}
 .ni .tag.amber{background:#E8A33F;color:var(--ink)}
-.ni .tag.grey{background:rgba(255,255,255,.12);color:#D6DDD9}
+.ni .tag.grey{background:#DCE0DB;color:#3F4A45}
 /* To-dos */
 #todo .tablewrap{border:0;border-radius:16px;background:var(--cream);padding:6px}
 #todo table{border-collapse:separate;border-spacing:0 6px;background:transparent}
@@ -160,18 +160,18 @@ nav a:hover{color:#fff;border-bottom-color:var(--sage)}
 .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:14px}
 #todo tr:nth-child(2) .num,#todo tr:nth-child(3) .num{background:var(--red)}
 /* Projektstand: Karten invertiert */
-#stand .area{background:var(--ink);color:#fff;border:0;padding:0;overflow:hidden}
+#stand .area{background:#EDEFEB;color:var(--ink);border:1px solid #DDE1DC;padding:0;overflow:hidden}
 #stand .area .hd{background:var(--g);padding:14px 18px;align-items:center}
 #stand .area .hd h3{color:#fff;font-size:15px}
 #stand .area .pc{color:var(--sage)}
-#stand .area .bar{margin:0;border-radius:0;height:6px;background:#1E2622}
-#stand .area .bar i{background:var(--sage)}
-#stand .area .note{color:#C9D3CE;padding:12px 18px 0;margin:0}
+#stand .area .bar{margin:0;border-radius:0;height:6px;background:#D3D8D2}
+#stand .area .bar i{background:var(--g2)}
+#stand .area .note{color:#1E2420;padding:12px 18px 0;margin:0}
 #stand .area .links{padding:12px 18px 16px}
-#stand .area .links a{background:rgba(143,211,176,.14);color:var(--sage)}
-#stand .area .links a:hover{background:var(--sage);color:var(--ink)}
-#stand .area .links a.dl{background:#fff;color:var(--ink)}
-#stand .area .links span.off{background:rgba(255,255,255,.06);color:#7D8A84}
+#stand .area .links a{background:#fff;color:var(--ink);border:1px solid #D3D8D2}
+#stand .area .links a:hover{background:var(--g);color:#fff;border-color:var(--g)}
+#stand .area .links a.dl{background:var(--ink);color:#fff;border-color:var(--ink)}
+#stand .area .links span.off{background:transparent;color:#8A958F;border:1px dashed #C3C9C2}
 footer{background:var(--g);color:#CFE5DA;border-top:0}
 @media(max-width:600px){#todo td:nth-child(3),#todo td:nth-child(4){white-space:normal}#todo td.n{width:40px}}
 </style>
